@@ -1,0 +1,24 @@
+GAI-MUA Engine
+Copyright 2026 Vincent Liu
+
+This product is developed by Vincent Liu (WiseMotif.ai).
+
+The source code, the Lean library and the generated schemas are licensed under
+the Apache License, Version 2.0 (LICENSE).
+
+The engine implements GAI-MUA: The Engineering Specification, version 1.0.0,
+which is licensed under the Creative Commons Attribution-NonCommercial 4.0
+International License; code listings, pseudocode and machine-readable schemas
+printed in it are additionally available under the Apache License 2.0.
+
+The repository contains no third-party source code. Third-party packages are
+installed from their own distributions under their own licences.
+
+GAI-MUA Math 1.0 (Topos-MoE) trains no model. Its experts use open-weight
+models, downloaded by the user from the Hugging Face Hub (`gaimua models pull`,
+each file pinned by revision and SHA-256 in src/gaimua/models.py) and not
+redistributed here:
+  * Goedel-Prover-V2-8B (Goedel-LM; Apache License 2.0), GGUF by mradermacher;
+  * BFS-Prover-V2-7B (ByteDance Seed; Apache License 2.0), GGUF by mradermacher;
+  * Qwen2.5-Coder-7B-Instruct (Qwen; Apache License 2.0), GGUF by bartowski.
+They are served by llama.cpp (MIT License), installed separately.

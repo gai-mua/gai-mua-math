@@ -1,0 +1,1631 @@
+{
+ "suite": "gaimua.fidelity-suite/v1",
+ "library": [
+  {
+   "word": "natural number",
+   "const": "Nat",
+   "kind": "sort",
+   "arity": 0
+  },
+  {
+   "word": "integer",
+   "const": "Int",
+   "kind": "sort",
+   "arity": 0
+  },
+  {
+   "word": "less than",
+   "const": "LT.lt",
+   "kind": "relation",
+   "arity": 2
+  },
+  {
+   "word": "at most",
+   "const": "LE.le",
+   "kind": "relation",
+   "arity": 2
+  },
+  {
+   "word": "divides",
+   "const": "Dvd.dvd",
+   "kind": "relation",
+   "arity": 2
+  },
+  {
+   "word": "equals",
+   "const": "Eq",
+   "kind": "equality",
+   "arity": 2
+  },
+  {
+   "word": "successor",
+   "const": "Nat.succ",
+   "kind": "function",
+   "arity": 1
+  },
+  {
+   "word": "sum",
+   "const": "HAdd.hAdd",
+   "kind": "function",
+   "arity": 2
+  },
+  {
+   "word": "product",
+   "const": "HMul.hMul",
+   "kind": "function",
+   "arity": 2
+  }
+ ],
+ "pairs": [
+  {
+   "id": "1.faithful",
+   "kind": "faithful",
+   "faithful": true,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 1]: for every natural number n there is a natural number m with n less than m",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "n",
+       "sort": "natural number"
+      },
+      {
+       "q": "exists",
+       "var": "m",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "less than",
+      "args": [
+       {
+        "v": "n"
+       },
+       {
+        "v": "m"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "n",
+      "ty": "Nat",
+      "body": {
+       "ex": {
+        "x": "m",
+        "ty": "Nat",
+        "body": {
+         "pred": "LT.lt",
+         "args": [
+          {
+           "v": "n"
+          },
+          {
+           "v": "m"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "less than",
+      "const": "LT.lt"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "1.renamed",
+   "kind": "faithful: binders renamed",
+   "faithful": true,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 1]: for every natural number n there is a natural number m with n less than m",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "n",
+       "sort": "natural number"
+      },
+      {
+       "q": "exists",
+       "var": "m",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "less than",
+      "args": [
+       {
+        "v": "n"
+       },
+       {
+        "v": "m"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "p",
+      "ty": "Nat",
+      "body": {
+       "ex": {
+        "x": "q",
+        "ty": "Nat",
+        "body": {
+         "pred": "LT.lt",
+         "args": [
+          {
+           "v": "p"
+          },
+          {
+           "v": "q"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "less than",
+      "const": "LT.lt"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "1.quantifier-order",
+   "kind": "quantifier order",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 1]: for every natural number n there is a natural number m with n less than m",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "n",
+       "sort": "natural number"
+      },
+      {
+       "q": "exists",
+       "var": "m",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "less than",
+      "args": [
+       {
+        "v": "n"
+       },
+       {
+        "v": "m"
+       }
+      ]
+     }
+    },
+    "target": {
+     "ex": {
+      "x": "m",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "n",
+        "ty": "Nat",
+        "body": {
+         "pred": "LT.lt",
+         "args": [
+          {
+           "v": "n"
+          },
+          {
+           "v": "m"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "less than",
+      "const": "LT.lt"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "1.definition-in-target",
+   "kind": "changed definition (target)",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 1]: for every natural number n there is a natural number m with n less than m",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "n",
+       "sort": "natural number"
+      },
+      {
+       "q": "exists",
+       "var": "m",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "less than",
+      "args": [
+       {
+        "v": "n"
+       },
+       {
+        "v": "m"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "n",
+      "ty": "Nat",
+      "body": {
+       "ex": {
+        "x": "m",
+        "ty": "Nat",
+        "body": {
+         "pred": "LE.le",
+         "args": [
+          {
+           "v": "n"
+          },
+          {
+           "v": "m"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "less than",
+      "const": "LT.lt"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "1.definition-in-map",
+   "kind": "changed definition (map)",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 1]: for every natural number n there is a natural number m with n less than m",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "n",
+       "sort": "natural number"
+      },
+      {
+       "q": "exists",
+       "var": "m",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "less than",
+      "args": [
+       {
+        "v": "n"
+       },
+       {
+        "v": "m"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "n",
+      "ty": "Nat",
+      "body": {
+       "ex": {
+        "x": "m",
+        "ty": "Nat",
+        "body": {
+         "pred": "LE.le",
+         "args": [
+          {
+           "v": "n"
+          },
+          {
+           "v": "m"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "less than",
+      "const": "LE.le"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "1.domain",
+   "kind": "changed domain",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 1]: for every natural number n there is a natural number m with n less than m",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "n",
+       "sort": "natural number"
+      },
+      {
+       "q": "exists",
+       "var": "m",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "less than",
+      "args": [
+       {
+        "v": "n"
+       },
+       {
+        "v": "m"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "n",
+      "ty": "Int",
+      "body": {
+       "ex": {
+        "x": "m",
+        "ty": "Int",
+        "body": {
+         "pred": "LT.lt",
+         "args": [
+          {
+           "v": "n"
+          },
+          {
+           "v": "m"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "less than",
+      "const": "LT.lt"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "1.arguments-swapped",
+   "kind": "swapped arguments",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 1]: for every natural number n there is a natural number m with n less than m",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "n",
+       "sort": "natural number"
+      },
+      {
+       "q": "exists",
+       "var": "m",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "less than",
+      "args": [
+       {
+        "v": "n"
+       },
+       {
+        "v": "m"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "n",
+      "ty": "Nat",
+      "body": {
+       "ex": {
+        "x": "m",
+        "ty": "Nat",
+        "body": {
+         "pred": "LT.lt",
+         "args": [
+          {
+           "v": "m"
+          },
+          {
+           "v": "n"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "less than",
+      "const": "LT.lt"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "2.faithful",
+   "kind": "faithful",
+   "faithful": true,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 2]: for all natural numbers a and b, if a is at most b and b is at most a, then a equals b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "a"
+        },
+        {
+         "v": "b"
+        }
+       ]
+      },
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "b"
+        },
+        {
+         "v": "a"
+        }
+       ]
+      }
+     ],
+     "conclusion": {
+      "word": "equals",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "v": "b"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "imp": [
+          {
+           "pred": "LE.le",
+           "args": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          },
+          {
+           "imp": [
+            {
+             "pred": "LE.le",
+             "args": [
+              {
+               "v": "b"
+              },
+              {
+               "v": "a"
+              }
+             ]
+            },
+            {
+             "eq": [
+              {
+               "v": "a"
+              },
+              {
+               "v": "b"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "at most",
+      "const": "LE.le"
+     },
+     {
+      "word": "equals",
+      "const": "Eq"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "2.reordered",
+   "kind": "faithful: hypotheses reordered",
+   "faithful": true,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 2]: for all natural numbers a and b, if a is at most b and b is at most a, then a equals b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "a"
+        },
+        {
+         "v": "b"
+        }
+       ]
+      },
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "b"
+        },
+        {
+         "v": "a"
+        }
+       ]
+      }
+     ],
+     "conclusion": {
+      "word": "equals",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "v": "b"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "imp": [
+          {
+           "pred": "LE.le",
+           "args": [
+            {
+             "v": "b"
+            },
+            {
+             "v": "a"
+            }
+           ]
+          },
+          {
+           "imp": [
+            {
+             "pred": "LE.le",
+             "args": [
+              {
+               "v": "a"
+              },
+              {
+               "v": "b"
+              }
+             ]
+            },
+            {
+             "eq": [
+              {
+               "v": "a"
+              },
+              {
+               "v": "b"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "at most",
+      "const": "LE.le"
+     },
+     {
+      "word": "equals",
+      "const": "Eq"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "2.hypothesis-loss",
+   "kind": "hypothesis loss",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 2]: for all natural numbers a and b, if a is at most b and b is at most a, then a equals b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "a"
+        },
+        {
+         "v": "b"
+        }
+       ]
+      },
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "b"
+        },
+        {
+         "v": "a"
+        }
+       ]
+      }
+     ],
+     "conclusion": {
+      "word": "equals",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "v": "b"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "imp": [
+          {
+           "pred": "LE.le",
+           "args": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          },
+          {
+           "eq": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "at most",
+      "const": "LE.le"
+     },
+     {
+      "word": "equals",
+      "const": "Eq"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "2.hypothesis-added",
+   "kind": "hypothesis added",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 2]: for all natural numbers a and b, if a is at most b and b is at most a, then a equals b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "a"
+        },
+        {
+         "v": "b"
+        }
+       ]
+      },
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "b"
+        },
+        {
+         "v": "a"
+        }
+       ]
+      }
+     ],
+     "conclusion": {
+      "word": "equals",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "v": "b"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "imp": [
+          {
+           "pred": "LE.le",
+           "args": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          },
+          {
+           "imp": [
+            {
+             "pred": "LE.le",
+             "args": [
+              {
+               "v": "b"
+              },
+              {
+               "v": "a"
+              }
+             ]
+            },
+            {
+             "imp": [
+              {
+               "pred": "LE.le",
+               "args": [
+                {
+                 "v": "a"
+                },
+                {
+                 "v": "a"
+                }
+               ]
+              },
+              {
+               "eq": [
+                {
+                 "v": "a"
+                },
+                {
+                 "v": "b"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "at most",
+      "const": "LE.le"
+     },
+     {
+      "word": "equals",
+      "const": "Eq"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "2.quantifier-kind",
+   "kind": "changed quantifier",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 2]: for all natural numbers a and b, if a is at most b and b is at most a, then a equals b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "a"
+        },
+        {
+         "v": "b"
+        }
+       ]
+      },
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "b"
+        },
+        {
+         "v": "a"
+        }
+       ]
+      }
+     ],
+     "conclusion": {
+      "word": "equals",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "v": "b"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "ex": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "imp": [
+          {
+           "pred": "LE.le",
+           "args": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          },
+          {
+           "imp": [
+            {
+             "pred": "LE.le",
+             "args": [
+              {
+               "v": "b"
+              },
+              {
+               "v": "a"
+              }
+             ]
+            },
+            {
+             "eq": [
+              {
+               "v": "a"
+              },
+              {
+               "v": "b"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "at most",
+      "const": "LE.le"
+     },
+     {
+      "word": "equals",
+      "const": "Eq"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "2.conclusion",
+   "kind": "changed conclusion",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 2]: for all natural numbers a and b, if a is at most b and b is at most a, then a equals b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "a"
+        },
+        {
+         "v": "b"
+        }
+       ]
+      },
+      {
+       "word": "at most",
+       "args": [
+        {
+         "v": "b"
+        },
+        {
+         "v": "a"
+        }
+       ]
+      }
+     ],
+     "conclusion": {
+      "word": "equals",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "v": "b"
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "imp": [
+          {
+           "pred": "LE.le",
+           "args": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          },
+          {
+           "imp": [
+            {
+             "pred": "LE.le",
+             "args": [
+              {
+               "v": "b"
+              },
+              {
+               "v": "a"
+              }
+             ]
+            },
+            {
+             "pred": "LE.le",
+             "args": [
+              {
+               "v": "a"
+              },
+              {
+               "v": "b"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "at most",
+      "const": "LE.le"
+     },
+     {
+      "word": "equals",
+      "const": "Eq"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "3.faithful",
+   "kind": "faithful",
+   "faithful": true,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 3]: for all natural numbers a and b, a divides the product of a and b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "divides",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "f": "product",
+        "args": [
+         {
+          "v": "a"
+         },
+         {
+          "v": "b"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "pred": "Dvd.dvd",
+         "args": [
+          {
+           "v": "a"
+          },
+          {
+           "c": "HMul.hMul",
+           "args": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "divides",
+      "const": "Dvd.dvd"
+     },
+     {
+      "word": "product",
+      "const": "HMul.hMul"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "3.definition",
+   "kind": "changed definition (target)",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 3]: for all natural numbers a and b, a divides the product of a and b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "divides",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "f": "product",
+        "args": [
+         {
+          "v": "a"
+         },
+         {
+          "v": "b"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "pred": "Dvd.dvd",
+         "args": [
+          {
+           "v": "a"
+          },
+          {
+           "c": "HAdd.hAdd",
+           "args": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "divides",
+      "const": "Dvd.dvd"
+     },
+     {
+      "word": "product",
+      "const": "HMul.hMul"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "3.arguments",
+   "kind": "swapped arguments",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 3]: for all natural numbers a and b, a divides the product of a and b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "divides",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "f": "product",
+        "args": [
+         {
+          "v": "a"
+         },
+         {
+          "v": "b"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "pred": "Dvd.dvd",
+         "args": [
+          {
+           "v": "a"
+          },
+          {
+           "c": "HMul.hMul",
+           "args": [
+            {
+             "v": "b"
+            },
+            {
+             "v": "a"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "divides",
+      "const": "Dvd.dvd"
+     },
+     {
+      "word": "product",
+      "const": "HMul.hMul"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  },
+  {
+   "id": "3.map-incomplete",
+   "kind": "changed definition (map incomplete)",
+   "faithful": false,
+   "certificate": {
+    "source": {
+     "locator": "[P5 suite v1, item 3]: for all natural numbers a and b, a divides the product of a and b",
+     "quantifiers": [
+      {
+       "q": "forall",
+       "var": "a",
+       "sort": "natural number"
+      },
+      {
+       "q": "forall",
+       "var": "b",
+       "sort": "natural number"
+      }
+     ],
+     "hypotheses": [],
+     "conclusion": {
+      "word": "divides",
+      "args": [
+       {
+        "v": "a"
+       },
+       {
+        "f": "product",
+        "args": [
+         {
+          "v": "a"
+         },
+         {
+          "v": "b"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "target": {
+     "all": {
+      "x": "a",
+      "ty": "Nat",
+      "body": {
+       "all": {
+        "x": "b",
+        "ty": "Nat",
+        "body": {
+         "pred": "Dvd.dvd",
+         "args": [
+          {
+           "v": "a"
+          },
+          {
+           "c": "HMul.hMul",
+           "args": [
+            {
+             "v": "a"
+            },
+            {
+             "v": "b"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "map": [
+     {
+      "word": "natural number",
+      "const": "Nat"
+     },
+     {
+      "word": "divides",
+      "const": "Dvd.dvd"
+     }
+    ],
+    "relation": "exact-canonicalisation"
+   }
+  }
+ ],
+ "digest": "41bead206c2c53e29ce468511edb7c14283b0434378aef87b822cfb2d7a1dda6"
+}

@@ -1,0 +1,256 @@
+{
+ "id": "shimura-w8-x",
+ "version": "1",
+ "source": "plan v12: the Helm–Tian–Xiao unitary product fourfolds (W8e) and refereed reroutes of the abelian-type worlds (K₂(A) through Ancona's abelian fourfolds; quotients of products of elliptic curves through Spiess and Milne, unconditional)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.ShimuraW8H",
+  "GaiMua.Research.StandardConjectures.AbelianTransfer"
+ ],
+ "entries": [
+  {
+   "id": "W8PD",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8H.w8e_pos",
+   "logic": "exists",
+   "goal_template": "∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8H.IsPDBlock q (p i '' S)"
+  },
+  {
+   "id": "shimura-htx4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the fibre over F̄_p of the Shimura variety for G(U(1, 2) × U(2, 1)), with F a real quadratic field in which p is inert, E₀ an imaginary quadratic field in which p splits, and hyperspecial level at p (Helm–Tian–Xiao): a smooth projective fourfold. It is compact in the cases of HTX, where the hermitian space is anisotropic. Every π contributing to the middle Tate space is one-dimensional, or admits a cuspidal base change to GL₃(A_E) × A_{E₀}^× with Satake parameters at p distinct modulo roots of unity",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "kummer4-ancona-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a generalized Kummer fourfold K₂(A) of an abelian surface A over F̄_p, p > 3, routed through the abelian fourfold A × A (its Chow motive is a direct summand of h(A × A) ⊕ h(A)(−1) ⊕ Lefschetz motives)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "ellquot4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold over F̄_p birational to (E₁ × E₂ × E₃ × E₄)/G for elliptic curves E_i and a finite group G acting diagonally, with H⁴_prim(Y) = H⁴_prim(Ỹ)^G after resolution by blow-ups along smooth centres",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "hecke-decomp-htx",
+   "kind": "literature",
+   "conclusion": "W8Dec",
+   "world_types": [
+    "shimura-htx4-Fp"
+   ],
+   "hyp": "hDec",
+   "binder": "(hDec : (∀ x ∈ S, x = ∑ i, p i x) ∧ (∀ x ∈ S, ∀ i j, i ≠ j → q (p i x) (p j x) = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Kottwitz / HTX §2: H⁴ ⊗ ℝ = ⊕_π orthogonal for the cup product; self-adjoint prime-to-p Hecke algebra; one-dimensional π are amb"
+  },
+  {
+   "id": "one-dim-lift-htx",
+   "kind": "literature",
+   "conclusion": "W8Amb",
+   "world_types": [
+    "shimura-htx4-Fp"
+   ],
+   "hyp": "hAmb",
+   "binder": "(hAmb : ∀ x ∈ S, ∀ i, amb i → p i x ≠ 0 → 0 < q (p i x) (p i x))",
+   "status_of_inputs": "E-conditional",
+   "source": "the one-dimensional π give Chern classes of automorphic bundles (compact dual P² × P²), liftable Hodge classes; Hodge–Riemann on the lift"
+  },
+  {
+   "id": "htx-pd",
+   "kind": "literature",
+   "conclusion": "W8PD",
+   "world_types": [
+    "shimura-htx4-Fp"
+   ],
+   "hyp": "hPD",
+   "binder": "(hPD : ∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8H.IsPDBlock q (p i '' S))",
+   "status_of_inputs": "C",
+   "source": "Helm–Tian–Xiao, Algebra Number Theory 11 (2017), Thm 1.1 / 4.21, Prop. 4.16, Thm 6.8, Lemma 6.11 (n = 3). The π-part of the middle Tate classes is spanned by the three families Y_i of supersingular components over the Shimura set Sh_{0,3}. The intersection operator is the matrix M of Hecke operators of Thm 6.8; it is self-adjoint for the counting form (m_{ji} = m_{ij}^†). On π it acts by p^{f(i)+f(j)+const}·M′(σ_π) ⊗ id, a positive diagonal congruence, with M′ Hermitian in the normalized Satake parameters λ_k (|λ_k| = 1 by Ramanujan for the base change: Caraiani 2012). Positivity of M′ is the session's Sylvester argument: D₁ = 3, D₂ = 9 − |s₁|² > 0 (the λ_k are not all equal), and D₃ = det M′ = ∏_{i<j} |λ_i − λ_j|² > 0 (distinct). The engine checks det/disc = 1 to 1e-9 for n = 2..5 and the closed forms at n = 3 on 200 samples; HTX give det up to sign, and the sign is fixed at λ = (1, ω, ω²), where M′ = 3·I. The realified Hermitian form is an IsPDBlock. Status C until the PD argument is in Lean"
+  },
+  {
+   "id": "w8e",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8H.w8e_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "shimura-htx4-Fp"
+   ],
+   "conclusion": "HTW8",
+   "premises": [
+    {
+     "prop": "W8Dec",
+     "world": "self"
+    },
+    {
+     "prop": "W8Amb",
+     "world": "self"
+    },
+    {
+     "prop": "W8PD",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ShimuraW8H.w8e_pos q S p amb ({0}).1 ({0}).2 ({1}) ({2})",
+   "binders": [
+    "(ι V : Type)",
+    "[Fintype ι]",
+    "[DecidableEq ι]",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(S : Set V)",
+    "(p : ι → V → V)",
+    "(amb : ι → Prop)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ShimuraW8H.pd_nonvacuous",
+   "provenance": "ShimuraW8H.lean"
+  },
+  {
+   "id": "kummer-a2-motive",
+   "kind": "literature",
+   "conclusion": "PhiInj",
+   "world_types": [
+    "kummer4-ancona-Fp"
+   ],
+   "hyp": "hInj",
+   "binder": "(hInj : ∀ x ∈ Alg, Φ x = 0 → x = 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "the Chow motive of K₂(A) is a direct summand of h(A × A) ⊕ h(A)(−1)^{⊕k} ⊕ 𝟙(−2)^{⊕l}, through the fibre of A^[3] → A and the stratification of A^[3] (de Cataldo–Migliorini, J. Algebra 251 (2002); Xu 2018), by correspondences defined over W; Φ = its transpose, injective"
+  },
+  {
+   "id": "ancona-ab4",
+   "kind": "literature",
+   "conclusion": "AbPos",
+   "world_types": [
+    "kummer4-ancona-Fp"
+   ],
+   "hyp": "hAb",
+   "binder": "(hAb : ∀ x ∈ Alg, Φ x ≠ 0 → 0 < qU (Φ x) (Φ x))",
+   "status_of_inputs": "E-conditional",
+   "source": "the Hodge standard conjecture for abelian fourfolds in codimension 2 (Ancona, Invent. Math. 223 (2021), Thm 1.3), with Hodge index for divisors and the Lefschetz motives: positivity of ⟨a, ∗_L a⟩ on nonzero algebraic classes of A × A and of A (Kleiman Prop. 3.11)"
+  },
+  {
+   "id": "lefschetz-star-a2",
+   "kind": "literature",
+   "conclusion": "TForm",
+   "world_types": [
+    "kummer4-ancona-Fp",
+    "ellquot4-Fp"
+   ],
+   "hyp": "hTF",
+   "binder": "(hTF : ∀ x y, q x (T y) = qU (Φ x) (Φ y))",
+   "status_of_inputs": "E-conditional",
+   "source": "the Lefschetz star is algebraic on abelian varieties (Lieberman 1968; Kleiman 1968); T := Φ^t ∘ ∗_L ∘ Φ"
+  },
+  {
+   "id": "sqrt-lift-a2",
+   "kind": "literature",
+   "conclusion": "SqrtData",
+   "world_types": [
+    "kummer4-ancona-Fp",
+    "ellquot4-Fp"
+   ],
+   "hyp": "hSq",
+   "binder": "(hSq : (∀ x, S (S x) = T x) ∧ (∀ x y, q (S x) y = q x (S y)) ∧ (∀ x ∈ Alg, S x ∈ Alg) ∧ (∀ x ∈ Alg, S x = 0 → x = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "X, A, Φ lift to W (K₂ of a lift of A; products of lifts of E_i); characteristic-0 Hodge–Riemann gives positive real spectrum of T, which specializes; S = p(T) is the primary square root (as abelian-transfer/sqrt-positive-spectrum)"
+  },
+  {
+   "id": "ell-quotient",
+   "kind": "literature",
+   "conclusion": "PhiInj",
+   "world_types": [
+    "ellquot4-Fp"
+   ],
+   "hyp": "hInj",
+   "binder": "(hInj : ∀ x ∈ Alg, Φ x = 0 → x = 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "H⁴_prim(Y) ⊂ H⁴(Π E_i)^G ⊕ (exceptional parts) by pullback; Φ = Künneth into H(E₁ × ⋯ × E₄), injective"
+  },
+  {
+   "id": "spiess-milne",
+   "kind": "literature",
+   "conclusion": "AbPos",
+   "world_types": [
+    "ellquot4-Fp"
+   ],
+   "hyp": "hAb",
+   "binder": "(hAb : ∀ x ∈ Alg, Φ x ≠ 0 → 0 < qU (Φ x) (Φ x))",
+   "status_of_inputs": "E-conditional",
+   "source": "every Tate class on a product of elliptic curves over a finite field is a Lefschetz class (Spieß, Math. Ann. 314 (1999)), so the algebraic classes are Lefschetz; the Hodge standard conjecture holds unconditionally for Lefschetz classes on abelian varieties (Milne, Ann. of Math. 155 (2002), unconditional part). Hence ⟨a, ∗_L a⟩ > 0 on nonzero algebraic classes of E₁ × ⋯ × E₄; no CM Hodge input"
+  },
+  {
+   "id": "abelian-transfer-refereed",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "kummer4-ancona-Fp",
+    "ellquot4-Fp"
+   ],
+   "conclusion": "HT4A",
+   "premises": [
+    {
+     "prop": "TForm",
+     "world": "self"
+    },
+    {
+     "prop": "PhiInj",
+     "world": "self"
+    },
+    {
+     "prop": "AbPos",
+     "world": "self"
+    },
+    {
+     "prop": "SqrtData",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer q qU Alg Φ T S ({0}) ({1}) ({2}) ({3}).1 ({3}).2.1 ({3}).2.2.1 ({3}).2.2.2",
+   "binders": [
+    "(V U : Type)",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "[AddCommGroup U]",
+    "[Module ℝ U]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(qU : LinearMap.BilinForm ℝ U)",
+    "(Alg : Submodule ℝ V)",
+    "[FiniteDimensional ℝ Alg]",
+    "(Φ : V →ₗ[ℝ] U)",
+    "(T S : V →ₗ[ℝ] V)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.AbelianTransfer.sqrt_nonvacuous",
+   "provenance": "AbelianTransfer.lean, refereed inputs only"
+  }
+ ]
+}

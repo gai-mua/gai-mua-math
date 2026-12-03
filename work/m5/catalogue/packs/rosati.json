@@ -1,0 +1,94 @@
+{
+ "id": "rosati",
+ "version": "2",
+ "source": "P3.5: the Rosati edge on the Frobenius algebra (research library, session D48)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.RosatiWeil"
+ ],
+ "entries": [
+  {
+   "id": "FrobAlg",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.Rosati.AlgFrob",
+   "logic": "forall",
+   "goal_template": "∀ S, AlgClass W S → ∃ p, blockT S · Q = p(π)"
+  },
+  {
+   "id": "K3n-Fp-nonderog",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.FujikiWorld",
+   "note": "K3^[2]-type fourfold over F_q whose Frobenius on T(X) is nonderogatory with no eigenvalue q (over the field of definition of the algebraic classes)",
+   "lifecycle": "active",
+   "is_a": [
+    "K3n-Fp"
+   ]
+  },
+  {
+   "id": "rosati",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.Rosati.edge_rosati",
+   "edge_kind": "frob",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp",
+    "K3n-Fp-bridged",
+    "K3n-Fp-nonderog"
+   ],
+   "conclusion": "TBlockPos",
+   "premises": [
+    {
+     "prop": "FrobAlg",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.Rosati.edge_rosati W F ({0})",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)",
+    "(F : GaiMua.Research.StandardConjectures.Rosati.Frob (Fin (W.k + 1)) (Matrix.diagonal W.d))"
+   ],
+   "status_of_inputs": "E-conditional",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.Rosati.rosati_nonvacuous",
+   "inputs": [
+    "Deligne, Weil I: the eigenvalues of Frobenius on H² have absolute value q (the field weil of F)",
+    "semisimplicity of Frobenius on H²(X) (for K3^[n] type through the Kuga–Satake construction, Z. Yang; to be checked)"
+   ],
+   "provenance": "RosatiWeil.lean"
+  },
+  {
+   "id": "nonderog-alg",
+   "kind": "literature",
+   "conclusion": "FrobAlg",
+   "world_types": [
+    "K3n-Fp-nonderog"
+   ],
+   "hyp": "hA",
+   "binder": "(hA : ∀ S, GaiMua.Research.StandardConjectures.Atlas.AlgClass W S → ∃ p : Polynomial ℝ, GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d = Polynomial.aeval F.π p)",
+   "status_of_inputs": "E-conditional",
+   "source": "an algebraic class of Sym² T commutes with π (Galois invariance); the commutant of a nonderogatory endomorphism is its polynomial algebra (classical); the projector to T is a polynomial in π (no eigenvalue q on T); rational coefficients: traces of correspondences are intersection numbers, the Künneth projectors being algebraic over finite fields (Katz–Messing 1974)"
+  },
+  {
+   "id": "expert-rosati",
+   "kind": "expert",
+   "lean": "GaiMua.Research.StandardConjectures.Rosati.rosati_weil",
+   "covers": "self-adjoint classes in the Frobenius algebra ℝ[π] with a Weil polarization"
+  },
+  {
+   "id": "nogo-commutant",
+   "kind": "no-go",
+   "lean": "GaiMua.Research.StandardConjectures.Rosati.nogo_commutant",
+   "no_go": "the stand-in 'commutes with Frobenius' for 'lies in ℝ[π]': an exotic self-adjoint b, b² = −1"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P35 run 1: the glue edge is declared for K3n-Fp; the nonderogatory type refines it (is_a, catalogue type lattice)"
+  }
+ ]
+}

@@ -1,0 +1,1012 @@
+{
+ "contracts": [
+  {
+   "id": "ALG-001",
+   "title": "Foundation Reference Resolver",
+   "class_code": "ALG-E",
+   "binding": "registry",
+   "term": "finite_graph",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-002",
+   "title": "Transformation Reference Resolver",
+   "class_code": "ALG-E",
+   "binding": "registry",
+   "term": "finite_graph",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-003",
+   "title": "Scope and Bound Checker",
+   "class_code": "ALG-E",
+   "binding": "governance",
+   "term": "finite_polynomial",
+   "implemented_by": "scope"
+  },
+  {
+   "id": "ALG-004",
+   "title": "Epistemic Transition Gate",
+   "class_code": "ALG-E",
+   "binding": "governance",
+   "term": "finite_graph",
+   "implemented_by": "migration"
+  },
+  {
+   "id": "ALG-005",
+   "title": "Source-to-IR Compiler",
+   "class_code": "ALG-C",
+   "binding": "formal",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-006",
+   "title": "Target-Fidelity Guard and Obligation Generator",
+   "class_code": "ALG-C",
+   "binding": "formal",
+   "term": "formal_adapter",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-007",
+   "title": "Universe and Variance Checker",
+   "class_code": "ALG-C",
+   "binding": "formal",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-008",
+   "title": "Diagram Commutativity Checker",
+   "class_code": "ALG-C",
+   "binding": "formal",
+   "term": "backend_parametric",
+   "implemented_by": "commuting"
+  },
+  {
+   "id": "ALG-009",
+   "title": "Dependency-Closure Builder",
+   "class_code": "ALG-E",
+   "binding": "registry",
+   "term": "finite_graph",
+   "implemented_by": "dependency_closure"
+  },
+  {
+   "id": "ALG-010",
+   "title": "Lean Kernel, Axiom, and Proof-Receipt Auditor",
+   "class_code": "ALG-C",
+   "binding": "formal",
+   "term": "formal_adapter",
+   "implemented_by": "check"
+  },
+  {
+   "id": "ALG-011",
+   "title": "Failure Minimizer",
+   "class_code": "ALG-H",
+   "binding": "governance",
+   "term": "budgeted",
+   "implemented_by": "failure_minimizer"
+  },
+  {
+   "id": "ALG-012",
+   "title": "Stale-Artifact Propagator",
+   "class_code": "ALG-E",
+   "binding": "governance",
+   "term": "finite_graph",
+   "implemented_by": "stale"
+  },
+  {
+   "id": "ALG-013",
+   "title": "Finitely Presented Algebra Normalizer",
+   "class_code": "ALG-C",
+   "binding": "scheme",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-014",
+   "title": "Affine Scheme Builder",
+   "class_code": "ALG-E",
+   "binding": "scheme",
+   "term": "finite_polynomial",
+   "implemented_by": "spec_morphism"
+  },
+  {
+   "id": "ALG-015",
+   "title": "Affine Fiber-Product Compiler",
+   "class_code": "ALG-E",
+   "binding": "scheme",
+   "term": "backend_parametric",
+   "implemented_by": "fibre_product"
+  },
+  {
+   "id": "ALG-016",
+   "title": "Affine-Cover Scheme Gluer",
+   "class_code": "ALG-C",
+   "binding": "scheme",
+   "term": "backend_parametric",
+   "implemented_by": "glue"
+  },
+  {
+   "id": "ALG-017",
+   "title": "Morphism-Property Obligation Generator",
+   "class_code": "ALG-E",
+   "binding": "scheme",
+   "term": "finite_polynomial",
+   "implemented_by": "morphism_obligations"
+  },
+  {
+   "id": "ALG-018",
+   "title": "Finite Category Validator",
+   "class_code": "ALG-E",
+   "binding": "site",
+   "term": "finite_polynomial",
+   "implemented_by": "poset"
+  },
+  {
+   "id": "ALG-019",
+   "title": "Finite Pretopology Validator",
+   "class_code": "ALG-E",
+   "binding": "site",
+   "term": "finite_enumerative",
+   "implemented_by": "site"
+  },
+  {
+   "id": "ALG-020",
+   "title": "Presheaf Functoriality Checker",
+   "class_code": "ALG-E",
+   "binding": "site",
+   "term": "finite_polynomial",
+   "implemented_by": "presheaf"
+  },
+  {
+   "id": "ALG-021",
+   "title": "Finite Sheaf Checker",
+   "class_code": "ALG-E",
+   "binding": "site",
+   "term": "finite_enumerative",
+   "implemented_by": "sheaf"
+  },
+  {
+   "id": "ALG-022",
+   "title": "Cech-Nerve Constructor",
+   "class_code": "ALG-E",
+   "binding": "site",
+   "term": "finite_enumerative",
+   "implemented_by": "nerve"
+  },
+  {
+   "id": "ALG-023",
+   "title": "Cech-Cocycle Checker",
+   "class_code": "ALG-E",
+   "binding": "site",
+   "term": "finite_enumerative",
+   "implemented_by": "cocycle"
+  },
+  {
+   "id": "ALG-024",
+   "title": "Descent Certifier",
+   "class_code": "ALG-C",
+   "binding": "site",
+   "term": "finite_enumerative",
+   "implemented_by": "section_descent"
+  },
+  {
+   "id": "ALG-025",
+   "title": "Cover-Refinement Planner",
+   "class_code": "ALG-H",
+   "binding": "site",
+   "term": "budgeted",
+   "implemented_by": "cover_refinement_planner"
+  },
+  {
+   "id": "ALG-026",
+   "title": "Hypercover Obligation Generator",
+   "class_code": "ALG-B",
+   "binding": "site",
+   "term": "bounded",
+   "implemented_by": "hypercover_obligations"
+  },
+  {
+   "id": "ALG-027",
+   "title": "Finite-Etale Algebra Checker",
+   "class_code": "ALG-C",
+   "binding": "etale_six",
+   "term": "backend_parametric",
+   "implemented_by": "etale"
+  },
+  {
+   "id": "ALG-028",
+   "title": "Etale Cover Registry Builder",
+   "class_code": "ALG-E",
+   "binding": "etale_six",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-029",
+   "title": "Finite Galois-Category Analyzer",
+   "class_code": "ALG-E",
+   "binding": "etale_six",
+   "term": "finite_enumerative",
+   "implemented_by": "action"
+  },
+  {
+   "id": "ALG-030",
+   "title": "Fundamental-Group Quotient Extractor",
+   "class_code": "ALG-C",
+   "binding": "etale_six",
+   "term": "finite_enumerative",
+   "implemented_by": "action_quotient"
+  },
+  {
+   "id": "ALG-031",
+   "title": "Groupoid-Descent Checker",
+   "class_code": "ALG-E",
+   "binding": "site",
+   "term": "finite_enumerative",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-032",
+   "title": "Presented-Stack Atlas Checker",
+   "class_code": "ALG-C",
+   "binding": "site",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-033",
+   "title": "Inertia and Stabilizer Profiler",
+   "class_code": "ALG-E",
+   "binding": "site",
+   "term": "finite_enumerative",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-034",
+   "title": "Six-Functor Type Checker",
+   "class_code": "ALG-E",
+   "binding": "etale_six",
+   "term": "finite_polynomial",
+   "implemented_by": "six_type"
+  },
+  {
+   "id": "ALG-035",
+   "title": "Adjunction-Unit/Counit Obligation Builder",
+   "class_code": "ALG-E",
+   "binding": "etale_six",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-036",
+   "title": "Beck-Chevalley Obligation Builder",
+   "class_code": "ALG-E",
+   "binding": "etale_six",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-037",
+   "title": "Projection-Formula Obligation Builder",
+   "class_code": "ALG-E",
+   "binding": "etale_six",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-038",
+   "title": "Duality Obligation Builder",
+   "class_code": "ALG-E",
+   "binding": "etale_six",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-039",
+   "title": "Finite Nori-Diagram Builder",
+   "class_code": "ALG-E",
+   "binding": "motive",
+   "term": "finite_graph",
+   "implemented_by": "diagram"
+  },
+  {
+   "id": "ALG-040",
+   "title": "Realization Compiler",
+   "class_code": "ALG-C",
+   "binding": "motive",
+   "term": "finite_polynomial",
+   "implemented_by": "realisation"
+  },
+  {
+   "id": "ALG-041",
+   "title": "Multi-Realization Compatibility Checker",
+   "class_code": "ALG-C",
+   "binding": "motive",
+   "term": "finite_polynomial",
+   "implemented_by": "compatibility"
+  },
+  {
+   "id": "ALG-042",
+   "title": "Natural-Endomorphism Solver",
+   "class_code": "ALG-E",
+   "binding": "motive",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-043",
+   "title": "Endomorphism-Algebra Constructor",
+   "class_code": "ALG-E",
+   "binding": "motive",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-044",
+   "title": "Finite Comodule-Proxy Constructor",
+   "class_code": "ALG-C",
+   "binding": "motive",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-045",
+   "title": "Idempotent Extractor",
+   "class_code": "ALG-C",
+   "binding": "motive",
+   "term": "backend_parametric",
+   "implemented_by": "idempotent"
+  },
+  {
+   "id": "ALG-046",
+   "title": "Chow-Facade Validator",
+   "class_code": "ALG-C",
+   "binding": "motive",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-047",
+   "title": "Realization-Prism Builder",
+   "class_code": "ALG-E",
+   "binding": "motive",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-048",
+   "title": "Motivic Signature Matcher",
+   "class_code": "ALG-B",
+   "binding": "motive",
+   "term": "bounded",
+   "implemented_by": "signature_matcher"
+  },
+  {
+   "id": "ALG-049",
+   "title": "Bridge-Plan Synthesizer",
+   "class_code": "ALG-H",
+   "binding": "motive",
+   "term": "budgeted",
+   "implemented_by": "bridge_plan"
+  },
+  {
+   "id": "ALG-050",
+   "title": "MUE Non-Equivalence Recorder",
+   "class_code": "ALG-E",
+   "binding": "motive",
+   "term": "finite_polynomial",
+   "implemented_by": "disagreement"
+  },
+  {
+   "id": "ALG-051",
+   "title": "Bounded-Complex Validator",
+   "class_code": "ALG-E",
+   "binding": "homological",
+   "term": "backend_parametric",
+   "implemented_by": "complex"
+  },
+  {
+   "id": "ALG-052",
+   "title": "Spectral-Sequence Page Propagator",
+   "class_code": "ALG-E",
+   "binding": "homological",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-053",
+   "title": "Differential Candidate Generator",
+   "class_code": "ALG-H",
+   "binding": "homological",
+   "term": "budgeted",
+   "implemented_by": "differential_candidates"
+  },
+  {
+   "id": "ALG-054",
+   "title": "Convergence Obligation Manager",
+   "class_code": "ALG-C",
+   "binding": "homological",
+   "term": "formal_adapter",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-055",
+   "title": "Cotangent-Obstruction Compiler",
+   "class_code": "ALG-C",
+   "binding": "homological",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-056",
+   "title": "Finite-Nerve Constructor",
+   "class_code": "ALG-E",
+   "binding": "homological",
+   "term": "finite_enumerative",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-057",
+   "title": "Truncated-Coherence Checker",
+   "class_code": "ALG-C",
+   "binding": "homological",
+   "term": "bounded",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-058",
+   "title": "Homotopy-Transport Obligation Builder",
+   "class_code": "ALG-E",
+   "binding": "homological",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-059",
+   "title": "Explicit-Ideal Almost-Zero Checker",
+   "class_code": "ALG-C",
+   "binding": "almost",
+   "term": "backend_parametric",
+   "implemented_by": "almost_zero"
+  },
+  {
+   "id": "ALG-060",
+   "title": "Explicit-Ideal Almost-Exactness Profiler",
+   "class_code": "ALG-C",
+   "binding": "almost",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-061",
+   "title": "Perfectoid Input Validator",
+   "class_code": "ALG-C",
+   "binding": "perfectoid",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-062",
+   "title": "Typed Tilt/Untilt Constructor",
+   "class_code": "ALG-B",
+   "binding": "perfectoid",
+   "term": "bounded",
+   "implemented_by": "tilt_untilt"
+  },
+  {
+   "id": "ALG-063",
+   "title": "Valuation Error Propagator",
+   "class_code": "ALG-B",
+   "binding": "perfectoid",
+   "term": "bounded",
+   "implemented_by": "valuation_propagator"
+  },
+  {
+   "id": "ALG-064",
+   "title": "Prism Validator",
+   "class_code": "ALG-C",
+   "binding": "prismatic",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-065",
+   "title": "Frobenius/Nygaard Data Checker",
+   "class_code": "ALG-C",
+   "binding": "prismatic",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-066",
+   "title": "Prismatic Comparison-Fan Builder",
+   "class_code": "ALG-B",
+   "binding": "prismatic",
+   "term": "bounded",
+   "implemented_by": "comparison_fan"
+  },
+  {
+   "id": "ALG-067",
+   "title": "Finite Condensed-Site Builder",
+   "class_code": "ALG-E",
+   "binding": "condensed",
+   "term": "finite_enumerative",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-068",
+   "title": "Condensed Sheaf Checker",
+   "class_code": "ALG-E",
+   "binding": "condensed",
+   "term": "finite_enumerative",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-069",
+   "title": "Solid-Exactness Obligation Generator",
+   "class_code": "ALG-E",
+   "binding": "condensed",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-070",
+   "title": "Profinite Inverse-System and Truncation Validator",
+   "class_code": "ALG-C",
+   "binding": "anabelian",
+   "term": "bounded",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-071",
+   "title": "Outer-Action and Inner-Ambiguity Normalizer",
+   "class_code": "ALG-C",
+   "binding": "anabelian",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-072",
+   "title": "Decomposition/Inertia and Enriched-Shadow Profiler",
+   "class_code": "ALG-C",
+   "binding": "anabelian",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-073",
+   "title": "Anabelian Theorem-Adapter Certifier",
+   "class_code": "ALG-C",
+   "binding": "anabelian",
+   "term": "formal_adapter",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-074",
+   "title": "Reconstruction-Boundary Counterexample Searcher",
+   "class_code": "ALG-H",
+   "binding": "anabelian",
+   "term": "budgeted",
+   "implemented_by": "reconstruction_counterexample"
+  },
+  {
+   "id": "ALG-075",
+   "title": "Anabelian-IUT Object and Theater Compiler",
+   "class_code": "ALG-C",
+   "binding": "plane_boundary",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-076",
+   "title": "Alien-Copy, Label, and History Ledger",
+   "class_code": "ALG-E",
+   "binding": "theater",
+   "term": "finite_graph",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-077",
+   "title": "Link-Capability and Non-Collapse Certifier",
+   "class_code": "ALG-C",
+   "binding": "theater",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-078",
+   "title": "Theater-Mediated Comparison Procedure",
+   "class_code": "ALG-R",
+   "binding": "theater",
+   "term": "research_budgeted",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-079",
+   "title": "Comparison-Prism Witness Validator",
+   "class_code": "ALG-C",
+   "binding": "theater",
+   "term": "finite_enumerative",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-080",
+   "title": "Literal-IUT Formalization and Consequence Firewall",
+   "class_code": "ALG-C",
+   "binding": "iut",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-081",
+   "title": "TRE Campaign Compiler",
+   "class_code": "ALG-E",
+   "binding": "gmus",
+   "term": "finite_graph",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-082",
+   "title": "TNCA Obstruction Classifier",
+   "class_code": "ALG-H",
+   "binding": "gmus",
+   "term": "budgeted",
+   "implemented_by": "deficit_classifier"
+  },
+  {
+   "id": "ALG-083",
+   "title": "TNCA Operator Retriever",
+   "class_code": "ALG-H",
+   "binding": "gmus",
+   "term": "budgeted",
+   "implemented_by": "operator_retriever"
+  },
+  {
+   "id": "ALG-084",
+   "title": "TNCA World-Spec Synthesizer",
+   "class_code": "ALG-R",
+   "binding": "gmus",
+   "term": "research_budgeted",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-085",
+   "title": "TNCA World Validator",
+   "class_code": "ALG-C",
+   "binding": "gmus",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-086",
+   "title": "TNRA World Router",
+   "class_code": "ALG-H",
+   "binding": "gmus",
+   "term": "budgeted",
+   "implemented_by": "world_router"
+  },
+  {
+   "id": "ALG-087",
+   "title": "TNRA Bounded Materializer",
+   "class_code": "ALG-B",
+   "binding": "gmus",
+   "term": "bounded",
+   "implemented_by": "bounded_materializer"
+  },
+  {
+   "id": "ALG-088",
+   "title": "TNRA Local Solver Dispatcher",
+   "class_code": "ALG-E",
+   "binding": "gmus",
+   "term": "finite_graph",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-089",
+   "title": "TNRA Local-Result Gluer",
+   "class_code": "ALG-C",
+   "binding": "gmus",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-090",
+   "title": "TNRA World Transporter",
+   "class_code": "ALG-C",
+   "binding": "gmus",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-091",
+   "title": "TRE Coupled-Loop Controller",
+   "class_code": "ALG-R",
+   "binding": "gmus",
+   "term": "research_budgeted",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-092",
+   "title": "GRA Operator-Event Extractor",
+   "class_code": "ALG-H",
+   "binding": "gra",
+   "term": "budgeted",
+   "implemented_by": "event_extractor"
+  },
+  {
+   "id": "ALG-093",
+   "title": "GRA Higher-Cognitive-Graph Builder",
+   "class_code": "ALG-H",
+   "binding": "gra",
+   "term": "budgeted",
+   "implemented_by": "cognitive_graph"
+  },
+  {
+   "id": "ALG-094",
+   "title": "GRA-TRE Adjudicator",
+   "class_code": "ALG-H",
+   "binding": "gra",
+   "term": "budgeted",
+   "implemented_by": "adjudicator"
+  },
+  {
+   "id": "ALG-095",
+   "title": "Structure-Motif Miner",
+   "class_code": "ALG-H",
+   "binding": "gmls",
+   "term": "budgeted",
+   "implemented_by": "motif_miner"
+  },
+  {
+   "id": "ALG-096",
+   "title": "Lexicon Former",
+   "class_code": "ALG-H",
+   "binding": "gmls",
+   "term": "budgeted",
+   "implemented_by": "lexicon_former"
+  },
+  {
+   "id": "ALG-097",
+   "title": "Notation Forge",
+   "class_code": "ALG-H",
+   "binding": "gmls",
+   "term": "budgeted",
+   "implemented_by": "notation_forge"
+  },
+  {
+   "id": "ALG-098",
+   "title": "Grammar Synthesizer",
+   "class_code": "ALG-H",
+   "binding": "gmls",
+   "term": "budgeted",
+   "implemented_by": "grammar_synthesizer"
+  },
+  {
+   "id": "ALG-099",
+   "title": "Formal Semantic Grounder",
+   "class_code": "ALG-C",
+   "binding": "gmls",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-100",
+   "title": "Theory Reconstructor",
+   "class_code": "ALG-R",
+   "binding": "gmls",
+   "term": "research_budgeted",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-101",
+   "title": "Axiom Dependency Analyzer",
+   "class_code": "ALG-C",
+   "binding": "gmls",
+   "term": "formal_adapter",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-102",
+   "title": "Axiom Minimizer",
+   "class_code": "ALG-C",
+   "binding": "gmls",
+   "term": "formal_adapter",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-103",
+   "title": "Target-Fidelity Certifier",
+   "class_code": "ALG-C",
+   "binding": "gmls",
+   "term": "formal_adapter",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-104",
+   "title": "GCA Context Compiler",
+   "class_code": "ALG-E",
+   "binding": "gca_gdra",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-105",
+   "title": "GCA Cover Planner",
+   "class_code": "ALG-H",
+   "binding": "gca_gdra",
+   "term": "budgeted",
+   "implemented_by": "cover_planner"
+  },
+  {
+   "id": "ALG-106",
+   "title": "GCA Obstruction Analyzer",
+   "class_code": "ALG-H",
+   "binding": "gca_gdra",
+   "term": "budgeted",
+   "implemented_by": "obstruction_analyzer"
+  },
+  {
+   "id": "ALG-107",
+   "title": "GDRA Descent Planner",
+   "class_code": "ALG-H",
+   "binding": "gca_gdra",
+   "term": "budgeted",
+   "implemented_by": "descent_planner"
+  },
+  {
+   "id": "ALG-108",
+   "title": "GDRA Overlap Checker",
+   "class_code": "ALG-C",
+   "binding": "gca_gdra",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-109",
+   "title": "GDRA Promotion Gate",
+   "class_code": "ALG-E",
+   "binding": "gca_gdra",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-110",
+   "title": "AURORA World and Manifestation Checker",
+   "class_code": "ALG-C",
+   "binding": "gca_gdra",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-111",
+   "title": "AURORA Identity-Ladder Checker",
+   "class_code": "ALG-C",
+   "binding": "gca_gdra",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-112",
+   "title": "AURORA Reconstruction Proposer",
+   "class_code": "ALG-R",
+   "binding": "gca_gdra",
+   "term": "research_budgeted",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-113",
+   "title": "Type-Directed Retriever",
+   "class_code": "ALG-H",
+   "binding": "proof",
+   "term": "budgeted",
+   "implemented_by": "type_directed_retriever"
+  },
+  {
+   "id": "ALG-114",
+   "title": "Proof-State Searcher",
+   "class_code": "ALG-H",
+   "binding": "proof",
+   "term": "budgeted",
+   "implemented_by": "proof_search"
+  },
+  {
+   "id": "ALG-115",
+   "title": "Lemma Inventor",
+   "class_code": "ALG-R",
+   "binding": "proof",
+   "term": "research_budgeted",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-116",
+   "title": "Proof Repairer",
+   "class_code": "ALG-H",
+   "binding": "proof",
+   "term": "budgeted",
+   "implemented_by": "proof_repair"
+  },
+  {
+   "id": "ALG-117",
+   "title": "Small-Model/Counterexample Searcher",
+   "class_code": "ALG-C",
+   "binding": "proof",
+   "term": "bounded",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-118",
+   "title": "Obstruction-Driven Conjecture Generator",
+   "class_code": "ALG-R",
+   "binding": "proof",
+   "term": "research_budgeted",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-119",
+   "title": "Novelty and Duplicate Analyzer",
+   "class_code": "ALG-H",
+   "binding": "proof",
+   "term": "budgeted",
+   "implemented_by": "novelty_analyzer"
+  },
+  {
+   "id": "ALG-120",
+   "title": "Calibration and Abstention Evaluator",
+   "class_code": "ALG-E",
+   "binding": "evaluation",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-121",
+   "title": "Reproducibility Manifest Builder",
+   "class_code": "ALG-E",
+   "binding": "evaluation",
+   "term": "finite_graph",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-122",
+   "title": "Resource and Complexity Accountant",
+   "class_code": "ALG-E",
+   "binding": "evaluation",
+   "term": "finite_polynomial",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-123",
+   "title": "Pro-Etale Semantic-Contract Validator",
+   "class_code": "ALG-C",
+   "binding": "proetale",
+   "term": "backend_parametric",
+   "implemented_by": null
+  },
+  {
+   "id": "ALG-124",
+   "title": "Bounded v-Site and Diamond-Atlas Checker",
+   "class_code": "ALG-B",
+   "binding": "proetale",
+   "term": "bounded",
+   "implemented_by": "v_atlas"
+  },
+  {
+   "id": "ALG-125",
+   "title": "Arithmetic-Moduli Strategy-Graph Compiler",
+   "class_code": "ALG-H",
+   "binding": "arithmetic",
+   "term": "budgeted",
+   "implemented_by": "strategy_graph"
+  },
+  {
+   "id": "ALG-126",
+   "title": "Pila-Zannier-Tsimerman Dependency Tracker",
+   "class_code": "ALG-C",
+   "binding": "arithmetic",
+   "term": "finite_graph",
+   "implemented_by": null
+  }
+ ]
+}

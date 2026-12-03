@@ -1,0 +1,68 @@
+{
+ "id": "macros-gmls-2",
+ "version": "1",
+ "source": "GMLS EBL of the kernel-checked arithmetic chain of P40 N2",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.MotiveBlocks"
+ ],
+ "entries": [
+  {
+   "kind": "edge",
+   "edge_kind": "macro",
+   "layer": "GMLS",
+   "carries": [
+    "exists",
+    "forall"
+   ],
+   "target_types": [
+    "K3n-Fp-fh"
+   ],
+   "conclusion": "HR2",
+   "premises": [
+    {
+     "prop": "ShimLift",
+     "world": "self"
+    },
+    {
+     "prop": "EtalePeriod",
+     "world": "self"
+    },
+    {
+     "prop": "FormalBrauer",
+     "world": "self"
+    },
+    {
+     "prop": "MarkmanHI",
+     "world": "self"
+    },
+    {
+     "prop": "KisinCompact",
+     "world": "self"
+    },
+    {
+     "prop": "FrobComm",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.Atlas.edge_glue W (GaiMua.Research.StandardConjectures.MotiveBlocks.edge_center W F (Classical.choose (hImpC ({0}) ({1}) ({2}) ({3}) ({4}))) (Classical.choose (Classical.choose_spec (hImpC ({0}) ({1}) ({2}) ({3}) ({4})))) (Classical.choose (Classical.choose_spec (Classical.choose_spec (hImpC ({0}) ({1}) ({2}) ({3}) ({4}))))) (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hImpC ({0}) ({1}) ({2}) ({3}) ({4}))))).1 (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hImpC ({0}) ({1}) ({2}) ({3}) ({4}))))).2.1 (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hImpC ({0}) ({1}) ({2}) ({3}) ({4}))))).2.2 ({5}))",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)",
+    "(F : GaiMua.Research.StandardConjectures.Rosati.Frob (Fin (W.k + 1)) (Matrix.diagonal W.d))",
+    "(PShim PEt PBr PMk PKis : Prop)",
+    "(hImpC : PShim → PEt → PBr → PMk → PKis → ∃ (p : Polynomial ℝ) (L Li : Matrix (Fin (W.k + 1)) (Fin (W.k + 1)) ℝ), L * Li = 1 ∧ Li * L = 1 ∧ L.transpose * L = Matrix.diagonal W.d * Polynomial.aeval F.π p)"
+   ],
+   "status_of_inputs": "C",
+   "components": [
+    "atlas-edges/glue",
+    "iik-chain/center",
+    "iik-chain/iik-transfer-compact"
+   ],
+   "provenance": "EBL of a kernel-checked chain (GMLS)",
+   "id": "arith-K3n-fh",
+   "generic_statement": "∀ (W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld) (F : GaiMua.Research.StandardConjectures.Rosati.Frob (Fin (W.k + 1)) (Matrix.diagonal W.d)) (PShim PEt PBr PMk PKis : Prop) (hImpC : PShim → PEt → PBr → PMk → PKis → ∃ (p : Polynomial ℝ) (L Li : Matrix (Fin (W.k + 1)) (Fin (W.k + 1)) ℝ), L * Li = 1 ∧ Li * L = 1 ∧ L.transpose * L = Matrix.diagonal W.d * Polynomial.aeval F.π p) (hShim : PShim) (hEt : PEt) (hBr : PBr) (hMk : PMk) (hKis : PKis) (hcomm : ∀ S, GaiMua.Research.StandardConjectures.Atlas.AlgClass W S → GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * F.π = F.π * (GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d)), GaiMua.Research.StandardConjectures.Atlas.HR2 W",
+   "generic_proof": "by intro W F PShim PEt PBr PMk PKis hImpC hShim hEt hBr hMk hKis hcomm; exact GaiMua.Research.StandardConjectures.Atlas.edge_glue W (GaiMua.Research.StandardConjectures.MotiveBlocks.edge_center W F (Classical.choose (hImpC (hShim) (hEt) (hBr) (hMk) (hKis))) (Classical.choose (Classical.choose_spec (hImpC (hShim) (hEt) (hBr) (hMk) (hKis)))) (Classical.choose (Classical.choose_spec (Classical.choose_spec (hImpC (hShim) (hEt) (hBr) (hMk) (hKis))))) (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hImpC (hShim) (hEt) (hBr) (hMk) (hKis))))).1 (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hImpC (hShim) (hEt) (hBr) (hMk) (hKis))))).2.1 (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hImpC (hShim) (hEt) (hBr) (hMk) (hKis))))).2.2 (hcomm))"
+  }
+ ]
+}

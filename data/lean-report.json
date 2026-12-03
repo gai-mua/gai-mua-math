@@ -1,0 +1,85 @@
+{
+ "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib_rev": "b7fb16a940e9d6383e4376cecea18bb818a2d2e3",
+ "sources": {
+  "GaiMua/Core/Authority/NoSelfAuthorization.lean": "31e52ee04991309adc149ecd14cb252082c586ce02ee73e45c998d1084546b1a",
+  "GaiMua/Core/Kernel/Advantage.lean": "42c96f608e6a5278bd0e2ea4fcc69ffd3a3f6b991b222d7a93359f1fe799d004",
+  "GaiMua/Core/Math/FiniteSheaf.lean": "c82c6676e446d77b3fa5b95f1c6131cc1fdfdbee4ff3ab8ea80a4ca005fa4e82",
+  "GaiMua/Core/Status/Basic.lean": "092f66b48e01fd647e3f87ca4bffa5eb5f7d905d0e8467b167ddc036c2556d90"
+ },
+ "theorems": [
+  {
+   "name": "GaiMua.Status.compose_le",
+   "file": "GaiMua/Core/Status/Basic.lean",
+   "clause": "GM-STS-003",
+   "statement": "a conclusion is never above any of its premises in the admissibility order",
+   "axioms": [
+    "propext"
+   ]
+  },
+  {
+   "name": "GaiMua.Status.compose_eq_E_iff",
+   "file": "GaiMua/Core/Status/Basic.lean",
+   "clause": "GM-STS-003",
+   "statement": "a conclusion is E exactly when every premise is E",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GaiMua.Status.compose_of_Q_mem",
+   "file": "GaiMua/Core/Status/Basic.lean",
+   "clause": "GM-STS-003",
+   "statement": "one Q premise makes the conclusion Q",
+   "axioms": [
+    "propext"
+   ]
+  },
+  {
+   "name": "GaiMua.Authority.no_self_authorization",
+   "file": "GaiMua/Core/Authority/NoSelfAuthorization.lean",
+   "clause": "GM-PRM-027",
+   "statement": "in every reachable state no module signs or activates an artifact it produced",
+   "axioms": [
+    "propext"
+   ]
+  },
+  {
+   "name": "GaiMua.FiniteCover.decidableIsSheafFor",
+   "file": "GaiMua/Core/Math/FiniteSheaf.lean",
+   "clause": "GM-SIT-005",
+   "statement": "the sheaf condition for a finite covering family is decidable",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GaiMua.advantage_eq_laplacian",
+   "file": "GaiMua/Core/Kernel/Advantage.lean",
+   "clause": "GM-TOP-161",
+   "statement": "the group-relative advantage is 1/n times the complete-graph Laplacian of the rewards",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "open": [
+  {
+   "statement": "Čech degree-one obstruction ↔ gluing for finite groups",
+   "clause": "GM-SIT-014",
+   "status": "O",
+   "evidence_required": "a finite-group formalisation of the degree-one obstruction and its vanishing criterion"
+  },
+  {
+   "statement": "AURORA-K0 unique parsing, determinism of context operations, substitution preservation",
+   "clause": "GM-FML-065",
+   "status": "O",
+   "evidence_required": "the K0 metatheory obligations of §71.6, open until a receipt names an independent reviewer; the machine evidence supplied is in §C.3"
+  }
+ ]
+}

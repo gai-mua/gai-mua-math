@@ -1,0 +1,123 @@
+{
+ "id": "iik-gen-split",
+ "version": "2",
+ "source": "U6: the link IIK-gen split along the proof of IIK21 §2, §6–9, read from the sources 2026-11-24 (session analysis D48; the lattice link proved in Lean)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.LatticeK3n"
+ ],
+ "entries": [
+  {
+   "id": "LatticeTilde",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LatticeK3n.lattice_modp",
+   "logic": "exists",
+   "goal_template": "PLat"
+  },
+  {
+   "id": "CrysComparison",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PCrys"
+  },
+  {
+   "id": "HodgeNewtonK3type",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PHN"
+  },
+  {
+   "id": "iik-sec7-9-transfer",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp-fh"
+   ],
+   "conclusion": "ShimLift",
+   "premises": [
+    {
+     "prop": "LatticeTilde",
+     "world": "self"
+    },
+    {
+     "prop": "CrysComparison",
+     "world": "self"
+    },
+    {
+     "prop": "HodgeNewtonK3type",
+     "world": "self"
+    },
+    {
+     "prop": "FormalBrauer",
+     "world": "self"
+    },
+    {
+     "prop": "EtalePeriod",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hImpShim ({0}) ({1}) ({2}) ({3}) ({4})",
+   "binders": [
+    "(PShim : Prop)",
+    "(PLat : Prop)",
+    "(PCrys : Prop)",
+    "(PHN : Prop)",
+    "(PBr : Prop)",
+    "(PEt : Prop)",
+    "(hImpShim : PLat → PCrys → PHN → PBr → PEt → PShim)"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis of IIK21: the K3-specific inputs of §6–9 are Lemma 2.1 (lattice), Prop. 6.4 (crystalline comparison, [49] Cor. 5.14 / BMS), Lemma 6.8 and Prop. 6.6 (Hodge polygon (1, r−2, 1), Hodge–Newton, D(Br̂) = slope < 1 part), Prop. 4.6 and §5 (étale Kuga–Satake morphism); §7 (Thm 7.1, liftings of points of the Shimura variety), §8 (Kisin's group, Lemma 8.3), Lemma 9.6 and the proof of Thm 9.7 use only these and Shimura-variety facts; each input has a K3^[n] counterpart below; unrefereed, status C"
+  },
+  {
+   "id": "Lattice-2.1-K3n",
+   "kind": "literature",
+   "conclusion": "LatticeTilde",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hLat",
+   "binder": "(hLat : PLat)",
+   "status_of_inputs": "E-conditional",
+   "source": "LatticeK3n.lattice_modp (Lean, three axioms) with Nikulin's discriminant-group length bound (p > n + 1 ⇒ p ∤ 2(n−1)) and Eichler's criterion; engine check 238 168 cases, no failure"
+  },
+  {
+   "id": "Yang-3.3.9d",
+   "kind": "literature",
+   "conclusion": "CrysComparison",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hCrys",
+   "binder": "(hCrys : PCrys)",
+   "status_of_inputs": "E-conditional",
+   "source": "Z. Yang, Adv. Math. 417 (2023), Thm (3.3.9)(b)(d): ℓ-adic isometry and the isomorphism of crystals L_cris(−1) ≅ P²_cris preserving Frobenius (replaces [49] Cor. 5.14 in IIK21 Prop. 6.4)"
+  },
+  {
+   "id": "Katz-HN",
+   "kind": "literature",
+   "conclusion": "HodgeNewtonK3type",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hHN",
+   "binder": "(hHN : PHN)",
+   "status_of_inputs": "E-conditional",
+   "source": "Katz, Slope filtration of F-crystals (Thm 1.6.1, Hodge–Newton decomposition): a K3-type crystal (Hodge numbers (1, r − 2, 1); for K3^[n], r = 22 primitive) of finite height h splits into slopes 1 − 1/h, 1, 1 + 1/h (IIK21 Lemma 6.8 with (W/p)^{r−2} ⊕ W/p², Prop. 6.6)"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P41 run 1: grouped Prop binders of two packs re-bound the same names (PShim, PBr, PEt) and the kernel rejected the chain (type mismatch PShim vs PShim✝); binders are now one per proposition, so the assembler shares them"
+  }
+ ]
+}

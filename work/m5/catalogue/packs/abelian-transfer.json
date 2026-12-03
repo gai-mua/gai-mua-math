@@ -1,0 +1,285 @@
+{
+ "id": "abelian-transfer",
+ "version": "1",
+ "source": "plan v8: the square-root transfer (AbelianTransfer) — every fourfold whose primitive H⁴ embeds by a liftable algebraic correspondence into the cohomology of an abelian variety satisfies A4, from the Hodge standard conjecture for abelian varieties (Milne 2002 + CM Hodge, L-ext); the Gale world W6 and the monomial/quotient worlds W6′; the conditional Tate pipeline",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.AbelianTransfer"
+ ],
+ "entries": [
+  {
+   "id": "TForm",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer",
+   "logic": "exists",
+   "goal_template": "∀ x y, q x (T y) = qU (Φ x) (Φ y)"
+  },
+  {
+   "id": "PhiInj",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ Alg, Φ x = 0 → x = 0"
+  },
+  {
+   "id": "AbPos",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ Alg, Φ x ≠ 0 → 0 < qU (Φ x) (Φ x)"
+  },
+  {
+   "id": "SqrtData",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer",
+   "logic": "exists",
+   "goal_template": "(∀ x, S (S x) = T x) ∧ (∀ x y, q (S x) y = q x (S y)) ∧ (∀ x ∈ Alg, S x ∈ Alg) ∧ (∀ x ∈ Alg, S x = 0 → x = 0)"
+  },
+  {
+   "id": "HT4A",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer",
+   "logic": "forall",
+   "goal_template": "∀ z ∈ Alg, z ≠ 0 → 0 < q z z"
+  },
+  {
+   "id": "gale4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "X_P = {Σ a_{1i} x_i^n = Σ a_{2i} x_i^n = 0} ⊂ P⁶ over F̄_p, P = ker A coordinate-general (all 2×2 minors of A nonzero), p ∤ n, any n ≥ 2: h^{4,0} = h⁰(O_X(2n − 7)) (7, 84, 462, … for n = 4, 5, 6); b₄,prim = 5·N₇ + 7·N₆ (engine, = χ_top count for n = 2..8); a 4-dimensional non-CM family",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "fermat4-ab-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a Fermat fourfold of any degree n over F̄_p, p ∤ n",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "delsarte4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a Delsarte fourfold over F̄_p: Σ_{i=0}^{5} c_i Π_j x_j^{a_ij} = 0 with invertible exponent matrix, smooth, p ∤ det",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "kummer4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a generalized Kummer fourfold K₂(A) of an abelian surface A over F̄_p, p > 3",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "curvequot4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold Y over F̄_p birational to (C₁ × C₂ × C₃ × C₄)/G, G finite acting diagonally, with H⁴_prim(Y) = H⁴_prim(Ỹ)^G after resolution by blow-ups along smooth centres",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "fourfold-tate-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "any smooth projective fourfold over F_q (the conditional Tate pipeline)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "gale-supply",
+   "kind": "literature",
+   "conclusion": "PhiInj",
+   "world_types": [
+    "gale4-Fp"
+   ],
+   "hyp": "hInj",
+   "binder": "(hInj : ∀ x ∈ Alg, Φ x = 0 → x = 0)",
+   "status_of_inputs": "C",
+   "source": "Φ = the transpose of the Gale supply. The morphism f_P : X_P × X_{P^⊥} → F^n_5, ([x], [y]) ↦ [x_i y_i] (a morphism: at most 4 + 1 < 7 coordinates vanish; Σ (x_i y_i)^n = ⟨u, v⟩ = 0 for u ∈ P, v ∈ P^⊥), composed with the Shioda–Katsura correspondence of F^n_5 with a product of Fermat curves, maps H⁵(F)_b ⊗ H¹(C)_{−b} onto W_{P,b} for full-support b (character dims 1 · 5 = 5 = C(5, 4)), and the quotients p_S onto the Fermat fourfold pieces for |S| = 6; the sum is onto H⁴_prim (engine: character sum = χ_top count). Session re-proof of the needed part of OpenAI, Abelian covers, Gale correspondences… (2026), Thm 6.1, Prop 6.2 (Lemma 5.5 evaluation quotient, connectedness of U_{4,7}, smooth proper base change; valid over F̄_p, p ∤ n; classical Gale association, Dolgachev–Ortland, Eisenbud–Popescu; Schoen's quotient). The transpose of a surjection is injective (Poincaré duality on both sides)"
+  },
+  {
+   "id": "sk-supply",
+   "kind": "literature",
+   "conclusion": "PhiInj",
+   "world_types": [
+    "fermat4-ab-Fp"
+   ],
+   "hyp": "hInj",
+   "binder": "(hInj : ∀ x ∈ Alg, Φ x = 0 → x = 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "Shioda–Katsura (Tôhoku Math. J. 31 (1979)): H⁴_prim of the Fermat fourfold is a direct summand of the motive of a product of Fermat curves by algebraic correspondences over ℤ[1/n, ζ_{2n}]; Φ = its transpose, injective (engine: every character covered, fermat.decompose)"
+  },
+  {
+   "id": "delsarte-quotient",
+   "kind": "literature",
+   "conclusion": "PhiInj",
+   "world_types": [
+    "delsarte4-Fp"
+   ],
+   "hyp": "hInj",
+   "binder": "(hInj : ∀ x ∈ Alg, Φ x = 0 → x = 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "a Delsarte hypersurface is a quotient of a Fermat hypersurface by a finite group of diagonal roots of unity (Shioda, Amer. J. Math. 108 (1986) §1; the map x_j ↦ Π y_k^{b_jk} with B = adj(A)), up to resolution; pullback is injective on H⁴_prim, composed with sk-supply"
+  },
+  {
+   "id": "kummer-motive",
+   "kind": "literature",
+   "conclusion": "PhiInj",
+   "world_types": [
+    "kummer4-Fp"
+   ],
+   "hyp": "hInj",
+   "binder": "(hInj : ∀ x ∈ Alg, Φ x = 0 → x = 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "the Chow motive of K_n(A) is a direct summand of ⊕ h(A^k)(j) by algebraic correspondences (de Cataldo–Migliorini, J. Algebra 251 (2002) for A^[n]; the generalized Kummer as the fibre of A^[n+1] → A, Xu, Algebraic cycles on generalized Kummer varieties, 2018); defined over W"
+  },
+  {
+   "id": "curve-quotient",
+   "kind": "literature",
+   "conclusion": "PhiInj",
+   "world_types": [
+    "curvequot4-Fp"
+   ],
+   "hyp": "hInj",
+   "binder": "(hInj : ∀ x ∈ Alg, Φ x = 0 → x = 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "H⁴_prim(Y) ⊂ H⁴(Π C_i)^G ⊕ (exceptional parts of blow-ups along smooth centres: surfaces and curves, whose H⁰, H¹, H² are abelian or Lefschetz) by pullback; H⁴(Π C_i) = ⊕ ⊗ H^{a_i}(C_i), each H¹(C_i) = H¹(Jac C_i); Φ = the Künneth and Abel–Jacobi correspondences into ⊗ H¹(Jac C_i), injective"
+  },
+  {
+   "id": "tate-xa-conjecture",
+   "kind": "literature",
+   "conclusion": "PhiInj",
+   "world_types": [
+    "fourfold-tate-Fp"
+   ],
+   "hyp": "hInj",
+   "binder": "(hInj : ∀ x ∈ Alg, Φ x = 0 → x = 0)",
+   "status_of_inputs": "conjecture",
+   "source": "the Tate conjecture for X × A for the abelian varieties A predicted by Honda–Tate from the Frobenius on H⁴(X)(2) (Milne, arXiv:2011.06563: Tate for X × A with Frobenius semisimple implies the Hodge standard conjecture); open"
+  },
+  {
+   "id": "lefschetz-star-abelian",
+   "kind": "literature",
+   "conclusion": "TForm",
+   "world_types": [
+    "gale4-Fp",
+    "fermat4-ab-Fp",
+    "delsarte4-Fp",
+    "kummer4-Fp",
+    "curvequot4-Fp",
+    "fourfold-tate-Fp"
+   ],
+   "hyp": "hTF",
+   "binder": "(hTF : ∀ x y, q x (T y) = qU (Φ x) (Φ y))",
+   "status_of_inputs": "E-conditional",
+   "source": "q_U(a, b) = ⟨a, ∗_L b⟩ on the algebraic classes of A, ∗_L the Lefschetz star, algebraic for abelian varieties (Lieberman, Amer. J. Math. 90 (1968); Kleiman, Dix exposés 1968, §2); T := Φ^t ∘ ∗_L ∘ Φ is an algebraic self-correspondence of X with q(x, T y) = q_U(Φx, Φy) (adjunction of correspondences)"
+  },
+  {
+   "id": "milne-hs-all-codim",
+   "kind": "literature",
+   "conclusion": "AbPos",
+   "world_types": [
+    "gale4-Fp",
+    "fermat4-ab-Fp",
+    "delsarte4-Fp",
+    "kummer4-Fp",
+    "curvequot4-Fp",
+    "fourfold-tate-Fp"
+   ],
+   "hyp": "hAb",
+   "binder": "(hAb : ∀ x ∈ Alg, Φ x ≠ 0 → 0 < qU (Φ x) (Φ x))",
+   "status_of_inputs": "L-ext",
+   "source": "the Hodge standard conjecture for abelian varieties over F̄_p in every codimension (Milne, Ann. of Math. 155 (2002), Thm 3.3, from the Hodge conjecture for CM abelian varieties, OpenAI 2026, Lean-formalized: L-ext, D60), equivalently positivity of ⟨a, ∗_L a⟩ on nonzero algebraic classes (Kleiman, Dix exposés, Prop 3.11); Φ maps algebraic classes to algebraic classes"
+  },
+  {
+   "id": "sqrt-positive-spectrum",
+   "kind": "literature",
+   "conclusion": "SqrtData",
+   "world_types": [
+    "gale4-Fp",
+    "fermat4-ab-Fp",
+    "delsarte4-Fp",
+    "kummer4-Fp",
+    "curvequot4-Fp",
+    "fourfold-tate-Fp"
+   ],
+   "hyp": "hSq",
+   "binder": "(hSq : (∀ x, S (S x) = T x) ∧ (∀ x y, q (S x) y = q x (S y)) ∧ (∀ x ∈ Alg, S x ∈ Alg) ∧ (∀ x ∈ Alg, S x = 0 → x = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "X, A, Φ lift to W(F̄_p) (type hypothesis; for the Gale, Fermat, Delsarte families by lifting the coefficients). In characteristic 0, Φ is a morphism of polarized Hodge structures, so T commutes with the Weil operators and is self-adjoint and positive for the Hodge metric h(x, y) = q(x, C ȳ); all its eigenvalues are positive reals. The characteristic polynomial of the algebraic correspondence T is unchanged by specialization (Fulton Ch. 20, compatibility with the ℓ-adic cycle class). Hence over F̄_p T has positive real spectrum, and its primary square root S = p(T) (Higham, Functions of Matrices, Thm 1.29) is a polynomial in T: self-adjoint, algebraic (preserves the algebraic classes), invertible"
+  },
+  {
+   "id": "abelian-transfer",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "gale4-Fp",
+    "fermat4-ab-Fp",
+    "delsarte4-Fp",
+    "kummer4-Fp",
+    "curvequot4-Fp",
+    "fourfold-tate-Fp"
+   ],
+   "conclusion": "HT4A",
+   "premises": [
+    {
+     "prop": "TForm",
+     "world": "self"
+    },
+    {
+     "prop": "PhiInj",
+     "world": "self"
+    },
+    {
+     "prop": "AbPos",
+     "world": "self"
+    },
+    {
+     "prop": "SqrtData",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.AbelianTransfer.abelian_transfer q qU Alg Φ T S ({0}) ({1}) ({2}) ({3}).1 ({3}).2.1 ({3}).2.2.1 ({3}).2.2.2",
+   "binders": [
+    "(V U : Type)",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "[AddCommGroup U]",
+    "[Module ℝ U]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(qU : LinearMap.BilinForm ℝ U)",
+    "(Alg : Submodule ℝ V)",
+    "[FiniteDimensional ℝ Alg]",
+    "(Φ : V →ₗ[ℝ] U)",
+    "(T S : V →ₗ[ℝ] V)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.AbelianTransfer.sqrt_nonvacuous",
+   "provenance": "AbelianTransfer.lean (sqrt_transfer: no scalar lemma needed)"
+  }
+ ]
+}

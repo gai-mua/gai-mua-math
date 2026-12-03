@@ -1,0 +1,64 @@
+# The bindings of the 126 frozen contracts to judgments of the reference implementation (`[GM-ALG-020]`,
+# `[GM-ALG-136]`). A contract listed here is bound to the judgment that implements its declared fragment; every other
+# contract carries an explicitly declared absent binding with its profile. A binding is claimed only for a judgment
+# that takes the contract's input on its declared scope and has passing, effective receipts in the traceability matrix.
+ALG-003: scope           # Scope and Bound Checker (Chapter 23)
+ALG-004: migration       # Epistemic Transition Gate (Chapter 26)
+ALG-008: commuting       # Diagram Commutativity Checker, explicit finite-presentation backend
+ALG-009: dependency_closure
+ALG-010: check           # the kernel's `check` method and the axiom audit
+ALG-012: stale
+ALG-018: poset
+ALG-019: site
+ALG-020: presheaf
+ALG-021: sheaf
+ALG-022: nerve
+ALG-023: cocycle
+ALG-024: section_descent
+ALG-014: spec_morphism   # Affine Scheme Builder: finite F_p-algebras by structure constants
+ALG-015: fibre_product   # Affine Fiber-Product Compiler: tensor over the prime field
+ALG-016: glue            # Affine-Cover Scheme Gluer: triple domain, cocycle, four stages
+ALG-017: morphism_obligations
+ALG-027: etale           # Finite-Etale Algebra Checker: the executable pilot (trace pairing over F_p)
+ALG-029: action          # Finite Galois-Category Analyzer: the presented-action pilot
+ALG-030: action_quotient # Fundamental-Group Quotient Extractor: G / kernel, pi1 origin unestablished
+ALG-034: six_type        # Six-Functor Type Checker
+ALG-039: diagram         # Finite Nori-Diagram Builder
+ALG-040: realisation     # Realization Compiler (exact rationals)
+ALG-041: compatibility   # Multi-Realization Compatibility Checker
+ALG-045: idempotent      # Idempotent Extractor (exact idempotence)
+ALG-050: disagreement    # MUE Non-Equivalence Recorder
+ALG-051: complex         # Bounded-Complex Validator (explicit complexes over F_p)
+ALG-059: almost_zero     # Explicit-Ideal Almost-Zero Checker (products of prime fields)
+# M2.5-6 (D31): the bounded and heuristic contracts whose substrate ring R1 supplies; search in ring R2, checked in R1.
+ALG-011: failure_minimizer          # Failure Minimizer: replayed shrink, F-KFC-SHRINK-BROKEN
+ALG-025: cover_refinement_planner   # ranked by essential-subspace mass, admitted by Glue.admitRefinement
+ALG-026: hypercover_obligations     # matching obligations through degree N on a strict finite poset
+ALG-048: signature_matcher          # exact per-channel residuals; no equivalence
+ALG-049: bridge_plan                # BridgePlan at status R from a sourced bridge library
+ALG-053: differential_candidates    # sign search; d_out d_in = 0 checked exactly
+ALG-063: valuation_propagator       # the certified envelope by the valuation rules
+ALG-066: comparison_fan             # conditional edges, faces checked exactly
+ALG-095: motif_miner                # contiguous motifs, support recounted on the corpus
+ALG-113: type_directed_retriever    # exact head filter, source-attributed
+ALG-114: proof_search               # kernel-checkable candidate; no receipt issued
+ALG-116: proof_repair               # target-hash locked; approved edits only
+ALG-119: novelty_analyzer           # similarity with the obligations of equivalence
+ALG-125: strategy_graph             # backward chaining with the missing bridges named
+# M3-7: the contracts whose substrate M3 supplied; search in ring R2 (GaiMua.JudgeSearch), checked in R1.
+ALG-062: tilt_untilt                    # Z_p[p^(1/p^inf)] modulo p^(m+1); lift independence by pow_lift
+ALG-074: reconstruction_counterexample  # collisions certified non-isomorphic (collision_sound)
+ALG-082: deficit_classifier             # underivable obligations of a Horn world, ranked by blocked rules
+ALG-083: operator_retriever             # registered operators whose requirements the world derives
+ALG-086: world_router                   # worlds deriving the task's goal, ranked by cost
+ALG-087: bounded_materializer           # a checked derivation certificate within the bound
+ALG-092: event_extractor                # registered operator tokens at exact spans
+ALG-093: cognitive_graph                # attributed edges; squares as commutativity obligations
+ALG-094: adjudicator                    # the experiments derivable in exactly one theory
+ALG-096: lexicon_former                 # collision- and confusable-free lexemes linked to spans
+ALG-097: notation_forge                 # tables round-tripping the corpus under both parsers
+ALG-098: grammar_synthesizer            # packages forming every example at its sort; ungrounded
+ALG-105: cover_planner                  # jointly covering patch sets; a partition without a site contract
+ALG-106: obstruction_analyzer           # disagreements over every local section; repairs and shifts keep them
+ALG-107: descent_planner                # local < pair < triple < glue over every non-empty overlap
+ALG-124: v_atlas                        # bounded presented atlas; representability obligations emitted

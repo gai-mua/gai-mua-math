@@ -1,0 +1,1039 @@
+{
+ "id": "B1-u1",
+ "fn": "u1_liealg",
+ "success": true,
+ "seconds": 220.9,
+ "criterion": "g_tot of K3, K3[2], Kum2 (Verbitsky component), A2, K3xK3, cubic fourfold, sextic fourfold equal the literature values; all rank gaps ≥ 1e6",
+ "record": {
+  "rings": {
+   "K3": {
+    "ring": "K3",
+    "note": "F = q^n (Fujiki relation)",
+    "d": 2,
+    "betti": {
+     "0": 1,
+     "2": 22,
+     "4": 1
+    },
+    "b2": 22,
+    "lefschetz_classes": 2,
+    "sl2_residual": 1.1102230246251565e-15,
+    "dim": 276,
+    "graded_dims": {
+     "-2": 22,
+     "0": 232,
+     "2": 22
+    },
+    "trace_form_signature": [
+     80,
+     196,
+     0
+    ],
+    "root_system": {
+     "rank": 12,
+     "semisimple_rank": 12,
+     "roots": 264,
+     "simple": 12,
+     "cartan_matrix": [
+      [
+       2,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       0,
+       2,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       2,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       2,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1,
+       -1,
+       -1,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       2,
+       0,
+       -1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       -1,
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       2
+      ]
+     ],
+     "cartan_integrality": 1.5311363288354988e-13,
+     "type": "D12"
+    },
+    "type": "D12",
+    "real_form": "so(4,20)",
+    "isotypic_Hstar": [
+     {
+      "casimir": 11.5,
+      "dim": 24
+     }
+    ],
+    "g0_on_middle": [
+     {
+      "casimir": 10.5,
+      "dim": 22
+     }
+    ],
+    "worst_gap": 20051499665010.87,
+    "weak_gaps": [],
+    "gaps_ok": "True",
+    "seconds": 26.6
+   },
+   "K3[2]": {
+    "ring": "K3^[2]",
+    "note": "F = q^n (Fujiki relation)",
+    "d": 4,
+    "betti": {
+     "0": 1,
+     "2": 23,
+     "4": 276,
+     "6": 23,
+     "8": 1
+    },
+    "b2": 23,
+    "lefschetz_classes": 2,
+    "sl2_residual": 1.0103029524088925e-14,
+    "dim": 300,
+    "graded_dims": {
+     "-2": 23,
+     "0": 254,
+     "2": 23
+    },
+    "trace_form_signature": [
+     84,
+     216,
+     0
+    ],
+    "root_system": {
+     "rank": 12,
+     "semisimple_rank": 12,
+     "roots": 288,
+     "simple": 12,
+     "cartan_matrix": [
+      [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       -1
+      ],
+      [
+       0,
+       2,
+       -1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0,
+       0,
+       2,
+       -2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       -1,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       -1,
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       2,
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       -1,
+       0,
+       2,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       2
+      ]
+     ],
+     "cartan_integrality": 4.8610882029745054e-14,
+     "type": "B12"
+    },
+    "type": "B12",
+    "real_form": "so(4,21)",
+    "isotypic_Hstar": [
+     {
+      "casimir": 0.925926,
+      "dim": 324
+     }
+    ],
+    "g0_on_middle": [
+     {
+      "casimir": -0.0,
+      "dim": 1
+     },
+     {
+      "casimir": 0.851852,
+      "dim": 275
+     }
+    ],
+    "worst_gap": 570193681708.8647,
+    "weak_gaps": [],
+    "gaps_ok": "True",
+    "seconds": 142.9
+   },
+   "Kum2": {
+    "ring": "Kum^2 (Verbitsky component)",
+    "note": "F = q^n (Fujiki relation)",
+    "d": 4,
+    "betti": {
+     "0": 1,
+     "2": 7,
+     "4": 28,
+     "6": 7,
+     "8": 1
+    },
+    "b2": 7,
+    "lefschetz_classes": 2,
+    "sl2_residual": 1.0658141036401503e-14,
+    "dim": 36,
+    "graded_dims": {
+     "-2": 7,
+     "0": 22,
+     "2": 7
+    },
+    "trace_form_signature": [
+     20,
+     16,
+     0
+    ],
+    "root_system": {
+     "rank": 4,
+     "semisimple_rank": 4,
+     "roots": 32,
+     "simple": 4,
+     "cartan_matrix": [
+      [
+       2,
+       -1,
+       0,
+       -1
+      ],
+      [
+       -1,
+       2,
+       -2,
+       0
+      ],
+      [
+       0,
+       -1,
+       2,
+       0
+      ],
+      [
+       -1,
+       0,
+       0,
+       2
+      ]
+     ],
+     "cartan_integrality": 5.4224745441111745e-15,
+     "type": "B4"
+    },
+    "type": "B4",
+    "real_form": "so(4,5)",
+    "isotypic_Hstar": [
+     {
+      "casimir": 0.818182,
+      "dim": 44
+     }
+    ],
+    "g0_on_middle": [
+     {
+      "casimir": -0.0,
+      "dim": 1
+     },
+     {
+      "casimir": 0.636364,
+      "dim": 27
+     }
+    ],
+    "worst_gap": 9808960935660.27,
+    "weak_gaps": [],
+    "gaps_ok": "True",
+    "seconds": 0.2
+   },
+   "A2": {
+    "ring": "abelian surface",
+    "note": "exterior algebra",
+    "d": 2,
+    "betti": {
+     "0": 1,
+     "1": 4,
+     "2": 6,
+     "3": 4,
+     "4": 1
+    },
+    "b2": 6,
+    "lefschetz_classes": 2,
+    "sl2_residual": 8.881784197001252e-16,
+    "dim": 28,
+    "graded_dims": {
+     "-2": 6,
+     "0": 16,
+     "2": 6
+    },
+    "trace_form_signature": [
+     16,
+     12,
+     0
+    ],
+    "root_system": {
+     "rank": 4,
+     "semisimple_rank": 4,
+     "roots": 24,
+     "simple": 4,
+     "cartan_matrix": [
+      [
+       2,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       2,
+       -1,
+       0
+      ],
+      [
+       -1,
+       -1,
+       2,
+       -1
+      ],
+      [
+       0,
+       0,
+       -1,
+       2
+      ]
+     ],
+     "cartan_integrality": 1.2989609388114332e-14,
+     "type": "D4"
+    },
+    "type": "D4",
+    "real_form": "so(4,4)",
+    "isotypic_Hstar": [
+     {
+      "casimir": 1.75,
+      "dim": 16
+     }
+    ],
+    "g0_on_middle": [
+     {
+      "casimir": 1.25,
+      "dim": 6
+     }
+    ],
+    "worst_gap": 1106027892248549.0,
+    "weak_gaps": [],
+    "gaps_ok": "True",
+    "seconds": 0.0
+   },
+   "A4": {
+    "ring": "abelian fourfold",
+    "note": "exterior algebra",
+    "d": 4,
+    "betti": {
+     "0": 1,
+     "1": 8,
+     "2": 28,
+     "3": 56,
+     "4": 70,
+     "5": 56,
+     "6": 28,
+     "7": 8,
+     "8": 1
+    },
+    "b2": 28,
+    "lefschetz_classes": 2,
+    "sl2_residual": 1.6209256159527285e-14,
+    "dim": 120,
+    "graded_dims": {
+     "-2": 28,
+     "0": 64,
+     "2": 28
+    },
+    "trace_form_signature": [
+     64,
+     56,
+     0
+    ],
+    "root_system": {
+     "rank": 8,
+     "semisimple_rank": 8,
+     "roots": 112,
+     "simple": 8,
+     "cartan_matrix": [
+      [
+       2,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       -1,
+       2,
+       0,
+       -1,
+       0,
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       0,
+       2,
+       0,
+       0,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0,
+       2,
+       0,
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       2,
+       -1,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1,
+       0,
+       -1,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       -1,
+       -1,
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2
+      ]
+     ],
+     "cartan_integrality": 3.277603745817979e-14,
+     "type": "D8"
+    },
+    "type": "D8",
+    "real_form": "so(8,8)",
+    "isotypic_Hstar": [
+     {
+      "casimir": 0.46875,
+      "dim": 256
+     }
+    ],
+    "g0_on_middle": [
+     {
+      "casimir": 0.28125,
+      "dim": 70
+     }
+    ],
+    "worst_gap": 19221862288.45842,
+    "weak_gaps": [],
+    "gaps_ok": "True",
+    "seconds": 21.9
+   },
+   "A3": {
+    "ring": "abelian threefold",
+    "note": "exterior algebra",
+    "d": 3,
+    "betti": {
+     "0": 1,
+     "1": 6,
+     "2": 15,
+     "3": 20,
+     "4": 15,
+     "5": 6,
+     "6": 1
+    },
+    "b2": 15,
+    "lefschetz_classes": 2,
+    "sl2_residual": 5.101474798152594e-14,
+    "dim": 66,
+    "graded_dims": {
+     "-2": 15,
+     "0": 36,
+     "2": 15
+    },
+    "trace_form_signature": [
+     36,
+     30,
+     0
+    ],
+    "root_system": {
+     "rank": 6,
+     "semisimple_rank": 6,
+     "roots": 60,
+     "simple": 6,
+     "cartan_matrix": [
+      [
+       2,
+       0,
+       0,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2,
+       -1,
+       -1,
+       0
+      ],
+      [
+       -1,
+       -1,
+       -1,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1,
+       0,
+       2,
+       -1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       -1,
+       2
+      ]
+     ],
+     "cartan_integrality": 3.538835890992673e-14,
+     "type": "D6"
+    },
+    "type": "D6",
+    "real_form": "so(6,6)",
+    "isotypic_Hstar": [
+     {
+      "casimir": 1.03125,
+      "dim": 64
+     }
+    ],
+    "g0_on_middle": [
+     {
+      "casimir": 0.65625,
+      "dim": 20
+     }
+    ],
+    "worst_gap": 5456685333851.891,
+    "weak_gaps": [],
+    "gaps_ok": "True",
+    "seconds": 1.8
+   },
+   "cubic4": {
+    "ring": "cubic fourfold",
+    "note": "b2 = 1",
+    "d": 4,
+    "betti": {
+     "0": 1,
+     "2": 1,
+     "4": 23,
+     "6": 1,
+     "8": 1
+    },
+    "b2": 1,
+    "lefschetz_classes": 2,
+    "sl2_residual": 0.0,
+    "dim": 3,
+    "graded_dims": {
+     "-2": 1,
+     "0": 1,
+     "2": 1
+    },
+    "trace_form_signature": [
+     2,
+     1,
+     0
+    ],
+    "root_system": {
+     "rank": 1,
+     "semisimple_rank": 1,
+     "roots": 2,
+     "simple": 1,
+     "cartan_matrix": [
+      [
+       2
+      ]
+     ],
+     "cartan_integrality": 0.0,
+     "type": "A1"
+    },
+    "type": "A1",
+    "real_form": "",
+    "isotypic_Hstar": [
+     {
+      "casimir": 0.0,
+      "dim": 22
+     },
+     {
+      "casimir": 0.6,
+      "dim": 5
+     }
+    ],
+    "g0_on_middle": [
+     {
+      "casimir": 0.0,
+      "dim": 23
+     }
+    ],
+    "worst_gap": 1.0517425363310836e+16,
+    "weak_gaps": [],
+    "gaps_ok": "True",
+    "seconds": 0.0
+   },
+   "sextic4": {
+    "ring": "Dwork sextic fourfold",
+    "note": "b2 = 1",
+    "d": 4,
+    "betti": {
+     "0": 1,
+     "2": 1,
+     "4": 2606,
+     "6": 1,
+     "8": 1
+    },
+    "b2": 1,
+    "lefschetz_classes": 2,
+    "sl2_residual": 0.0,
+    "dim": 3,
+    "graded_dims": {
+     "-2": 1,
+     "0": 1,
+     "2": 1
+    },
+    "trace_form_signature": [
+     2,
+     1,
+     0
+    ],
+    "root_system": {
+     "rank": 1,
+     "semisimple_rank": 1,
+     "roots": 2,
+     "simple": 1,
+     "cartan_matrix": [
+      [
+       2
+      ]
+     ],
+     "cartan_integrality": 0.0,
+     "type": "A1"
+    },
+    "type": "A1",
+    "real_form": "",
+    "isotypic_Hstar": [
+     {
+      "casimir": 0.0,
+      "dim": 2605
+     },
+     {
+      "casimir": 0.6,
+      "dim": 5
+     }
+    ],
+    "g0_on_middle": [
+     {
+      "casimir": 0.0,
+      "dim": 2606
+     }
+    ],
+    "worst_gap": 5231027145065791.0,
+    "weak_gaps": [],
+    "gaps_ok": "True",
+    "seconds": 21.6
+   }
+  },
+  "check": {
+   "K3": {
+    "computed": "so(4,20)",
+    "literature": "so(4,20)",
+    "agrees": true,
+    "gaps_ok": "True",
+    "seconds": 26.6
+   },
+   "K3[2]": {
+    "computed": "so(4,21)",
+    "literature": "so(4,21)",
+    "agrees": true,
+    "gaps_ok": "True",
+    "seconds": 142.9
+   },
+   "Kum2": {
+    "computed": "so(4,5)",
+    "literature": "so(4,5)",
+    "agrees": true,
+    "gaps_ok": "True",
+    "seconds": 0.2
+   },
+   "A2": {
+    "computed": "so(4,4)",
+    "literature": "so(4,4)",
+    "agrees": true,
+    "gaps_ok": "True",
+    "seconds": 0.0
+   },
+   "A4": {
+    "computed": "so(8,8)",
+    "literature": "so(8,8)",
+    "agrees": true,
+    "gaps_ok": "True",
+    "seconds": 21.9
+   },
+   "A3": {
+    "computed": "so(6,6)",
+    "literature": "so(6,6)",
+    "agrees": true,
+    "gaps_ok": "True",
+    "seconds": 1.8
+   },
+   "cubic4": {
+    "computed": "A1",
+    "literature": "A1",
+    "agrees": true,
+    "gaps_ok": "True",
+    "seconds": 0.0
+   },
+   "sextic4": {
+    "computed": "A1",
+    "literature": "A1",
+    "agrees": true,
+    "gaps_ok": "True",
+    "seconds": 21.6
+   }
+  }
+ }
+}

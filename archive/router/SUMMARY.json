@@ -1,0 +1,13 @@
+{
+ "digest": "ee495cd5b9fef8caf2c2ddcfb96db0936480b2ee69a1c10ba9c25de4ff96e300",
+ "catalogue": "986a4e82dc191bbc35f289a1ebbafa3e875ca35cc45154eec97d94d390251683",
+ "rungs": {
+  "R-S1": true,
+  "R-S3": true,
+  "R-S8": true,
+  "R-S5": true,
+  "R-S6": true,
+  "R-S7": true,
+  "REG-R": true
+ }
+}

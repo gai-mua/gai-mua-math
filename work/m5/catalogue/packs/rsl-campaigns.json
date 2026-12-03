@@ -1,0 +1,135 @@
+{
+ "id": "rsl-campaigns",
+ "version": "1",
+ "source": "plan v13.1 (D70): the Rising-Sea Loop campaigns — the chamber criterion for Satake unitarity (all even-dimensional quaternionic Shimura varieties; all Helm–Tian–Xiao unitary products), and the Weyl world of families with zero-weight multiplicity ≤ 1",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.RSLKernel",
+  "GaiMua.Research.StandardConjectures.ShimuraW8H"
+ ],
+ "entries": [
+  {
+   "id": "shimura-quat-even-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the special fibre at an inert prime p > 2 of a compact quaternionic Shimura variety Sh_K(B) of even dimension g over a totally real field of degree g. The statement is about middle codimension g/2 on the π-parts with α_π/β_π not a root of unity. Only g = 4 is a fourfold",
+   "lifecycle": "active",
+   "is_a": []
+  },
+  {
+   "id": "shimura-htx-all-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the fibre over F̄_p of the Shimura variety for G(U(1, n − 1) × U(n − 1, 1)), F real quadratic, p inert in F and split in E₀, hyperspecial at p (Helm–Tian–Xiao), of dimension 2n − 2. The statement is about middle codimension n − 1 on the π-parts of HTX Thm 1.1. Only n = 3 is a fourfold",
+   "lifecycle": "active",
+   "is_a": []
+  },
+  {
+   "id": "weyl-m01-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a member over F_q of a family of liftable fourfolds whose geometric monodromy has connected Zariski closure G acting irreducibly and orthogonally on the vanishing part V, with zero-weight multiplicity m₀(V) ≤ 1 (engine weyl.classify). Equidistribution (Deligne Weil II; Katz–Sarnak) and the degree bound on roots of unity: for density-1 members as q → ∞, Frobenius generates a Zariski-dense subgroup of a maximal torus, the Tate space of V is the zero-weight space, and the root-of-unity eigenvalues have total multiplicity m₀ ≤ 1: the hypothesis of the rank-one law",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp-tate1"
+   ]
+  },
+  {
+   "id": "hecke-decomp-all",
+   "kind": "literature",
+   "conclusion": "W8Dec",
+   "world_types": [
+    "shimura-quat-even-Fp",
+    "shimura-htx-all-Fp"
+   ],
+   "hyp": "hDec",
+   "binder": "(hDec : (∀ x ∈ S, x = ∑ i, p i x) ∧ (∀ x ∈ S, ∀ i j, i ≠ j → q (p i x) (p j x) = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Matsushima / Brylinski–Labesse / Kottwitz: orthogonal Hecke-isotypic decomposition; self-adjoint prime-to-p Hecke algebra; one-dimensional π are amb"
+  },
+  {
+   "id": "one-dim-lift-all",
+   "kind": "literature",
+   "conclusion": "W8Amb",
+   "world_types": [
+    "shimura-quat-even-Fp",
+    "shimura-htx-all-Fp"
+   ],
+   "hyp": "hAmb",
+   "binder": "(hAmb : ∀ x ∈ S, ∀ i, amb i → p i x ≠ 0 → 0 < q (p i x) (p i x))",
+   "status_of_inputs": "E-conditional",
+   "source": "one-dimensional π: Chern classes of automorphic bundles (compact duals (P¹)^g, P^{n−1} × P^{n−1}), liftable; Hodge–Riemann on the lift"
+  },
+  {
+   "id": "htx-chamber",
+   "kind": "literature",
+   "conclusion": "W8PD",
+   "world_types": [
+    "shimura-htx4-Fp",
+    "shimura-htx-all-Fp"
+   ],
+   "hyp": "hPD",
+   "binder": "(hPD : ∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8H.IsPDBlock q (p i '' S))",
+   "status_of_inputs": "E-conditional",
+   "source": "Helm–Tian–Xiao, Algebra Number Theory 11 (2017), Thm 1.1, Prop. 4.16, Thm 6.8, Lemma 6.11: on π the supersingular intersection matrix is a positive diagonal congruence of M′(σ_π) ⊗ id. M′ is Hermitian on the compact torus, being the self-adjoint Hecke operator of Thm 6.8 for the counting form. |det M′| = ∏_{i<j} |λ_i − λ_j|² (Lemma 6.11) ≠ 0 at distinct Satake parameters. By Ramanujan for the base change (Caraiani 2012), σ_π lies on the compact torus. The set of distinct-parameter points modulo S_n is connected (the configuration space of n points on S¹). At the principal point λ = (1, ζ_n, …, ζ_n^{n−1}) every s_k (0 < k < n) vanishes, so only the ℓ = 0, i = j terms of Thm 6.8 survive and (−1)^{n−1} M′ = n·I. The realified chamber principle RSLKernel.chamber_pos (Lean) then makes (−1)^{n−1} M′ positive definite at every distinct tempered parameter; hence an IsPDBlock. Every n, no session-only node (the principal-point evaluation is the displayed computation)"
+  },
+  {
+   "id": "tl-chamber-allg",
+   "kind": "literature",
+   "conclusion": "W8PD",
+   "world_types": [
+    "shimura-quat-even-Fp"
+   ],
+   "hyp": "hPD",
+   "binder": "(hPD : ∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8H.IsPDBlock q (p i '' S))",
+   "status_of_inputs": "C",
+   "source": "Tian–Xiao, Duke Math. J. 168 (2019), Thm 3.5, 4.3, 4.4: on π the Goren–Oort matrix is a diagonal sign / positive congruence (ShimuraW8E.cycle_congruence) of G_{g/2}(−2, t), t² = (α + β)²/αβ ∈ [0, 4) (Ramanujan), with det = ±(t² − 4)^{t_g} ≠ 0 on (−2, 2). By RSLKernel.tl_all_g (Lean), positivity of (−1)^{g/2}G at one point gives it on all of (−2, 2). One point t = 0: exact rational inertia (20/20, 70/70, 252/252 positive pivots for g = 6, 8, 10; Lean for g = 4: TLGram.tl4_pos). For general g: the singlet realization (T2-A-63), which is the session's argument. Status C"
+  },
+  {
+   "id": "w8e-all",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8H.w8e_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "shimura-quat-even-Fp",
+    "shimura-htx-all-Fp"
+   ],
+   "conclusion": "HTW8",
+   "premises": [
+    {
+     "prop": "W8Dec",
+     "world": "self"
+    },
+    {
+     "prop": "W8Amb",
+     "world": "self"
+    },
+    {
+     "prop": "W8PD",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ShimuraW8H.w8e_pos q S p amb ({0}).1 ({0}).2 ({1}) ({2})",
+   "binders": [
+    "(ι V : Type)",
+    "[Fintype ι]",
+    "[DecidableEq ι]",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(S : Set V)",
+    "(p : ι → V → V)",
+    "(amb : ι → Prop)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.RSLKernel.chamber_nonvacuous",
+   "provenance": "ShimuraW8H.lean, RSLKernel.lean (chamber_pos, tl_all_g)"
+  }
+ ]
+}

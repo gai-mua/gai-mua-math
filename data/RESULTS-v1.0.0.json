@@ -1,0 +1,408 @@
+{
+ "release": "GAI-MUA Math 1.0 (Topos-MoE)",
+ "baseline": {
+  "files": 955,
+  "digest": "f4fd2eac52602bd1488fcfb91645dafb2ca4f4ebe204016a7c9e2a5d93807664"
+ },
+ "task": {
+  "cycle": "v19-dev-s4",
+  "targets": [
+   "wall_m1p2",
+   "bit_by_hasse",
+   "bit_nonvacuous",
+   "leg_neg_one",
+   "ogus_hasse",
+   "binary_nonvacuous"
+  ],
+  "args": {
+   "file": "RSLTheory",
+   "targets": [
+    "wall_m1p2",
+    "bit_by_hasse",
+    "bit_nonvacuous",
+    "leg_neg_one",
+    "ogus_hasse",
+    "binary_nonvacuous"
+   ],
+   "rounds": 2,
+   "n_plan": 2,
+   "n_direct": 2,
+   "corrections": 3
+  }
+ },
+ "ablation": [
+  {
+   "config": "E0",
+   "experts": {
+    "E0": true,
+    "E2": false,
+    "E3": false
+   },
+   "outcomes": [
+    {
+     "target": "wall_m1p2",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "bit_by_hasse",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "bit_nonvacuous",
+     "proved": true,
+     "how": "closer:decide"
+    },
+    {
+     "target": "leg_neg_one",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "ogus_hasse",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "binary_nonvacuous",
+     "proved": false,
+     "how": null
+    }
+   ],
+   "proved": {
+    "count": 1,
+    "of": 6
+   },
+   "seconds": 555.4,
+   "kernel_calls": 456,
+   "record_sha256": "49c6e2d5fd847fc07a6b7b7e765878411a45920a4f919109ab4d3b1a142699c3"
+  },
+  {
+   "config": "E0+E3",
+   "experts": {
+    "E0": true,
+    "E2": false,
+    "E3": true
+   },
+   "outcomes": [
+    {
+     "target": "wall_m1p2",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "bit_by_hasse",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "bit_nonvacuous",
+     "proved": true,
+     "how": "closer:decide"
+    },
+    {
+     "target": "leg_neg_one",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "ogus_hasse",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "binary_nonvacuous",
+     "proved": true,
+     "how": "G-proof v4 + subgoal search"
+    }
+   ],
+   "proved": {
+    "count": 2,
+    "of": 6
+   },
+   "seconds": 517.7,
+   "kernel_calls": 456,
+   "record_sha256": "78912316737fe0d2014ee879f68c4491e816c5c267b02f61b8fff67c0f8e3d6c"
+  },
+  {
+   "config": "E0+E2",
+   "experts": {
+    "E0": true,
+    "E2": true,
+    "E3": false
+   },
+   "outcomes": [
+    {
+     "target": "wall_m1p2",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "bit_by_hasse",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "bit_nonvacuous",
+     "proved": true,
+     "how": "closer:decide"
+    },
+    {
+     "target": "leg_neg_one",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "ogus_hasse",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "binary_nonvacuous",
+     "proved": true,
+     "how": "G-proof direct 1"
+    }
+   ],
+   "proved": {
+    "count": 2,
+    "of": 6
+   },
+   "seconds": 4562.1,
+   "kernel_calls": 2514,
+   "record_sha256": "efa293bad45f7959fe0b4ee66027b93be86eccba4ef2fece44c826ea8b2d0df5"
+  },
+  {
+   "config": "full",
+   "experts": {
+    "E0": true,
+    "E2": true,
+    "E3": true
+   },
+   "outcomes": [
+    {
+     "target": "wall_m1p2",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "bit_by_hasse",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "bit_nonvacuous",
+     "proved": true,
+     "how": "closer:decide"
+    },
+    {
+     "target": "leg_neg_one",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "ogus_hasse",
+     "proved": false,
+     "how": null
+    },
+    {
+     "target": "binary_nonvacuous",
+     "proved": true,
+     "how": "G-proof direct 0"
+    }
+   ],
+   "proved": {
+    "count": 2,
+    "of": 6
+   },
+   "seconds": 3504.8,
+   "kernel_calls": 2386,
+   "record_sha256": "e902e834adff8db0fc0f1c1faca55f5b2f2f3ad17101008cf663605a21b0f35a"
+  }
+ ],
+ "archived_run": {
+  "file": "out/m5/cycles/v19-dev-s4/B1-s4v4.json",
+  "sha256": "ed1362126e4fc3908b23f2fe1f9cd3c8dc63f1132f539e14c1eeeeaafcedd41d",
+  "proved": [
+   "bit_nonvacuous",
+   "leg_neg_one",
+   "binary_nonvacuous"
+  ],
+  "seconds": 4345.9
+ },
+ "full_vs_archived": {
+  "archived": {
+   "count": 3,
+   "of": 6
+  },
+  "current": {
+   "count": 2,
+   "of": 6
+  },
+  "only_archived": [
+   "leg_neg_one"
+  ],
+  "only_current": []
+ },
+ "rerun_v19_steady_1": [
+  {
+   "stage": "B1-u1",
+   "success": true,
+   "seconds": 220.9,
+   "archived_success": true,
+   "archived_seconds": 292.2,
+   "sha256": "0cbfa26fb60c6dc90d56d138a9476251a95e9b56153356f067515dcbcb414c6b"
+  },
+  {
+   "stage": "B10-map",
+   "success": true,
+   "seconds": 0.0,
+   "archived_success": null,
+   "archived_seconds": null,
+   "sha256": "0f426ef3a1f22c85d3cde5efa2982fc29c0a32d773dc6012c60f034a822c9170"
+  },
+  {
+   "stage": "B11-accept",
+   "success": true,
+   "seconds": 0.0,
+   "archived_success": null,
+   "archived_seconds": null,
+   "sha256": "bb9295a40f9a89d92bd96df13a9179f03df59b8ce918b76605be4cea28884c7f"
+  },
+  {
+   "stage": "B12-meta",
+   "success": true,
+   "seconds": 0.0,
+   "archived_success": null,
+   "archived_seconds": null,
+   "sha256": "a3d67203e6ad60118c077d2effa4ae80fe98773388e41734efe96cdf8d0d07df"
+  },
+  {
+   "stage": "B13-gates",
+   "success": true,
+   "seconds": 81.3,
+   "archived_success": null,
+   "archived_seconds": null,
+   "sha256": "7b3d81533481a0baecff8871173631736fdeeaef76781b1f49aa3941278b70ca"
+  },
+  {
+   "stage": "B2-u4",
+   "success": true,
+   "seconds": 66.8,
+   "archived_success": true,
+   "archived_seconds": 71.2,
+   "sha256": "98e699b4b80e73f1234623e89c8926ca2e83141fd3fec8c3dd50af2d10033787"
+  },
+  {
+   "stage": "B3-latent",
+   "success": true,
+   "seconds": 13.2,
+   "archived_success": true,
+   "archived_seconds": 13.3,
+   "sha256": "903cd95376832bcd0adb46cd9a8e73ac16d122772e8c5fa22992a8afd9cc54b0"
+  },
+  {
+   "stage": "B4-u2",
+   "success": true,
+   "seconds": 0.0,
+   "archived_success": null,
+   "archived_seconds": null,
+   "sha256": "1c75751ef0fdb09894e6876611e2a84ac2867661d240ff7a17d131c3ba73f045"
+  },
+  {
+   "stage": "B5-u5",
+   "success": false,
+   "seconds": 2705.8,
+   "archived_success": false,
+   "archived_seconds": 2458.4,
+   "sha256": "23882ced23e110220f804c991b2254450da447b730d0879414dd068f7b2f6c04",
+   "proved": {},
+   "from_cache": []
+  },
+  {
+   "stage": "B6-s4",
+   "success": true,
+   "seconds": 2306.5,
+   "archived_success": null,
+   "archived_seconds": null,
+   "sha256": "56566acdefeb0f6ca9fdf639b64233b34bae51ed126007bb9800308b218196e6",
+   "proved": {
+    "bit_nonvacuous": "cache",
+    "leg_neg_one": "cache",
+    "binary_nonvacuous": "cache"
+   },
+   "from_cache": [
+    "binary_nonvacuous",
+    "bit_nonvacuous",
+    "leg_neg_one"
+   ]
+  },
+  {
+   "stage": "B7-gcode",
+   "success": true,
+   "seconds": 46.4,
+   "archived_success": null,
+   "archived_seconds": null,
+   "sha256": "adcbb8b538eead4b6f91f6149402e579cb86c22ee8b3e65b5816290c58d38141"
+  },
+  {
+   "stage": "B8-m3",
+   "success": true,
+   "seconds": 48.0,
+   "archived_success": true,
+   "archived_seconds": 69.9,
+   "sha256": "668134d030c0a0f220f4b3b0bdc4475a759aa5c594fc3f74f96ebe2eeba3063c"
+  },
+  {
+   "stage": "B9-k1",
+   "success": true,
+   "seconds": 0.2,
+   "archived_success": true,
+   "archived_seconds": 0.2,
+   "sha256": "fbf27b9e942ce227954a4ed307d5344d8b87e8e5cb543ece75006b7311c07bbb"
+  }
+ ],
+ "archived": [
+  {
+   "what": "M1 reflection: the meta layer writes the next cycle",
+   "file": "out/m5/cycles/v19-build/B12-meta.json",
+   "present": true,
+   "sha256": "01f938fe9c9ea06ed3d10aaba933a3678b51ecad5c2ccec76a0c93758d6ce561",
+   "success": true
+  },
+  {
+   "what": "M2 latent ranking on held-out files",
+   "file": "out/m5/cycles/v19-steady-1/B3-latent.json",
+   "present": true,
+   "sha256": "5b19da8bad77dd9825fdb07e4d028baf7261d1c23d84eb1a920bf90e7abffe16",
+   "success": true
+  },
+  {
+   "what": "G-code repairs through the code gate",
+   "file": "out/m5/cycles/v19-build/B7-gcode.json",
+   "present": true,
+   "sha256": "0f6fac2ef79ad906add90731d828b69bf5415ae2d21d5257da6ed2a3cf282607",
+   "success": true
+  },
+  {
+   "what": "AHM node 1: the fixed-point theorem (Lean)",
+   "file": "work/lean/GaiMua/Research/StandardConjectures/AlienHodgeNode1.lean",
+   "present": true,
+   "sha256": "fc6f2a8e60176b020efbdeac9cd302750a69a6f87a3202a7380ee80c60284918"
+  },
+  {
+   "what": "R-9: no conclusion written into the engine-general modules",
+   "file": "out/m5/rsl/NOHARDCODE.json",
+   "present": true,
+   "sha256": "df47c6a5a7626a2f9f824ffb6b0eb04549484d5ab55c9f1522a71c0cc6626b5c",
+   "success": true
+  },
+  {
+   "what": "catalogue routing",
+   "file": "out/m5/router/SUMMARY.json",
+   "present": true,
+   "sha256": "f6c7649451bdbec176436267ed7b55f5cd600290e0f1abef2321ad3c5f7b394e",
+   "success": true
+  }
+ ]
+}

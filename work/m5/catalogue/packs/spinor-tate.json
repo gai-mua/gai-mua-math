@@ -1,0 +1,175 @@
+{
+ "id": "spinor-tate",
+ "version": "1",
+ "source": "plan v9 L1: the spinor transport law — the det = −1 half of the generic members of every Lefschetz family of fourfolds (Tate eigenvalues +1 and −1 once each), beyond the bridge and abelian walls",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.SpinorTate"
+ ],
+ "entries": [
+  {
+   "id": "HT11",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SpinorTate.type11_tate",
+   "logic": "forall",
+   "goal_template": "∀ x ∈ S, x ≠ 0 → 0 < q x x"
+  },
+  {
+   "id": "T11Consts",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SpinorTate.type11_tate",
+   "logic": "exists",
+   "goal_template": "0 < θ0 ∧ 0 < pw ∧ 0 < dB ∧ 0 < r"
+  },
+  {
+   "id": "T11Decomp",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SpinorTate.type11_tate",
+   "logic": "exists",
+   "goal_template": "(∀ x ∈ S, x = pY x + pP x + pM x) ∧ (∀ x ∈ S, q (pY x) (pP x) = 0 ∧ q (pY x) (pM x) = 0 ∧ q (pP x) (pM x) = 0 ∧ q (pP x) (pY x) = 0 ∧ q (pM x) (pY x) = 0 ∧ q (pM x) (pP x) = 0)"
+  },
+  {
+   "id": "T11Ambient",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SpinorTate.type11_tate",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ S, pY x ≠ 0 → 0 < q (pY x) (pY x)"
+  },
+  {
+   "id": "T11Plus",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SpinorTate.type11_tate",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ S, pP x ≠ 0 → q (pP x) (pP x) ≠ 0 ∧ ∀ ℓ : ℕ, N < ℓ → ℓ.Prime → IsSquare ((GaiMua.Research.StandardConjectures.SpinorTate.localInt (q (pP x) (pP x) * (dB * r * (2 * θ0 * pw))) : ZMod ℓ))"
+  },
+  {
+   "id": "T11Minus",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SpinorTate.type11_tate",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ S, pM x ≠ 0 → q (pM x) (pM x) ≠ 0 ∧ ∀ ℓ : ℕ, N < ℓ → ℓ.Prime → IsSquare ((GaiMua.Research.StandardConjectures.SpinorTate.localInt (q (pM x) (pM x) * (2 * θ0 * pw)) : ZMod ℓ))"
+  },
+  {
+   "id": "fourfold-Fp-type11",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth member X_s, over F_q with p ≠ 2, of |L| on a smooth projective fivefold Y over F_q. Y and L lift to W(F_q) and H²(Y), H⁴(Y) are spanned by liftable algebraic classes, for example a product of projective spaces. The normalized Frobenius on the vanishing part V of H⁴(X_s)(2) has root-of-unity eigenvalues exactly +1 and −1, once each: the generic structure of the det = −1 component when rank V is even. Some odd-degree extension F_{q^k} carries a member with no root-of-unity eigenvalue on V",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "frobenius-split",
+   "kind": "literature",
+   "conclusion": "T11Decomp",
+   "world_types": [
+    "fourfold-Fp-type11"
+   ],
+   "hyp": "hD",
+   "binder": "(hD : (∀ x ∈ S, x = pY x + pP x + pM x) ∧ (∀ x ∈ S, q (pY x) (pP x) = 0 ∧ q (pY x) (pM x) = 0 ∧ q (pP x) (pM x) = 0 ∧ q (pP x) (pY x) = 0 ∧ q (pM x) (pY x) = 0 ∧ q (pM x) (pP x) = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "the numerical classes of X̄_s split orthogonally as the image of the classes of Y plus A₊ ⊕ A₋. A is stable under Frobenius, which acts on it with finite order. The cycle class map is Frobenius-equivariant and injective on numerical classes into the Tate space, by the nondegeneracy argument. The vanishing Tate space is V⁺ ⊕ V⁻ (two lines, eigenvalues ±1), orthogonal to the ambient image, so A_± ⊂ V^± have known positions and dimension ≤ 1"
+  },
+  {
+   "id": "hr-lift-ambient",
+   "kind": "literature",
+   "conclusion": "T11Ambient",
+   "world_types": [
+    "fourfold-Fp-type11"
+   ],
+   "hyp": "hY",
+   "binder": "(hY : ∀ x ∈ S, pY x ≠ 0 → 0 < q (pY x) (pY x))",
+   "status_of_inputs": "E-conditional",
+   "source": "the ambient classes lift with Y and are Hodge classes of type (2, 2) on the lift. The Hodge–Riemann relations on the lift (primitive part) and the Hodge index on L·A¹ make the form on their primitive part positive; the intersection numbers do not depend on the characteristic"
+  },
+  {
+   "id": "spinor-minus",
+   "kind": "literature",
+   "conclusion": "T11Minus",
+   "world_types": [
+    "fourfold-Fp-type11"
+   ],
+   "hyp": "hM",
+   "binder": "(hM : ∀ x ∈ S, pM x ≠ 0 → q (pM x) (pM x) ≠ 0 ∧ ∀ ℓ : ℕ, N < ℓ → ℓ.Prime → IsSquare ((GaiMua.Research.StandardConjectures.SpinorTate.localInt (q (pM x) (pM x) * (2 * θ0 * pw)) : ZMod ℓ)))",
+   "status_of_inputs": "E-conditional",
+   "source": "for z ∈ A₋ and ℓ ∤ 2p large: z² ≡ disc(V⁻) ≡ 2θ(g_s)P_W(−1) mod ℚ_ℓ^{×2}, Zassenhaus' formula on Wall's form (Arch. Math. 13, 1962; engine witt.spinor_checks T3). θ is a homomorphism (Zassenhaus; O'Meara §55) and trivial on Picard–Lefschetz reflections in vanishing cycles with δ² = 2 (SGA 7 XV; SpinorTate.refl_wall; witt T4). These generate the geometric monodromy (Deligne, Weil II 4.4; SpinorTate.spinor_transport), and odd base change does not move θ (odd_pow_of_sq_one). Hence θ(g_s) = θ(g₀) ≡ det(1 + g₀) for a Tate-free member (witt T5; Elsenhans–Jahnel, Duke 2015, Thm 1.9: ≡ q^{a(X)}). With θ0 = det(1 + g₀) and pw = P_W(−1), the class z²·(2θ0·pw) is a square in ℚ_ℓ, so a square mod ℓ"
+  },
+  {
+   "id": "spinor-plus",
+   "kind": "literature",
+   "conclusion": "T11Plus",
+   "world_types": [
+    "fourfold-Fp-type11"
+   ],
+   "hyp": "hP",
+   "binder": "(hP : ∀ x ∈ S, pP x ≠ 0 → q (pP x) (pP x) ≠ 0 ∧ ∀ ℓ : ℕ, N < ℓ → ℓ.Prime → IsSquare ((GaiMua.Research.StandardConjectures.SpinorTate.localInt (q (pP x) (pP x) * (dB * r * (2 * θ0 * pw))) : ZMod ℓ)))",
+   "status_of_inputs": "E-conditional",
+   "source": "for w ∈ A₊: w² ≡ disc(V⁺) ≡ disc(V)·det(1 − g²|W)·disc(V⁻) mod ℚ_ℓ^{×2}, Milnor's isometry formula (Invent. Math. 8, 1969; witt T3). disc(V ⊗ ℚ_ℓ) = D_B by Artin comparison with the lift; r = det(1 − g²|W) = P_W(1)P_W(−1)"
+  },
+  {
+   "id": "spinor-consts",
+   "kind": "literature",
+   "conclusion": "T11Consts",
+   "world_types": [
+    "fourfold-Fp-type11"
+   ],
+   "hyp": "hC",
+   "binder": "(hC : 0 < θ0 ∧ 0 < pw ∧ 0 < dB ∧ 0 < r)",
+   "status_of_inputs": "E-conditional",
+   "source": "θ0 = det(1 + g₀) and pw = P_W(−1) are values at −1 of monic rational polynomials without real roots: the roots have absolute value 1 (Deligne, Weil I) and none is ±1. They are positive (RankOneTate.pos_of_no_real_root). r = P_W(1)P_W(−1) > 0 likewise. D_B > 0: the negative index of the Hodge–Riemann form on V of the lift is 2h^{3,1}(V)"
+  },
+  {
+   "id": "type11",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.SpinorTate.type11_tate",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fourfold-Fp-type11"
+   ],
+   "conclusion": "HT11",
+   "premises": [
+    {
+     "prop": "T11Consts",
+     "world": "self"
+    },
+    {
+     "prop": "T11Decomp",
+     "world": "self"
+    },
+    {
+     "prop": "T11Ambient",
+     "world": "self"
+    },
+    {
+     "prop": "T11Plus",
+     "world": "self"
+    },
+    {
+     "prop": "T11Minus",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.SpinorTate.type11_tate q S pY pP pM θ0 pw dB r ({0}).1 ({0}).2.1 ({0}).2.2.1 ({0}).2.2.2 N ({1}).1 ({1}).2 ({2}) ({3}) ({4})",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(S : Set V)",
+    "(pY pP pM : V → V)",
+    "(θ0 pw dB r : ℚ)",
+    "(N : ℕ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.SpinorTate.type11_nonvacuous",
+   "provenance": "SpinorTate.lean (pos_of_local_squares from Dirichlet in Mathlib)"
+  }
+ ]
+}

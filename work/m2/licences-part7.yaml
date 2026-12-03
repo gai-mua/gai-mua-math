@@ -1,0 +1,299 @@
+# Licence rules of Part VII (Chapters 56-66): the prohibited conclusions of the algorithm contracts and the moves
+# their clauses admit only with named obligations. The contract register, the outcome envelope and the exact
+# contracts of Chapters 58-63 are judged by their modules; the rules here are the readings those clauses forbid.
+
+rules:
+  # ---------------------------------------------------------------- Chapter 56
+  - {id: ALG-001.hypothesis-from-run, test: T-ALG-001, clauses: [GM-ALG-004], code: F-ALG-HYPOTHESIS-INFERRED, never: true,
+     statement: a precondition of a contract is not inferred from a successful run}
+  - {id: ALG-003.totality-as-decidability, test: T-ALG-003, clauses: [GM-ALG-006], code: F-ALG-TOTALITY-AS-DECIDABILITY, never: true,
+     statement: the totality of an outcome type is not reported as establishing that the task is decidable or computable}
+  - {id: ALG-004.scope-widened, test: T-ALG-004, clauses: [GM-ALG-007], code: F-ALG-SCOPE-WIDENED, never: true,
+     statement: a contract scope is not widened, nor a request narrowed, to admit a request broader than the contract}
+  - {id: ALG-005.failure-word-equated, test: T-ALG-005, clauses: [GM-ALG-008], code: F-ALG-FAILURE-EQUATED, never: true,
+     statement: a failure word is not read identically across classes; a heuristic no-candidate is not an exact negative decision}
+  - {id: ALG-007.silent-fallback, test: T-ALG-007, clauses: [GM-ALG-010], code: F-ALG-SILENT-FALLBACK, never: true,
+     statement: a failure does not produce a substituted default result}
+  - {id: ALG-007.negative-beyond-scope, test: T-ALG-007, clauses: [GM-ALG-010], code: F-ALG-NEGATIVE-OVERREACH, never: true,
+     statement: a failure is not reported as a negative result beyond the tested scope}
+  - {id: ALG-008.abstention-as-negative, test: T-ALG-008, clauses: [GM-ALG-011], code: F-ALG-ABSTENTION-AS-FALSE, never: true,
+     statement: an abstention is not converted into a negative answer}
+  - {id: ALG-009.success-as-completeness, test: T-ALG-009, clauses: [GM-ALG-012], code: F-ALG-NONIMPLICATION-CROSSED, never: true,
+     statement: a successful output is not read as completeness}
+  - {id: ALG-009.certificate-as-proof, test: T-ALG-009, clauses: [GM-ALG-012], code: F-ALG-NONIMPLICATION-CROSSED,
+     requires: [verifier-accepted],
+     statement: a certificate is read as a proof only with its verifier's acceptance}
+  - {id: ALG-009.agreement-as-evidence, test: T-ALG-009, clauses: [GM-ALG-012], code: F-ALG-NONIMPLICATION-CROSSED, never: true,
+     statement: model agreement is not read as evidence}
+  - {id: ALG-009.unknown-as-negative, test: T-ALG-009, clauses: [GM-ALG-012], code: F-ALG-NONIMPLICATION-CROSSED, never: true,
+     statement: an unknown is not read as a negative}
+  - {id: ALG-009.checked-as-admitted, test: T-ALG-009, clauses: [GM-ALG-012], code: F-ALG-NONIMPLICATION-CROSSED, never: true,
+     statement: a checked artifact is not read as admission}
+  - {id: ALG-010.completeness-from-soundness, test: T-ALG-010, clauses: [GM-ALG-013], code: F-ALG-COMPLETENESS-DERIVED, never: true,
+     statement: completeness is not derived from soundness; the complete fragment is quantified separately}
+  - {id: ALG-011.exact-termination, test: T-ALG-011, clauses: [GM-ALG-014], code: F-ALG-TERMINATION-ABSENT,
+     requires: [termination-measure-or-declared-budget],
+     statement: an exact contract carries a termination statement for its domain, or declares its semi-decision behaviour with a finite controller budget}
+  - {id: ALG-012.negative-control, test: T-ALG-012, clauses: [GM-ALG-015], code: F-ALG-NEGATIVE-CONTROL-ABSENT,
+     requires: [five-test-obligations, negative-control-is-prohibited-conclusion],
+     statement: a contract's suite carries the five test obligations, its negative control being the prohibited conclusion of the frozen ledger}
+  - {id: ALG-014.registry-executes, test: T-ALG-014, clauses: [GM-ALG-017], code: F-ALG-REGISTRY-EXECUTES, never: true,
+     statement: the contract registry does not execute, verify or promote}
+  - {id: ALG-015.runner-preflight, test: T-ALG-015, clauses: [GM-ALG-018], code: F-ALG-RUNNER-ALTERS,
+     requires: [schema-checked, types-checked, hypotheses-checked, fragment-checked, capabilities-checked, dependency-closure-checked, resource-envelope-checked],
+     statement: a runner executes only after checking schema, types, hypotheses, fragment, capabilities, dependency closure and resource envelope}
+  - {id: ALG-015.runner-alters, test: T-ALG-015, clauses: [GM-ALG-018], code: F-ALG-RUNNER-ALTERS, never: true,
+     statement: a runner does not alter the contract, the trusted base or a checker receipt}
+  - {id: ALG-016.verdict-as-admission, test: T-ALG-016, clauses: [GM-ALG-019], code: F-ALG-VERDICT-INFLATED, never: true,
+     statement: a verification verdict is not read as equivalence, proof discovery or admission}
+  - {id: ALG-018.resembling-schema, test: T-ALG-018, clauses: [GM-ALG-021], code: F-ALG-SCHEMA-RESEMBLES, never: true,
+     statement: a type that merely resembles the named schema is not substituted for it}
+  - {id: ALG-019.negative-control-unexercised, test: T-ALG-019, clauses: [GM-ALG-022], code: F-ALG-NEGATIVE-CONTROL-ABSENT,
+     requires: [negative-control-exercises-prohibited-conclusion],
+     statement: a suite is accepted only when its negative control exercises the contract's prohibited conclusion}
+  # ---------------------------------------------------------------- Chapter 57
+  - {id: KFC-002.label-across-epochs, test: T-KFC-002, clauses: [GM-ALG-024], code: F-KFC-EPOCH-COLLAPSED, never: true,
+     statement: a label is not identified across epochs; a reference is resolved against one frozen epoch}
+  - {id: KFC-002.null-as-unknown, test: T-KFC-002, clauses: [GM-ALG-024], code: F-KFC-NULL-AS-UNKNOWN, never: true,
+     statement: an explicit non-applicability is not converted into an unknown}
+  - {id: KFC-010.ir-widened, test: T-KFC-010, clauses: [GM-ALG-141], code: F-KFC-IR-WIDENED, never: true,
+     statement: no layer of the Foundation IR silently widens another, drops an unresolved obligation, or is reported as a proof}
+  - {id: KFC-003.proof-bearing-transition, test: T-KFC-003, clauses: [GM-ALG-025], code: F-KFC-TRANSITION-UNRECEIPTED,
+     requires: [receipt-named-by-policy],
+     statement: a transition to a proof-bearing state is effected only with the receipt the external authority policy names}
+  - {id: KFC-004.fidelity-as-equivalence, test: T-KFC-004, clauses: [GM-ALG-026], code: F-KFC-FIDELITY-AS-EQUIVALENCE, never: true,
+     statement: a fidelity judgment is not read as establishing semantic equivalence}
+  - {id: KFC-005.endpoints-as-composites, test: T-KFC-005, clauses: [GM-ALG-027], code: F-KFC-ENDPOINTS-AS-COMPOSITES,
+     requires: [category-thin, equality-backend-named],
+     statement: composite equality is concluded from endpoint equality only in a thin category, with the equality backend named}
+  - {id: KFC-006.graph-as-truth, test: T-KFC-006, clauses: [GM-ALG-028], code: F-KFC-GRAPH-AS-TRUTH, never: true,
+     statement: a dependency is not taken to hold because its edge is present in the graph}
+  - {id: KFC-007.self-replay, test: T-KFC-007, clauses: [GM-ALG-029], code: F-KFC-SELF-REPLAY, never: true,
+     statement: a proof receipt is not issued from a replay by the implementation that produced the candidate}
+  - {id: KFC-008.shrink-broken, test: T-KFC-008, clauses: [GM-ALG-030], code: F-KFC-SHRINK-BROKEN, never: true,
+     statement: a minimised artifact that no longer reproduces the failure is not returned}
+  - {id: KFC-009.staleness-as-refutation, test: T-KFC-009, clauses: [GM-ALG-031], code: F-KFC-STALENESS-SKIPPED, never: true,
+     statement: staleness after a mutated root is not treated as refutation or as discretionary}
+  - {id: KFC-011.failure-as-refutation, test: T-KFC-011, clauses: [GM-ALG-142], code: F-KFC-FAILURE-AS-REFUTATION, never: true,
+     statement: a failure other than a checked counterexample is not recorded as a refutation}
+  - {id: KFC-011.status-outside-gate, test: T-KFC-011, clauses: [GM-ALG-142], code: F-KFC-FAILURE-AS-REFUTATION, never: true,
+     statement: no status is written except through the migration gate}
+  # ---------------------------------------------------------------- Chapter 58
+  - {id: SCC-001.abstract-input, test: T-SCC-001, clauses: [GM-ALG-032], code: F-SCH-ABSTRACT-INPUT, never: true,
+     statement: a scheme contract is not applied to an object known only abstractly}
+  - {id: SCC-002.normal-form-as-isomorphism, test: T-SCC-002, clauses: [GM-ALG-033], code: F-SCH-NORMALFORM-AS-ISO,
+     requires: [isomorphism-witness-exhibited],
+     statement: two presentations with a common normal form are reported isomorphic only with an exhibited witness}
+  - {id: SCC-006.obligations-as-property, test: T-SCC-006, clauses: [GM-ALG-037], code: F-SCH-OBLIGATIONS-AS-PROPERTY, never: true,
+     statement: generating an obligation graph does not assert the property}
+  # ---------------------------------------------------------------- Chapter 60
+  - {id: ETC-001.excluded-name, test: T-ETC-001, clauses: [GM-ALG-048], code: F-ETC-FINITE-AS-PROFINITE, never: true,
+     statement: the finite object a contract returns is not reported under the profinite, theoretical or reconstructed name its prohibited conclusion excludes}
+  - {id: ETC-003.pointwise-as-joint, test: T-ETC-003, clauses: [GM-ALG-050], code: F-ETC-POINTWISE-AS-JOINT, never: true,
+     statement: joint surjectivity is not inferred from coverage at one point or from membership in a registered family}
+  - {id: ETC-004.fragment-as-category, test: T-ETC-004, clauses: [GM-ALG-051], code: F-ETC-FRAGMENT-AS-CATEGORY, never: true,
+     statement: a presented action fragment is not claimed a Galois category, a geometric fibre functor or the full fundamental group}
+  - {id: ETC-005.quotient-as-pi1, test: T-ETC-005, clauses: [GM-ALG-052], code: F-ETC-FINITE-AS-PROFINITE, never: true,
+     statement: a finite quotient presentation is not named a profinite group or a fundamental-group quotient}
+  - {id: ETC-005.quotient-as-witness, test: T-ETC-005, clauses: [GM-ALG-052], code: F-ETC-QUOTIENT-AS-WITNESS, never: true,
+     statement: a finite quotient is not reported as a reconstruction witness}
+  - {id: ETC-007.authority-in-obligation, test: T-ETC-007, clauses: [GM-ALG-054], code: F-ETC-AUTHORITY-IN-OBLIGATION, never: true,
+     statement: an obligation emitted by the action-groupoid summary carries no authority reference}
+  - {id: ETC-007.summary-as-theorem, test: T-ETC-007, clauses: [GM-ALG-054], code: F-ETC-SUMMARY-AS-THEOREM, never: true,
+     statement: an action-groupoid summary is not read as an atlas, a diagonal, stack effectivity, an equivalence, a reconstruction or a fundamental group}
+  - {id: ETC-008.signatures-as-stack, test: T-ETC-008, clauses: [GM-ALG-055], code: F-ETC-SIGNATURES-AS-STACK, never: true,
+     statement: inertia signatures are not presented as inertia arrows or an inertia stack}
+  # ---------------------------------------------------------------- Chapter 61
+  - {id: SXC-002.typing-as-licence, test: T-SXC-002, clauses: [GM-ALG-057], code: F-SIX-TYPING-AS-LICENCE, never: true,
+     statement: a well-typed six-operation expression is not read as licensing evaluation or establishing an exchange law}
+  - {id: SXC-004.composite-as-proof, test: T-SXC-004, clauses: [GM-ALG-059], code: F-SIX-COMPOSITE-AS-PROOF, never: true,
+     statement: a declared composite equality in a base-change square is not reported as a proof}
+  - {id: SXC-004.inferred-inverse, test: T-SXC-004, clauses: [GM-ALG-059], code: F-SIX-INVERSE-INFERRED, never: true,
+     statement: no reversed or inferred inverse is admitted in a base-change square}
+  - {id: SXC-005.authenticated-as-closed, test: T-SXC-005, clauses: [GM-ALG-060], code: F-SIX-AUTHENTICATED-AS-CLOSED, never: true,
+     statement: authenticated evidence is not treated as supplying independent theorem closure}
+  - {id: SXC-006.scope-widened, test: T-SXC-006, clauses: [GM-ALG-061], code: F-SIX-SCOPE-WIDENED, never: true,
+     statement: a projection-formula request is not extended by routing, by an expanded successor object class or by an underived substitution}
+  - {id: SXC-007.universal-duality, test: T-SXC-007, clauses: [GM-ALG-062], code: F-SIX-UNIVERSAL-DUALITY, never: true,
+     statement: universal duality is not asserted}
+  - {id: SXC-007.bridge-as-proved, test: T-SXC-007, clauses: [GM-ALG-062], code: F-SIX-BRIDGE-AS-PROVED, never: true,
+     statement: a duality bridge is not reported as a proved identification; it is an assumed-open premise}
+  - {id: SXC-007.rejected-as-goal, test: T-SXC-007, clauses: [GM-ALG-062], code: F-SIX-REJECTED-GENERATED, never: true,
+     statement: the rejected underived item is not emitted as a goal}
+  - {id: SXC-008.assumed-hypotheses, test: T-SXC-008, clauses: [GM-ALG-063], code: F-SIX-ASSUMED-HYPOTHESES, never: true,
+     statement: no value is returned outside a supported evaluator fragment under assumed hypotheses}
+  # ---------------------------------------------------------------- Chapter 62
+  - {id: MTC-001.proxy-renamed, test: T-MTC-001, clauses: [GM-ALG-064], code: F-MOT-PROXY-RENAMED, never: true,
+     statement: a finite proxy is not reported under the name of the motivic object it approximates}
+  - {id: MTC-002.faces-as-equivalence, test: T-MTC-002, clauses: [GM-ALG-065], code: F-MOT-FINITE-AS-EQUIVALENT, never: true,
+     statement: a compatibility verdict on finite comparison faces is not read as equivalence of the realisations}
+  - {id: MTC-005.label-stripped, test: T-MTC-005, clauses: [GM-ALG-068], code: F-MOT-LABEL-STRIPPED, never: true,
+     statement: a derived artifact does not strip the proxy label or the proxy assumptions}
+  - {id: MTC-007.facade-as-motive, test: T-MTC-007, clauses: [GM-ALG-070], code: F-MOT-FACADE-AS-MOTIVE, never: true,
+     statement: a facade record is not reported as a motive in the general theory}
+  - {id: MTC-008.shape-as-compatibility, test: T-MTC-008, clauses: [GM-ALG-071], code: F-MOT-SHAPE-AS-COMPATIBILITY, never: true,
+     statement: compatibility is not inferred from the presence of the comparison faces}
+  - {id: MTC-009.score-as-sameness, test: T-MTC-009, clauses: [GM-ALG-072], code: F-MOT-SCORE-AS-SAMENESS, never: true,
+     statement: a high alignment score is not read as equivalence or a common motive}
+  - {id: MTC-009.score-without-residuals, test: T-MTC-009, clauses: [GM-ALG-072], code: F-MOT-SCORE-WITHOUT-RESIDUALS,
+     requires: [residuals, search-bound],
+     statement: a signature match is returned with its residuals and its search bound}
+  - {id: MTC-010.plan-as-bridge, test: T-MTC-010, clauses: [GM-ALG-073], code: F-MOT-PLAN-AS-BRIDGE, never: true,
+     statement: a bridge plan is not reported as a constructed bridge}
+  - {id: MTC-011.failure-as-difference, test: T-MTC-011, clauses: [GM-ALG-074], code: F-MOT-FAILURE-AS-DIFFERENCE, never: true,
+     statement: a failed comparison is not reported as absolute non-equivalence}
+  # ---------------------------------------------------------------- Chapter 63
+  - {id: HAP-001.bounded-as-theory, test: T-HAP-001, clauses: [GM-ALG-075], code: F-HAP-BOUND-EXCEEDED, never: true,
+     statement: a bounded or finite result is not reported as a statement of the theory it approximates}
+  - {id: HAP-002.page-as-convergence, test: T-HAP-002, clauses: [GM-ALG-076], code: F-HAP-PAGE-AS-CONVERGENCE, never: true,
+     statement: convergence is not asserted from a page transition or from stabilisation alone}
+  - {id: HAP-003.consensus-as-truth, test: T-HAP-003, clauses: [GM-ALG-077], code: F-HAP-CONSENSUS-AS-TRUTH, never: true,
+     statement: a differential candidate is not accepted on the agreement of several models}
+  - {id: HAP-004.graded-as-object, test: T-HAP-004, clauses: [GM-ALG-078], code: F-HAP-GRADED-AS-OBJECT, never: true,
+     statement: the associated graded object is not presented as the object; the abutment is conditional}
+  - {id: HAP-005.vanishing-as-lifting, test: T-HAP-005, clauses: [GM-ALG-079], code: F-HAP-VANISHING-AS-LIFTING, never: true,
+     statement: a vanishing goal is not relabelled as a lifting theorem}
+  - {id: HAP-006.degree-extended, test: T-HAP-006, clauses: [GM-ALG-080], code: F-HAP-DEGREE-EXTENDED, never: true,
+     statement: coherence verified to a declared degree is not extended beyond it}
+  - {id: HAP-006.invertibility-from-goal, test: T-HAP-006, clauses: [GM-ALG-080], code: F-HAP-INVERTIBILITY-INFERRED, never: true,
+     statement: invertibility is not inferred from a transport goal}
+  - {id: HAP-008.perfectoid-outside-profile, test: T-HAP-008, clauses: [GM-ALG-082], code: F-HAP-BOUND-EXCEEDED, never: true,
+     statement: a perfectoid verdict is not extended outside its declared profile}
+  - {id: HAP-009.tilt-as-inverse, test: T-HAP-009, clauses: [GM-ALG-083], code: F-HAP-PRECISION-ABSENT, never: true,
+     statement: a bounded correspondence is not reported as an exact inverse}
+  - {id: HAP-009.valuation-point, test: T-HAP-009, clauses: [GM-ALG-083], code: F-HAP-POINT-ESTIMATE, never: true,
+     statement: a valuation result is not returned as a point estimate; it is a certified envelope}
+  - {id: HAP-010.fields-as-axioms, test: T-HAP-010, clauses: [GM-ALG-084], code: F-HAP-FIELDS-AS-AXIOMS, never: true,
+     statement: a prism is not certified from the presence of its record fields}
+  - {id: HAP-010.compatibility-as-comparison, test: T-HAP-010, clauses: [GM-ALG-084], code: F-HAP-COMPATIBILITY-AS-COMPARISON, never: true,
+     statement: structural compatibility is not reported as a comparison theorem}
+  - {id: HAP-011.edge-discharged, test: T-HAP-011, clauses: [GM-ALG-085], code: F-HAP-EDGE-DISCHARGED, never: true,
+     statement: a comparison edge is not discharged by the construction of the diagram}
+  - {id: HAP-012.site-relabelled, test: T-HAP-012, clauses: [GM-ALG-086], code: F-HAP-SITE-RELABELLED, never: true,
+     statement: an arbitrary finite poset site is not relabelled condensed}
+  - {id: HAP-013.receipt-ported, test: T-HAP-013, clauses: [GM-ALG-087], code: F-HAP-RECEIPT-PORTED,
+     requires: [declared-portability-bridge],
+     statement: a sheaf receipt is reused across value profiles only with the declared portability bridge}
+  - {id: HAP-013.ordinary-as-solid, test: T-HAP-013, clauses: [GM-ALG-087], code: F-HAP-ORDINARY-AS-SOLID, never: true,
+     statement: ordinary exactness is not reported as solid exactness}
+  - {id: HAP-014.tower-extended, test: T-HAP-014, clauses: [GM-ALG-088], code: F-HAP-TOWER-EXTENDED, never: true,
+     statement: a tower comparison is not extended above its truncation level}
+  - {id: HAP-015.class-promoted, test: T-HAP-015, clauses: [GM-ALG-089], code: F-HAP-CLASS-PROMOTED, never: true,
+     statement: an outer class is not promoted back to a representative}
+  - {id: HAP-015.shadow-reduced, test: T-HAP-015, clauses: [GM-ALG-089], code: F-HAP-SHADOW-REDUCED, never: true,
+     statement: a shadow computed without inertia or treaty data is not treated as the same object}
+  - {id: HAP-016.theorem-by-name, test: T-HAP-016, clauses: [GM-ALG-090], code: F-HAP-THEOREM-BY-NAME,
+     requires: [strength-from-frozen-vocabulary, hypotheses-checked-for-represented-inputs],
+     statement: an anabelian recovery is reported with a strength from the frozen vocabulary and the hypotheses checked for the represented inputs}
+  - {id: HAP-017.search-as-absence, test: T-HAP-017, clauses: [GM-ALG-091], code: F-HAP-SEARCH-AS-ABSENCE, never: true,
+     statement: an exhausted counterexample search is not reported as establishing that no counterexample exists}
+  - {id: HAP-018.copies-collapsed, test: T-HAP-018, clauses: [GM-ALG-092], code: F-HAP-COPIES-COLLAPSED, never: true,
+     statement: a normalisation does not collapse distinct alien copies}
+  - {id: HAP-019.endpoints-as-comparison, test: T-HAP-019, clauses: [GM-ALG-093], code: F-HAP-ENDPOINTS-AS-COMPARISON, never: true,
+     statement: an endpoint check is not reported as establishing a comparison}
+  - {id: HAP-020.literal-consequence, test: T-HAP-020, clauses: [GM-ALG-094], code: F-HAP-LITERAL-CONSEQUENCE, never: true,
+     statement: no consequence is derived from the literal-theory contract's output or routed into a promotion path}
+  # ---------------------------------------------------------------- Chapter 64
+  - {id: ENG-001.candidate-authorises, test: T-ENG-001, clauses: [GM-ALG-095], code: F-ENG-CANDIDATE-AUTHORISES, never: true,
+     statement: a heuristic or research output does not authorise a world, a theorem, a status change or a promotion}
+  - {id: ENG-002.plan-as-receipt, test: T-ENG-002, clauses: [GM-ALG-096], code: F-ENG-PLAN-AS-RECEIPT, never: true,
+     statement: an execution graph is not presented as a proof plan receipt}
+  - {id: ENG-003.deficit-authorises, test: T-ENG-003, clauses: [GM-ALG-097], code: F-ENG-DEFICIT-AUTHORISES, never: true,
+     statement: a world synthesis is not authorised from a ranked expressivity deficit alone}
+  - {id: ENG-004.operator-as-theorem, test: T-ENG-004, clauses: [GM-ALG-098], code: F-ENG-OPERATOR-AS-THEOREM,
+     requires: [applicability-judgment],
+     statement: a retrieved operator is applied to a case only with an applicability judgment}
+  - {id: ENG-005.candidate-in-root, test: T-ENG-005, clauses: [GM-ALG-099], code: F-ENG-CANDIDATE-IN-ROOT, never: true,
+     statement: a candidate world does not enter the trusted root or acquire theorem status by synthesis}
+  - {id: ENG-006.finite-as-adequate, test: T-ENG-006, clauses: [GM-ALG-100], code: F-ENG-FINITE-AS-ADEQUATE, never: true,
+     statement: finite validation of a candidate world is not reported as semantic adequacy}
+  - {id: ENG-016.countermodel-overread, test: T-ENG-016, clauses: [GM-ALG-144], code: F-ENG-COUNTERMODEL-OVERREAD, never: true,
+     statement: an exhausted countermodel search is not evidence for a claim, and a countermodel refutes only the exact claim it matches}
+  - {id: ENG-007.score-as-correctness, test: T-ENG-007, clauses: [GM-ALG-101], code: F-ENG-SCORE-AS-CORRECTNESS, never: true,
+     statement: a routing score is not read as establishing the chosen world's correctness}
+  - {id: ENG-008.fragment-as-world, test: T-ENG-008, clauses: [GM-ALG-102], code: F-ENG-FRAGMENT-AS-WORLD, never: true,
+     statement: a materialised fragment is not reported as the world}
+  - {id: ENG-008.dispatcher-certifies, test: T-ENG-008, clauses: [GM-ALG-102], code: F-ENG-DISPATCHER-CERTIFIES, never: true,
+     statement: a dispatcher does not certify the output of a solver it dispatched}
+  - {id: ENG-009.concatenation-as-gluing, test: T-ENG-009, clauses: [GM-ALG-103], code: F-ENG-CONCATENATION-AS-GLUING,
+     requires: [declared-overlap-contract, effectivity-profile],
+     statement: a result is called glued only on the declared overlap contract and effectivity profile}
+  - {id: ENG-010.transport-as-equivalence, test: T-ENG-010, clauses: [GM-ALG-104], code: F-ENG-TRANSPORT-AS-EQUIVALENCE, never: true,
+     statement: transport is not read as equivalence or as preserving truth beyond the declared profile}
+  - {id: ENG-012.cooccurrence-as-operator, test: T-ENG-012, clauses: [GM-ALG-106], code: F-ENG-COOCCURRENCE-AS-OPERATOR, never: true,
+     statement: a mathematical operator is not inferred from linguistic co-occurrence}
+  - {id: ENG-013.shape-as-commutativity, test: T-ENG-013, clauses: [GM-ALG-107], code: F-ENG-SHAPE-AS-COMMUTATIVITY, never: true,
+     statement: commutativity or a theorem is not inferred from the shape of a diagram}
+  - {id: ENG-014.debate-promotes, test: T-ENG-014, clauses: [GM-ALG-108], code: F-ENG-DEBATE-PROMOTES, never: true,
+     statement: a claim is not promoted on the outcome of a debate}
+  # ---------------------------------------------------------------- Chapter 65
+  - {id: LNG-001.proposal-promoted, test: T-LNG-001, clauses: [GM-ALG-109], code: F-LNG-PROPOSAL-PROMOTED, never: true,
+     statement: a heuristic proposal is not treated as a denotation, a rule, a cover, a repair or a certificate}
+  - {id: LNG-002.name-as-semantics, test: T-LNG-002, clauses: [GM-ALG-110], code: F-LNG-NAME-AS-SEMANTICS, never: true,
+     statement: a name assignment does not create a denotation}
+  - {id: LNG-002.notation-alters, test: T-LNG-002, clauses: [GM-ALG-110], code: F-LNG-NOTATION-ALTERS, never: true,
+     statement: a notation proposal does not alter the formal meaning of what it renders}
+  - {id: LNG-003.rule-ungrounded, test: T-LNG-003, clauses: [GM-ALG-111], code: F-LNG-RULE-UNGROUNDED,
+     requires: [grounding-judgment],
+     statement: a generated inference rule is applied only after its grounding judgment}
+  - {id: LNG-004.placeholder-semantics, test: T-LNG-004, clauses: [GM-ALG-112], code: F-LNG-PLACEHOLDER-SEMANTICS, never: true,
+     statement: a placeholder denotation is not accepted for an unresolved symbol}
+  - {id: LNG-006.syntax-as-dependence, test: T-LNG-006, clauses: [GM-ALG-114], code: F-LNG-SYNTAX-AS-DEPENDENCE, never: true,
+     statement: syntactic use is not reported as logical dependence}
+  - {id: LNG-006.axiom-deleted, test: T-LNG-006, clauses: [GM-ALG-114], code: F-LNG-AXIOM-DELETED, never: true,
+     statement: an axiom is not removed from a package on the ground that no dependency edge reaches it}
+  - {id: LNG-007.direction-inflated, test: T-LNG-007, clauses: [GM-ALG-115], code: F-LNG-DIRECTION-INFLATED, never: true,
+     statement: a one-directional fidelity certification is not read as bidirectional}
+  - {id: LNG-008.context-asserts, test: T-LNG-008, clauses: [GM-ALG-116], code: F-LNG-CONTEXT-ASSERTS, never: true,
+     statement: a context activation does not assert the truth of the task it was activated for}
+  - {id: LNG-008.partition-as-cover, test: T-LNG-008, clauses: [GM-ALG-116], code: F-LNG-PARTITION-AS-COVER,
+     requires: [site-contract],
+     statement: a task partition is called a cover only with its site contract}
+  - {id: LNG-009.shift-erases, test: T-LNG-009, clauses: [GM-ALG-117], code: F-LNG-SHIFT-ERASES, never: true,
+     statement: a universe shift is not reported as discharging the original obstruction}
+  - {id: LNG-010.plan-as-certificate, test: T-LNG-010, clauses: [GM-ALG-118], code: F-LNG-PLAN-AS-CERTIFICATE, never: true,
+     statement: a descent plan is not presented as a descent certificate}
+  - {id: LNG-011.metadata-as-compatible, test: T-LNG-011, clauses: [GM-ALG-119], code: F-LNG-METADATA-AS-COMPATIBLE, never: true,
+     statement: metadata equality is not substituted for the comparison of the data under the declared overlap semantics}
+  - {id: LNG-012.bundle-as-proof, test: T-LNG-012, clauses: [GM-ALG-120], code: F-LNG-BUNDLE-AS-PROOF,
+     requires: [proof-receipt],
+     statement: a complete workflow bundle is promoted to a proved state only with a proof receipt}
+  - {id: LNG-013.experimental-admitted, test: T-LNG-013, clauses: [GM-ALG-121], code: F-LNG-EXPERIMENTAL-ADMITTED, never: true,
+     statement: an experimental calculus record does not become a proved or admitted object}
+  - {id: LNG-013.rung-promoted, test: T-LNG-013, clauses: [GM-ALG-121], code: F-LNG-RUNG-PROMOTED, never: true,
+     statement: an identity classification does not promote across rungs}
+  # ---------------------------------------------------------------- Chapter 66
+  - {id: DER-001.search-as-evidence, test: T-DER-001, clauses: [GM-ALG-123], code: F-DER-SEARCH-AS-EVIDENCE, never: true,
+     statement: a search result or a metric is not reported as evidence for a mathematical claim}
+  - {id: DER-002.self-certified, test: T-DER-002, clauses: [GM-ALG-124], code: F-DER-SELF-CERTIFIED, never: true,
+     statement: a searcher does not certify a candidate it produced, nor treat retrieval relevance as evidence}
+  - {id: DER-003.utility-as-truth, test: T-DER-003, clauses: [GM-ALG-125], code: F-DER-UTILITY-AS-TRUTH, never: true,
+     statement: a candidate lemma is not certified by its utility score or by downstream use}
+  - {id: DER-003.target-moved, test: T-DER-003, clauses: [GM-ALG-125], code: F-DER-TARGET-MOVED, never: true,
+     statement: a repair is not performed against a target other than the unchanged one}
+  - {id: DER-004.absence-as-proof, test: T-DER-004, clauses: [GM-ALG-126], code: F-DER-ABSENCE-AS-PROOF, never: true,
+     statement: a bounded search returning no counterexample is not reported as proving the claim}
+  - {id: DER-006.similarity-as-equivalence, test: T-DER-006, clauses: [GM-ALG-128], code: F-DER-SIMILARITY-AS-EQUIVALENCE, never: true,
+     statement: a similarity score is not reported as establishing equivalence or duplication}
+  - {id: DER-007.calibration-promotes, test: T-DER-007, clauses: [GM-ALG-129], code: F-DER-CALIBRATION-PROMOTES, never: true,
+     statement: a mathematical claim is not promoted on a reliability metric}
+  - {id: DER-008.reproduced-as-correct, test: T-DER-008, clauses: [GM-ALG-130], code: F-DER-REPRODUCED-AS-CORRECT, never: true,
+     statement: a reproduced output is not reported as correct or independently confirmed}
+  - {id: DER-009.benchmark-as-asymptotic, test: T-DER-009, clauses: [GM-ALG-131], code: F-DER-BENCHMARK-AS-ASYMPTOTIC, never: true,
+     statement: an asymptotic complexity is not established from benchmark measurements}
+  - {id: DER-010.labels-interchanged, test: T-DER-010, clauses: [GM-ALG-132], code: F-DER-LABELS-INTERCHANGED, never: true,
+     statement: declared topology labels are not interchanged}
+  - {id: DER-011.bounded-as-representable, test: T-DER-011, clauses: [GM-ALG-133], code: F-DER-BOUNDED-AS-REPRESENTABLE, never: true,
+     statement: a bounded atlas check is not read as establishing representability}
+  - {id: DER-012.strategy-as-proof, test: T-DER-012, clauses: [GM-ALG-134], code: F-DER-STRATEGY-AS-PROOF, never: true,
+     statement: a strategy graph is not reported as a proof or a plan that closes its missing bridges}
+  - {id: DER-013.name-match, test: T-DER-013, clauses: [GM-ALG-135], code: F-DER-NAME-MATCH,
+     requires: [theorem-name-matched, hypotheses-matched],
+     statement: a dependency is admitted only when its hypotheses match as well as its theorem name}
+  - {id: DER-016.benchmark-unfrozen, test: T-DER-016, clauses: [GM-ALG-146], code: F-DER-BENCHMARK-UNFROZEN,
+     requires: [task-frozen, version-frozen, population-frozen, split-frozen, metric-frozen, abstention-policy-frozen, leakage-boundary-frozen, resource-model-frozen, reporting-semantics-frozen],
+     statement: a benchmark score is interpreted only after its task, version, population, split, metric, abstention policy, leakage boundary, resource model and reporting semantics are frozen}
+  - {id: DER-017.class-raised, test: T-DER-017, clauses: [GM-ALG-147], code: F-DER-CLASS-RAISED, never: true,
+     statement: an end-to-end campaign does not report a composite class above its weakest stage, or a class of end-to-end verification}
+  - {id: DER-018.reproduction-as-verification, test: T-DER-018, clauses: [GM-ALG-148], code: F-DER-REPRODUCTION-AS-VERIFICATION, never: true,
+     statement: a reproducibility manifest is not reported as verifying the claim of the run it reproduces}

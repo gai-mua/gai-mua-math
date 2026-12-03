@@ -1,0 +1,1425 @@
+{
+ "id": "B4-u2",
+ "fn": "u2_channels",
+ "success": true,
+ "seconds": 0.0,
+ "criterion": "every new channel acts on a world or returns an applicability certificate",
+ "record": {
+  "worlds": [
+   {
+    "world": "D6 wall (13,12)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'hypersurface'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'hypersurface'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "g_tot = sl₂ (b₂ = 1): no symmetry beyond Lefschetz; the block is not cut",
+      "certificate": "{'dim': 3, 'type': 'A1'}"
+     }
+    }
+   },
+   {
+    "world": "D6 wall (19,8)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'hypersurface'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'hypersurface'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "g_tot = sl₂ (b₂ = 1): no symmetry beyond Lefschetz; the block is not cut",
+      "certificate": "{'dim': 3, 'type': 'A1'}"
+     }
+    }
+   },
+   {
+    "world": "D6 wall (37,36)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'hypersurface'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'hypersurface'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "g_tot = sl₂ (b₂ = 1): no symmetry beyond Lefschetz; the block is not cut",
+      "certificate": "{'dim': 3, 'type': 'A1'}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (7,3)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (7,5)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1/4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (7,6)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1': 0.538}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (11,10)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1': 0.538}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (13,3)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1/4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (13,9)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (17,4)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1/4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (17,13)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (19,2)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (19,10)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (19,18)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1': 0.538}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (23,22)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1': 0.538}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (43,42)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1': 0.538}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (47,35)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1/4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (47,43)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (53,13)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1/4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (53,49)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (59,58)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1': 0.538}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (67,7)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (67,48)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (71,70)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1': 0.538}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (73,18)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-1/4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (73,69)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-4': 0.553}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (79,6)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (79,63)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (79,66)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H2 wall (79,74)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H4 wall (13,9)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'1/16': 0.55}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H12 wall (37,30)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H12 wall (61,47)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H12 wall (73,12)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'candidate'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "a CM-lift candidate exists ({'-27/16': 0.444}); no theorem compares q with a CM form for this kind of world. The conjecture that would decide: C-AM-EXT (the Ancona–Marmora Hilbert-symbol rule for motives with CM by an abelian-type lift)",
+      "conjecture": "C-AM-EXT",
+      "certificate": "{'cm_lift': 'candidate', 'kind': 'other'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "H12 wall (73,69)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], unknown ['hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'other'}, {'hypothesis': 'cm_lift', 'want': 'proved', 'have': 'none'}], 'unknown': ['hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (rational t0 of height ≤ 30: none reduces here)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "K3[2]-type fourfold (middle cohomology)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'hyperkahler'}], unknown ['field', 'cm_lift', 'hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'hyperkahler'}], 'unknown': ['field', 'cm_lift', 'hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (searched: none)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "split",
+      "split": [
+       1,
+       275
+      ],
+      "reason": "g_tot = so(4,21); H^d splits under g₀ into blocks of dimensions [1, 275]"
+     }
+    }
+   },
+   {
+    "world": "GM fourfold over C",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'GM-fourfold'}], unknown ['field', 'cm_lift', 'hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'GM-fourfold'}], 'unknown': ['field', 'cm_lift', 'hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (searched: none)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "decided",
+      "decided": 1,
+      "status": "Lit",
+      "reason": "LIT-DK19: H⁴ vanishing ≅ H²_prim(target)(twist -1); on algebraic classes the sign is the Hodge index theorem on the target (LIT-HODGE-INDEX); ranks 22, signatures [20, 2] ↔ [2, 20]"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "GM fourfold over F̄_p",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'GM-fourfold'}], unknown ['field', 'cm_lift', 'hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'kind', 'want': ['abelian', 'product-of-K3'], 'have': 'GM-fourfold'}], 'unknown': ['field', 'cm_lift', 'hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (searched: none)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-DK19 — failed [{'hypothesis': 'char', 'want': '0', 'have': 'p'}], unknown []; the correspondence is stated in characteristic 0; its specialisation needs good reduction of both sides",
+      "certificate": "{'card': 'LIT-DK19', 'status': 'Lit', 'applies': False, 'failed': [{'hypothesis': 'char', 'want': '0', 'have': 'p'}], 'unknown': []}"
+     },
+     "compact-gram": {
+      "kind": "nothing",
+      "nothing": "no group of correspondences acting through a compact group of infinite order on the block (on a Tate block Frobenius has finite order)",
+      "certificate": "{'compact_action': None}"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   },
+   {
+    "world": "supersingular E×E (codim 1)",
+    "outcomes": {
+     "am-parity": {
+      "kind": "nothing",
+      "nothing": "not applicable: card LIT-AM25 — failed [], unknown ['cm_lift', 'hyperplane_from_cm_lift']",
+      "certificate": "{'card': 'LIT-AM25', 'status': 'Lit', 'applies': False, 'failed': [], 'unknown': ['cm_lift', 'hyperplane_from_cm_lift']}"
+     },
+     "ancona-compare": {
+      "kind": "nothing",
+      "nothing": "no CM lift known (searched: none)",
+      "certificate": "{'cm_lift': 'none'}"
+     },
+     "derived-D": {
+      "kind": "nothing",
+      "nothing": "gate L6: a derived equivalence carries D and C⁺, not the Hodge-type sign (Tabuada's theorem is about C⁺ and D)",
+      "certificate": "{'refused': 'positivity'}"
+     },
+     "mukai-isometry": {
+      "kind": "nothing",
+      "nothing": "no correspondence with a sign-tracked isometry is known for this world",
+      "certificate": "{'bridge': None}"
+     },
+     "compact-gram": {
+      "kind": "decided",
+      "decided": -1,
+      "status": "E",
+      "reason": "ToolLemmas.definite_of_irreducible: norm-one units of B = (−1, −1)_ℚ acting by conjugation acts irreducibly on the block (the commutant of the conjugation action on the pure quaternions has dimension 1); one value -2 fixes the sign"
+     },
+     "llv-block": {
+      "kind": "nothing",
+      "nothing": "no ring data for the world",
+      "certificate": "{'llv': None}"
+     }
+    }
+   }
+  ],
+  "acted": {
+   "am-parity": [],
+   "ancona-compare": [],
+   "derived-D": [],
+   "mukai-isometry": [
+    "GM fourfold over C"
+   ],
+   "compact-gram": [
+    "supersingular E×E (codim 1)"
+   ],
+   "llv-block": [
+    "K3[2]-type fourfold (middle cohomology)"
+   ]
+  },
+  "certificates": {
+   "am-parity": 39,
+   "ancona-compare": 39,
+   "derived-D": 39,
+   "mukai-isometry": 38,
+   "compact-gram": 38,
+   "llv-block": 38
+  },
+  "every_channel_acts_or_certifies": true
+ }
+}

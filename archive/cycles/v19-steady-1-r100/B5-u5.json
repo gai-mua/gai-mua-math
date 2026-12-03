@@ -1,0 +1,426 @@
+{
+ "id": "B5-u5",
+ "fn": "u5_prove_new",
+ "success": false,
+ "seconds": 2705.8,
+ "criterion": "the four lemmas proved by the engine and accepted by the kernel; module written, built, aggregated",
+ "record": {
+  "module": "GaiMua.Research.StandardConjectures.ToolLemmas",
+  "results": {
+   "pos_of_mod4": {
+    "statement_elaborates": true,
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "9",
+         "text": "rw [h₃]\n<;> simp [add_assoc]",
+         "kind": "Failed",
+         "errors": "Unknown identifier `h₃`"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "19",
+         "text": "linarith",
+         "kind": "Failed",
+         "errors": "linarith failed to find a contradiction\ncase refine_1.refine_2\na b c : ℝ\nha : a ≠ 0\nhb : b ≠ 0\nhc : c ≠ 0\nhdisc : 0 < a * b * c\nh4 : 4 ∣ ((if a < 0 then 1 else 0) + if b < 0 then 1 else 0) + if c < 0 then 1 else 0\nh₀ : 0 < a * b * c\nh : 0 < a → 0 < b → c ≤ 0\nh₂ : a ≤ 0\n⊢ False\nfailed"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "17",
+         "text": "have h₁�",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "17",
+         "text": "have h₁�",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "17",
+         "text": "have h₁�",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "neg_one_pow_mul3",
+       "antipalindromic_nonvacuous",
+       "_root_.New.ite_units_eq_mul_ite_units_eq",
+       "sign_mul_sign"
+      ],
+      "facts": []
+     },
+     {
+      "how": "phase S",
+      "proved": false
+     }
+    ]
+   },
+   "smul_id_of_irreducible": {
+    "statement_elaborates": true,
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "2",
+         "text": "simp [OreLocalization.one_mul, LinearMap.smul_apply]",
+         "kind": "Failed",
+         "errors": "`simp` made no progress"
+        },
+        "renamed": [
+         [
+          "LinearMap.one_mul",
+          "OreLocalization.one_mul"
+         ]
+        ]
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "4",
+         "text": "have h5 : T = T.trace • LinearMap.id := ?_",
+         "kind": "Failed",
+         "errors": "Invalid field notation: `DFunLike.coe` (coerced from `LinearMap.trace`) has a parameter with expected type\n  ?M →ₗ[?R] ?M\nbut it cannot be used\n\nNote: Field notation cannot refer to parameter `a` by name because that constant was coerced to a function\n\nHint: Consider rewriting this application witho"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "2",
+         "text": "ext x",
+         "kind": "Failed",
+         "errors": "This extensionality tactic only applies to equalities, not\n  ∃ c, T = c • LinearMap.id"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "2",
+         "text": "ext x",
+         "kind": "Failed",
+         "errors": "This extensionality tactic only applies to equalities, not\n  ∃ c, T = c • LinearMap.id"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "2",
+         "text": "ext x",
+         "kind": "Failed",
+         "errors": "This extensionality tactic only applies to equalities, not\n  ∃ c, T = c • LinearMap.id"
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "scalarB_nonvacuous",
+       "section_nonvacuous",
+       "sectionB_nonvacuous",
+       "gram_pos"
+      ],
+      "facts": []
+     },
+     {
+      "how": "phase S",
+      "proved": false
+     }
+    ]
+   },
+   "definite_of_irreducible": {
+    "statement_elaborates": true,
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "32",
+         "text": "(try simp_all [inner_self_eq_zero_iff]) <;>",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "24",
+         "text": "exact h₁",
+         "kind": "Failed",
+         "errors": "Unknown identifier `h₁`"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "27",
+         "text": "linarith",
+         "kind": "Failed",
+         "errors": "linarith failed to find a contradiction\ncase refine_1.refine_1.refine_1.refine_1.refine_1.refine_1.refine_2\nV : Type u_1\ninst✝³ : NormedAddCommGroup V\ninst✝² : InnerProductSpace ℝ V\ninst✝¹ : FiniteDimensional ℝ V\ninst✝ : Nontrivial V\nT : V →ₗ[ℝ] V\nhT : T.IsSymmetric\nS : Set (V →ₗ[ℝ] V)\nhcomm : ∀ g ∈"
+        },
+        "renamed": [
+         [
+          "Real.inner_self_eq_zero",
+          "InnerProductSpace.Core.inner_self_eq_zero"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "17",
+         "text": "exact h₁₃",
+         "kind": "Failed",
+         "errors": "Unknown identifier `h₁₃`"
+        },
+        "renamed": [
+         [
+          "Real.inner_self_eq_zero",
+          "InnerProductSpace.Core.inner_self_eq_zero"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "26",
+         "text": "exact h₄",
+         "kind": "Failed",
+         "errors": "Unknown identifier `h₄`"
+        },
+        "renamed": [
+         [
+          "Real.inner_self_eq_zero",
+          "InnerProductSpace.Core.inner_self_eq_zero"
+         ]
+        ]
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "HolomorphicAt.comp",
+       "exists_cmBase_restrict_ne",
+       "exists_pel",
+       "isPeriodMap_vecMulVec_sub_one_of_sub_smul_eq"
+      ],
+      "facts": []
+     },
+     {
+      "how": "phase S",
+      "proved": false
+     }
+    ]
+   },
+   "lambda_closure": {
+    "statement_elaborates": true,
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "20",
+         "text": "exact h11",
+         "kind": "Failed",
+         "errors": "Unknown identifier `h11`"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "39",
+         "text": "exact h1",
+         "kind": "Failed",
+         "errors": "No goals to be solved"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "8",
+         "text": "simp_all [IsSl2Triple, Module.End.IsSemisimple, Subalgebra, Submodule, Set, SetLike, Set.mem_setOf_eq]\n<;>",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "4",
+         "text": "exact t.lie_h",
+         "kind": "Failed",
+         "errors": "Invalid field `lie_h`: The environment does not contain `IsSl2Triple.lie_h`, so it is not possible to project the field `lie_h` from an expression\n  t\nof type `IsSl2Triple h e f`"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "11",
+         "text": "simp_all [IsSl2Triple, Module.End.IsSemisimple, Subalgebra, Submodule, Set, SetLike, Set.mem_setOf_eq]\n<;>",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "lambda_unique",
+       "bracket_eq",
+       "inv_mem",
+       "blk_ne_zero"
+      ],
+      "facts": []
+     },
+     {
+      "how": "phase S",
+      "proved": false
+     }
+    ]
+   }
+  },
+  "proved": [],
+  "timeline": [
+   {
+    "step": "phase G",
+    "seconds": 1740.3
+   },
+   {
+    "step": "phase S",
+    "seconds": 882.7
+   }
+  ]
+ }
+}

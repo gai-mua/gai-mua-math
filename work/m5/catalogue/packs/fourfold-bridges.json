@@ -1,0 +1,239 @@
+{
+ "id": "fourfold-bridges",
+ "version": "3",
+ "source": "step 2: fourfolds whose Tate part of H⁴ is carried by a bridge (cubic fourfolds via the Abel–Jacobi map to the Fano variety of lines), and the routing types of the general fourfold",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.CubicFourfold"
+ ],
+ "entries": [
+  {
+   "id": "HT2Y",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.CubicFourfold.cubic_hodge",
+   "logic": "forall",
+   "goal_template": "∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x"
+  },
+  {
+   "id": "BDiso",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "(∀ x ∈ Prim, q (α x) (α x) = -Q x x) ∧ (∀ x ∈ Prim, q (α x) g = 0) ∧ (∀ x ∈ Prim, α x = 0 → x = 0)"
+  },
+  {
+   "id": "AJalg",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ Alg, α x ∈ NS"
+  },
+  {
+   "id": "FujikiF",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "0 < q g g ∧ ∀ D ∈ NS, q D g = 0 → I22 D = q D D * q g g"
+  },
+  {
+   "id": "IndexF",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "∀ D ∈ NS, q D g = 0 → D ≠ 0 → I22 D < 0"
+  },
+  {
+   "id": "fourfold-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold over F̄_p (the general arithmetic summit A4)",
+   "lifecycle": "active"
+  },
+  {
+   "id": "cubic4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth cubic fourfold over F̄_p, p ≥ 5",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "abelian4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "an abelian fourfold over F̄_p",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "K3sq-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the square S × S of a K3 surface over F̄_p",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "K3n2-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a K3^[2]-type fourfold over F̄_p, p ≥ 5 (see K3n-Fp)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "abel-jacobi",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.CubicFourfold.cubic_hodge",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "cubic4-Fp"
+   ],
+   "conclusion": "HT2Y",
+   "premises": [
+    {
+     "prop": "BDiso",
+     "world": "self"
+    },
+    {
+     "prop": "AJalg",
+     "world": "self"
+    },
+    {
+     "prop": "FujikiF",
+     "world": "self"
+    },
+    {
+     "prop": "IndexF",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.CubicFourfold.cubic_hodge Q q α g Prim Alg NS I22 ({2}).1 ({0}).1 ({0}).2.1 ({0}).2.2 ({1}) ({2}).2 ({3})",
+   "binders": [
+    "(V W : Type)",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "[AddCommGroup W]",
+    "[Module ℝ W]",
+    "(Q : V → V → ℝ)",
+    "(q : W → W → ℝ)",
+    "(α : V →ₗ[ℝ] W)",
+    "(g : W)",
+    "(Prim Alg : Set V)",
+    "(NS : Set W)",
+    "(I22 : W → ℝ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.CubicFourfold.cubic_nonvacuous",
+   "provenance": "CubicFourfold.lean (sign-reversing isometric bridge, L6 iso)"
+  },
+  {
+   "id": "Beauville-Donagi",
+   "kind": "literature",
+   "conclusion": "BDiso",
+   "world_types": [
+    "cubic4-Fp"
+   ],
+   "hyp": "hBD",
+   "binder": "(hBD : (∀ x ∈ Prim, q (α x) (α x) = -Q x x) ∧ (∀ x ∈ Prim, q (α x) g = 0) ∧ (∀ x ∈ Prim, α x = 0 → x = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Beauville–Donagi (C. R. Acad. Sci. 1985): α : H⁴_prim(Y) → H²_prim(F(Y)) with q(αx, αy) = −⟨x, y⟩, an isomorphism; in characteristic p ≥ 5 by lifting Y to W(k) (a cubic hypersurface), smooth proper base change for Y and F(Y) and specialization of the incidence cycle"
+  },
+  {
+   "id": "AJ-algebraic",
+   "kind": "literature",
+   "conclusion": "AJalg",
+   "world_types": [
+    "cubic4-Fp"
+   ],
+   "hyp": "hAJ",
+   "binder": "(hAJ : ∀ x ∈ Alg, α x ∈ NS)",
+   "status_of_inputs": "E",
+   "source": "α = p_* q^* of the incidence correspondence P ⊂ F × Y: algebraic classes go to algebraic classes"
+  },
+  {
+   "id": "Fujiki-F",
+   "kind": "literature",
+   "conclusion": "FujikiF",
+   "world_types": [
+    "cubic4-Fp"
+   ],
+   "hyp": "hFuj",
+   "binder": "(hFuj : 0 < q g g ∧ ∀ D ∈ NS, q D g = 0 → I22 D = q D D * q g g)",
+   "status_of_inputs": "E-conditional",
+   "source": "F(Y) is of K3^[2] type (Beauville–Donagi; in characteristic p, Z. Yang §5): Fujiki relation ∫D₁D₂D₃D₄ = q₁₂q₃₄ + q₁₃q₂₄ + q₁₄q₂₃, so ∫D²g² = q(D)q(g) for D ∈ g^⊥, and q(g) > 0"
+  },
+  {
+   "id": "Hodge-index-F",
+   "kind": "literature",
+   "conclusion": "IndexF",
+   "world_types": [
+    "cubic4-Fp"
+   ],
+   "hyp": "hInd",
+   "binder": "(hInd : ∀ D ∈ NS, q D g = 0 → D ≠ 0 → I22 D < 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem for divisors on a smooth projective variety in any characteristic (∫D²g^{n−2} < 0 for D ≢ 0 with ∫D g^{n−1} = 0); on g^⊥, ∫Dg³ = 3q(D,g)q(g) = 0"
+  },
+  {
+   "id": "Ancona-2021",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "abelian4-Fp"
+   ],
+   "hyp": "hK",
+   "binder": "(V W : Type)‖[AddCommGroup V]‖[Module ℝ V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "E-conditional",
+   "source": "Ancona, Standard conjectures for abelian fourfolds (Invent. Math. 2021): the Hodge-type conjecture for every abelian fourfold in characteristic p"
+  },
+  {
+   "id": "IIK-2025",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "K3sq-Fp"
+   ],
+   "hyp": "hK",
+   "binder": "(V W : Type)‖[AddCommGroup V]‖[Module ℝ V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "E-conditional",
+   "source": "Ito–Ito–Koshikawa, J. Algebraic Geom. 34 (2025), Thm 1.2: the Hodge standard conjecture for S × S"
+  },
+  {
+   "id": "T2-A-10-node",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "K3n2-Fp"
+   ],
+   "hyp": "hK",
+   "binder": "(V W : Type)‖[AddCommGroup V]‖[Module ℝ V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "C",
+   "source": "engine result P41/P42 (T2-A-10): HR2 on the whole K3^[2]-type class, status C (transfer of IIK21 §6–9 and IIK25 §3)"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "step 2 routing table: the known cases of the Hodge-type conjecture for fourfolds over F̄_p as literature nodes"
+  },
+  {
+   "version": "3",
+   "reason": "P43 run 1: the literature nodes carried no context, the assembled statement had unbound Prim, Alg, Q (kernel rejection); the context binders are added (‖)"
+  }
+ ]
+}

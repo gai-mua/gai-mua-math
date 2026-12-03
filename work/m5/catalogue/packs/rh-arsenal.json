@@ -1,0 +1,910 @@
+{
+ "id": "rh-arsenal",
+ "version": "1",
+ "source": "RH original (M4.5 arsenal; G-NOCOPY: names and digests only, no code)",
+ "status": "proposed",
+ "lean_modules": [],
+ "entries": [
+  {
+   "id": "card-00",
+   "kind": "literature",
+   "lean_external": "PositivityTheory.Lit1.ClozelPurity.clozelPurity",
+   "role": "purity-weights",
+   "summit": "both",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/WeilBound/CoreStatements/PublishedTheorems/ClozelPurity/Bridge.lean",
+    "line": 6,
+    "file_sha256": "29170208fe1141f9b0db27ead2c086d2ee3b0caf3d510da823796273f183fd4b",
+    "statement_sha256": "9c2f650e5ca1c275d96f9b46ee1aaa8763952d674899d5b767d73df3fb07a608"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-01",
+   "kind": "literature",
+   "lean_external": "FubiniStudyChowHeightFormula₂.Adr.crystallineDeRham",
+   "role": "p-adic-comparison",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "E-conditional",
+   "provenance": {
+    "file": "Development/WeilBound/CoreStatements/AbelianHeightsDuality/DividedPowerAlgebras/CrystallineDeRham.lean",
+    "line": 98,
+    "file_sha256": "6571bd22adf92f5b5e4348c603c5de6a982c84e99ff13b9f4be45b53da698e1f",
+    "statement_sha256": "2be745cacddc5d10e7c0294191d00fa3ba24f300ee8787949ca532ac9bd9c71d"
+   },
+   "routable": false,
+   "note": "replayed in the kernel"
+  },
+  {
+   "id": "card-02",
+   "kind": "literature",
+   "lean_external": "UpperTheory.Lit.prismaticDieudonneHodge",
+   "role": "p-adic-comparison",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "E-conditional",
+   "provenance": {
+    "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/PrismaticDieudonne/PrismaticDieudonneHodge.lean",
+    "line": 19,
+    "file_sha256": "f373c278cbb71a580a1052147e25e85666959dd13537db8d7aeff16bc160f5ed",
+    "statement_sha256": "1c9fcb2b37db322c7825b3a88e346e97457537d1147fdbbf1434501aa554e21d"
+   },
+   "routable": false,
+   "note": "replayed in the kernel"
+  },
+  {
+   "id": "card-03",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.HTKernel.hodgeTateKernelAtPoint_of_dieudonne",
+   "role": "p-adic-comparison",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "literature-conditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/HodgeTateKernelAtPoint.lean",
+    "line": 32,
+    "file_sha256": "a34f286f4d1c994d0e3440118c29f7648207a7ca648a67ae52cb027914a48fe6",
+    "statement_sha256": "6ce258f22d37b1b21f3b58cffb1ad9353ffb5169b27daed6a8965edfcce7ca18"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-04",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.dualAbelianScheme",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "E-conditional",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/DualAbelianSchemeExistsBiduality.lean",
+    "line": 29,
+    "file_sha256": "e744345b4cfeccd6c8381154979121c5944a4aff60355d17639780432d211573",
+    "statement_sha256": "8028e141085003e1d759a9edaf4ffabc11abe1eb73758cf0516a6d6b63fa3025"
+   },
+   "routable": false,
+   "note": "replayed in the kernel"
+  },
+  {
+   "id": "card-05",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.dualAbelianScheme_exists_biduality",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/DualAbelianSchemeExistsBidualityStatement.lean",
+    "line": 10,
+    "file_sha256": "85d9b6f6bae02a72f737bbcdbffe4752de046a96dadc28da46964ba3cb9e0b73",
+    "statement_sha256": "e0da214abe0e89870615d84cc29f46726710e49e70b4270991fbadfbdc9ef9db"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-06",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.abelianDeRham",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/AbelianSchemeFirstDeRhamStructure.lean",
+    "line": 18,
+    "file_sha256": "5e5bb1abbb5c9ab05c80ec71f4a01ae7981f5acf7bc51e9533c6114d3616e75f",
+    "statement_sha256": "7630973d460bd5237cf42f4719ed90a7cfb84135ecfd6245d0d2f2331a7ceada"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-07",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.AbCoh.abelianHodgeDeRham",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/AbelianSchemeDeRhamLocallyFreeHodgeDegenerates.lean",
+    "line": 25,
+    "file_sha256": "fb4841ac88487997266443b929f6660b846a9a5bddc71a3cacb947e8d6d4b631",
+    "statement_sha256": "ae9077e4a49d0136323082691e39b2e5f589350c6dcd82b1a198951de44210d8"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-08",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.poincareDeRhamDuality",
+   "role": "etale-formalism",
+   "summit": "both",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "E-conditional",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/PoincareDeRhamDualityAbelianScheme.lean",
+    "line": 9,
+    "file_sha256": "2e9ff9af21a93990a0ac92f85d2f4950829c527fea259a3a59228ec9d367bb40",
+    "statement_sha256": "830d0616bf391f9bca78dad621b28d7a83d506ec3de2f67e94e8a17f12f0a00a"
+   },
+   "routable": false,
+   "note": "replayed in the kernel"
+  },
+  {
+   "id": "card-09",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.abelianVarietyTorsionCardEqPow",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "E-conditional",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/CoherentCohomologyProofs/AbelianVarietyTorsionCardEqPowProofStatement.lean",
+    "line": 12,
+    "file_sha256": "4a6b4d3dd98ad381394d94ceaba882011e8c86c35b4ae5add884bfc6e5d1c906",
+    "statement_sha256": "33d48d02d008fffafe08dd7fc582518a47f4e447019777e438632160148011cd"
+   },
+   "routable": false,
+   "note": "replayed in the kernel"
+  },
+  {
+   "id": "card-10",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.abelianVariety_intCast_smul_isogeny_degree",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/AbelianVarietyIntCastSmulIsogenyDegreeStatement.lean",
+    "line": 10,
+    "file_sha256": "ab8767ff4e8571243bff28a62609838fbd63550401020c48183cda83ab04769f",
+    "statement_sha256": "ebc229736f50c21f2d96fe3058e6176ffe0b09511e18c894ec18aad86e842b34"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-11",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.abelianScheme_hom_lifting_nilpotent_dividedPowers",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/AbelianSchemeHomLiftingNilpotentDividedPowers.lean",
+    "line": 19,
+    "file_sha256": "0cb3cced595ec606921f930b1936866740512dc49197a98494c377e7e8ce4c22",
+    "statement_sha256": "caa8244adfb27f6e05c314932fb146cd6bc14a22c27f72d03af136b99d6d997c"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-12",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.abelianScheme_unobstructed_squareZero_affine",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/AbelianSchemeUnobstructedSquareZeroAffineStatement.lean",
+    "line": 13,
+    "file_sha256": "05e2fd597b842c7f200f771d6aa57dceb0323a3487275f98446cc57258b8aa01",
+    "statement_sha256": "ac110b2c5addab08b18e3684c5c6166a79cce0d889316e0f67b87a8a0c9d550e"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-13",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.hasGoodReduction_of_unramified_abelianScheme_model",
+   "role": "abelian-varieties",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/HasGoodReductionOfUnramifiedAbelianSchemeModelStatement.lean",
+    "line": 12,
+    "file_sha256": "5567c8856e8aba1e3f76ac39f20a982ff63f8f4516d6a2cc09176345263651fc",
+    "statement_sha256": "be5f1e490a7efef586761045eb48a7b23b8aa11e2b14c2da714ee6570f0eeb9d"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-14",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.Mum.rosatiAdj_tens",
+   "role": "positive-form",
+   "summit": "arithmetic",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/RosatiAdjMumfordTensorPowerOfPosDef.lean",
+    "line": 178,
+    "file_sha256": "e661eda7b99ca31c035fd0744dd6957c444bae16ad999e602ae863184d26124e",
+    "statement_sha256": "e0ba8c04edf7425803e371ea84c22e0c7f14f7f6dfdff6dafcace5c21e94208b"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-15",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.rosati_polarization_finite_extension",
+   "role": "positive-form",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/RosatiPolarizationFiniteExtensionStatement.lean",
+    "line": 13,
+    "file_sha256": "62d5a1e7e89a5a7f3ed78ff0f7a1aa49dff5955832be943f1c1cd6a0d3582106",
+    "statement_sha256": "36c455e56b8a341ee30786e0e6d226775ddce61a33296bec80b00d79c0e01a5a"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-16",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.de_rham_polarization_form_primitive",
+   "role": "positive-form",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "literature-conditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/DeRhamPolarizationFormPrimitiveStatement.lean",
+    "line": 11,
+    "file_sha256": "365ff67b3d5047a62862d731141039173ad896caace415d1fbd172b3a0c1ccbb",
+    "statement_sha256": "a7c72a8eacdc108e8be884b87a166e5da36dcc504321d8fb889bb2171bbd4eb9"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-17",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.CompanionTheory.Ar.Link.hodgeIndex_of_intersection",
+   "role": "positive-form",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "literature-conditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicSpectrum/Proofs/GeometryProofs/HodgeIndexOfIntersection.lean",
+    "line": 35,
+    "file_sha256": "0e0acbc28b7158591e441711c251c4aed407d012e090de57de7e317269e2efda",
+    "statement_sha256": "cc39876c1338f64928701ece4fe04b10d440ed2aae6020abb4c1465e990dbd4c"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-18",
+   "kind": "literature",
+   "lean_external": "PositivityTheory.Rg.Wsf.weilSiegelFormula",
+   "role": "special-cycles",
+   "summit": "geometric",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "E-conditional",
+   "provenance": {
+    "file": "Development/WeilBound/RepresentationTheoryGL/SiegelWeil/ArchimedeanSiegelWeil/WeilSiegelFormula.lean",
+    "line": 4,
+    "file_sha256": "1e52323b9ade6d87baa225e6514c9f93474204271b33d156551d29df3ecc30d7",
+    "statement_sha256": "2b2abf2c4308ae747365a96f4b18e977eab648dc3eed5fba78ef9588799a1d0a"
+   },
+   "routable": false,
+   "note": "replayed in the kernel"
+  },
+  {
+   "id": "card-19",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.kudlaSplittingSplitUnitary",
+   "role": "special-cycles",
+   "summit": "geometric",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/KudlaSplittingSplitUnitary.lean",
+    "line": 17,
+    "file_sha256": "5fe21e85969292c332f67632650fbeb9455b718880542255bca4967600cf21e6",
+    "statement_sha256": "98e0276c5b95c6ed3d27703de14e62e562392ff6f29444c08005c5496e866168"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-20",
+   "kind": "literature",
+   "lean_external": "UpperTheory.Lit.weilRepresentationExists_pair",
+   "role": "special-cycles",
+   "summit": "geometric",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/WeilRepresentation/WeilEx.lean",
+    "line": 6,
+    "file_sha256": "cbb26d7fc42ca0f61d4fe338046becfb6860047a05d0e4e1004358278d228b60",
+    "statement_sha256": "f018d371080fa3ef2c7b4004e22ddc18dcadfaadebbae5f39472028eff49b3c2"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-21",
+   "kind": "literature",
+   "lean_external": "UpperTheory.Lit.Mix.gl_thetaLift_isClosed",
+   "role": "special-cycles",
+   "summit": "geometric",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/GlThetaLiftIsClosed.lean",
+    "line": 8,
+    "file_sha256": "43783cb5474cece823361c6ad41d16b5bff267343aea8ad6df9182f79260688c",
+    "statement_sha256": "c3e04d84b42cccbafdbcb2cf71b8843bf472cea04ae5ad62743f7e5b58625275"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-22",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.CompanionTheory.SW.siegelWeilUnitaryConvergent",
+   "role": "special-cycles",
+   "summit": "geometric",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "CompanionTheory/SpectralGeometry/LocalGlobalProofs/AdelicAnalysis/Imports.lean",
+    "line": 10,
+    "file_sha256": "0bfd9a5e2407ebe9f5adce6a56e97b7b46ff829006790389256b156f0283bd16",
+    "statement_sha256": "8a6175fb5bedebc80e7e756ed7787c828265d562d1a6017ab284e11102d614b0"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-23",
+   "kind": "literature",
+   "lean_external": "UpperTheory.Cb.lefschetz_fixedPoint_finite_etale_correspondence",
+   "role": "trace-formula",
+   "summit": "both",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "E-conditional",
+   "provenance": {
+    "file": "Development/AutomorphicArithmetic/Foundations/EtaleClopenDescent/LefschetzFixedPointFiniteEtaleCorrespondence.lean",
+    "line": 255,
+    "file_sha256": "f0313c9b3577aa14b2aab2643733593a4065ece80b48eb8a2fb4b5a637c51d22",
+    "statement_sha256": "774c56e13f1e3724c5394d555cd3293bf0a4e37da245acb5617bf2f2f13eca40"
+   },
+   "routable": false,
+   "note": "replayed in the kernel"
+  },
+  {
+   "id": "card-24",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.FinTF.finite_trace_formula",
+   "role": "trace-formula",
+   "summit": "both",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ConjugateEigenSubDegreeEq.lean",
+    "line": 274,
+    "file_sha256": "1887e8c99ba7a059aa1bcfd4f51a4c6ee7d4dbae2b86633c6b7b3ed053410d2b",
+    "statement_sha256": "43a4728a55cb6be3a8f053bf5a67eefc5df4a05b7109224853a4988e3278010e"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-25",
+   "kind": "literature",
+   "lean_external": "Formalism.MainNotions.G.GLWeightTheory.isotypic_projector_trace_formula",
+   "role": "trace-formula",
+   "summit": "both",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Formalism/SharpRestriction/GrowthBounds/RootWeights/IsotypicProjectorTraceFormula.lean",
+    "line": 21,
+    "file_sha256": "0e0acc725b093ee057cda0fbbbb6d69ab8e413621323effb9fd188cd9f9e7876",
+    "statement_sha256": "5ccfd22ecef804fc23108e5ab6690d852dc705696febe33d5f1c2a2082d247e6"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-26",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.InertiaEigenvalues.inducedRep_cyclic_trace",
+   "role": "trace-formula",
+   "summit": "both",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/InducedRepresentationCharacter.lean",
+    "line": 21,
+    "file_sha256": "dd9df1b533aee0d12c8192bbaeaf6294da73376ba7f44dabc84cf548e9836077",
+    "statement_sha256": "77d6d694c2c54fb9a4c715a382dc239010526fdf3ea970fbded08788387cac36"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-27",
+   "kind": "literature",
+   "lean_external": "Formalism.IndefR.LatticeTransfer.NormTraceLemmas.trace_formula",
+   "role": "trace-formula",
+   "summit": "both",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Formalism/LocalToGlobal/IndefiniteReal/ExistsStrictHenselianAbsolutelyClosedLocalRing.lean",
+    "line": 40,
+    "file_sha256": "ca9c9fc07e67dc1272f1f821398ad233f82def4e12cb7ccc3ae96c65a0de2d95",
+    "statement_sha256": "fba9eb79d546bb9b5a72f26a1b55ef162128c245b8d89ce435500420fc09e98e"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-28",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.primitive_strand_complement_lefschetz",
+   "role": "lefschetz-decomposition",
+   "summit": "both",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "E-conditional",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/PrimitiveStrandComplementLefschetzStatement.lean",
+    "line": 8,
+    "file_sha256": "d2425d25a61695a20ed256157eb4bc41ba4e0a61c7ff527c93d81a5a91267c2c",
+    "statement_sha256": "177ef76fc7a5a4378bba3a04f8cd37c824a35872c82bfd499309b8aa72bb8050"
+   },
+   "routable": false,
+   "note": "replayed in the kernel"
+  },
+  {
+   "id": "card-29",
+   "kind": "literature",
+   "lean_external": "Formalism.InvariantFactorPaths.L4.sl2_eq_zero_of_lower_zero_of_raise_pow_zero",
+   "role": "lefschetz-decomposition",
+   "summit": "both",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Formalism/ThetaLogCoordinates/FockResolutionOnto/FockMonomialProofs/Sl2RaisePowSuccLowerApplyEq.lean",
+    "line": 41,
+    "file_sha256": "7a9babfbc4e6e6c0c46bc9d8c0b1ab08a26dee6b73c0244555d064b664a0baf1",
+    "statement_sha256": "9c194acd2029429ffe3966c1a3d79a01521c3e180032171bef21ccbad7730c5d"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-30",
+   "kind": "literature",
+   "lean_external": "Formalism.InvariantFactorPaths.L4.sl2_raise_pow_succ_lower_apply_eq",
+   "role": "lefschetz-decomposition",
+   "summit": "both",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Formalism/ThetaLogCoordinates/FockResolutionOnto/FockMonomialProofs/Sl2RaisePowSuccLowerApplyEq.lean",
+    "line": 21,
+    "file_sha256": "7a9babfbc4e6e6c0c46bc9d8c0b1ab08a26dee6b73c0244555d064b664a0baf1",
+    "statement_sha256": "104f1a62fd709e0c3063cc16ceefaff1f6e60a84b97b4e800ee89b1f3238443b"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-31",
+   "kind": "literature",
+   "lean_external": "Formalism.GM.DimensionMonotonicity.GlW.sl2",
+   "role": "lefschetz-decomposition",
+   "summit": "both",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Formalism/MahlerMeasure/MahlerMeasureProofs/WeightSpaceDimensionMonotone.lean",
+    "line": 474,
+    "file_sha256": "4ccac48837654404828d22ad382a920004b8a4a897f34729f1537834cf757f07",
+    "statement_sha256": "baeab1da09bbf40db83f8dcf8bd33701f89dcc2a00daf38ccc922b17ddf19b7d"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-32",
+   "kind": "literature",
+   "lean_external": "UpperTheory.Gal.LocalSmoothExtension.hodgeTrace_of_lefschetz_and_groupSide",
+   "role": "lefschetz-decomposition",
+   "summit": "both",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/LefschetzSigmaSums/HodgeTraceOfLefschetzAndGroupSide.lean",
+    "line": 44,
+    "file_sha256": "4e2d4deed639a98057b19882f9f94aef4d4bb0c42f0bc2c35f78f96630d7e5c0",
+    "statement_sha256": "20fb67e7d71bbb5e22efa7fe5a9d4496eb617a92fdace4810114f9063bd01702"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-33",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.kunneth_cup_tensor_injective",
+   "role": "kunneth",
+   "summit": "both",
+   "review": "weapon",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/KunnethCupTensorInjectiveStatement.lean",
+    "line": 13,
+    "file_sha256": "56d379d13115e9b33bcf010080acb211823ef60b9c25f34b7512d421eaf2c506",
+    "statement_sha256": "d6038c81aca7d50ad76ab8867590954382881e6621e0e04bccfb83ea8c55c6f0"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-34",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.CompanionTheory.Axis.kunneth",
+   "role": "kunneth",
+   "summit": "both",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicSpectrum/Proofs/BlockDecomposition/FirstCohomologyOfBaseZero.lean",
+    "line": 65,
+    "file_sha256": "fc49a74ed3700f224f13fd663f39b1c43dcb0b9f5f4e01618d21fcac841fef14",
+    "statement_sha256": "f60a968ccec4008a42b59447252688b13870b9897ad6f9550956ce2b6cb492cf"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-35",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.KS.Kunneth.kunneth_symm",
+   "role": "kunneth",
+   "summit": "both",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/ModuliProofs/KunnethSymmProductAffineCovers.lean",
+    "line": 382,
+    "file_sha256": "e83d3f7b835611f9a86a9e08cccd715fdcf98110a3bccf8fcd69bb49c13fcfa5",
+    "statement_sha256": "5fdf1f52b60cbb22209d1ea74f051d49241500d18aa11173601a5ea2ea53e99f"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-36",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.CompanionTheory.HopfSys.kunneth_open",
+   "role": "kunneth",
+   "summit": "both",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicSpectrum/Proofs/BlockDecomposition/CechTripleRestrictCompositeInjectiveCohomologyFo.lean",
+    "line": 22,
+    "file_sha256": "ffd3b3ad25a141740d44cdf98cd7f7ada5c9e439f8cbf51373105300cd4892f3",
+    "statement_sha256": "0ebcb6292db25af738fc4bf7b5430da7da5c49b58fda07595f1774592f638a25"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-37",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.CatCoh.KunnethOne.kunneth_contraction_d0_vanishes",
+   "role": "kunneth",
+   "summit": "both",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/TensorAlgebraProductDiagramCompat.lean",
+    "line": 77,
+    "file_sha256": "1519c00ef464e73f0c635bb3306646e9663ea441a04d2e8374d23bbbd5881855",
+    "statement_sha256": "5191b03096b1b2c47621de1a103d90d7ec2f6f5a4d204a1f8d018a5670c72339"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-38",
+   "kind": "literature",
+   "lean_external": "ChowFormCompatibility.chow_form_unique_up_to_constant",
+   "role": "lambda-correspondence",
+   "summit": "geometric",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/WeilBound/CoreStatements/NefModelVolumes/ChowFormUniqueUpToConstant.lean",
+    "line": 8,
+    "file_sha256": "a9cc0c51243de66cb5e481b6b443e21017cc42893dac1ec96c30c91b9bed84f9",
+    "statement_sha256": "f3edf3e203fff29961d7b2e08ffa4017693bf10160c9988ef38923d5bf5437d9"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-39",
+   "kind": "literature",
+   "lean_external": "ChowFormCompatibility.chow_form_hyperplane_section",
+   "role": "lambda-correspondence",
+   "summit": "geometric",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/WeilBound/CoreStatements/NefModelVolumes/ChowFormHyperplaneSection.lean",
+    "line": 12,
+    "file_sha256": "453fa6163b2ed062f6974332a1b61b1197c91ec5fe3b5d4ef4b7b2f8fa7b786b",
+    "statement_sha256": "a7f210eac7645089f7d83d941cac764331ed21f6ff177c844adb8f5c4077ab6f"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-40",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.EtC.Gysin.gysin_isTranspose",
+   "role": "etale-formalism",
+   "summit": "both",
+   "review": "reference",
+   "trust": "existential-premise",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Definitions/GaloisGeometry/PushWithIsTranspose.lean",
+    "line": 174,
+    "file_sha256": "d248f133ad86a766b0db38d51a5a82f8128f3ac6189a116a8c3ae3262b42e9d0",
+    "statement_sha256": "6215c5c76138cdabbb44e1c166f9ea0b1d92a04999ba2cd82ce90456d7ad6236"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-41",
+   "kind": "literature",
+   "lean_external": "LateralTheory.EWeil.ArtinCut.goal_of",
+   "role": "etale-formalism",
+   "summit": "both",
+   "review": "reference",
+   "trust": "named-premise",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/EtaleCohomology/WeilConjectures/ArtinCut.lean",
+    "line": 127,
+    "file_sha256": "db0f7a08c3edf2c26aadc92ec2365a71920db394e88617fe4543e2d2b137d75d",
+    "statement_sha256": "f3e87bd032264c99a3f39b0f91dee3df76a74565e55661f5cd540d1fc946b31c"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-42",
+   "kind": "literature",
+   "lean_external": "Formalism.BasicNotions.CmpTie.crystalline_deRham_inclusion_compat",
+   "role": "p-adic-comparison",
+   "summit": "arithmetic",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/CrystallineComparison/CFIncl.lean",
+    "line": 13,
+    "file_sha256": "8f1d9314d518db8d6c2d9951827ceb2cfc5ccb51a02d286c43f86f9a64eae03c",
+    "statement_sha256": "915e77c2198895d4d657316213e4901483e329fff353db13e7657ad8029b4028"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-43",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.fontaine_bounds_crystalline_deRham_concrete_rings",
+   "role": "p-adic-comparison",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/FontaineBoundsCrystallineDeRhamConcreteRingsStatement.lean",
+    "line": 9,
+    "file_sha256": "9070367022826d59fc390dae6e12e73ddc811c7003c3b34d8deac5662dc842cf",
+    "statement_sha256": "83ffaf9b9206d7255588a48343f47ccfe3e255cece733510723a2782ffeb13b1"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-44",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.DieudonneSandwich.hodgeTateSandwich_of_prismaticDieudonne₂",
+   "role": "p-adic-comparison",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "literature-conditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/HodgeTateSandwichOfPrismaticDieudonne.lean",
+    "line": 315,
+    "file_sha256": "6d928cbd916ffac51661036a0353c518b3b5ffce250c200af9784b9807a0c69b",
+    "statement_sha256": "f85fbcaad691341702be55e0f0994eb6b3cde7d3a4b1810546bbe558f7b8f365"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-45",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.T.prismaticDieudonneHodge_of_hodgeTateDatum",
+   "role": "p-adic-comparison",
+   "summit": "arithmetic",
+   "review": "reference",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/PrismaticDieudonneHodgeOfHodgeTateDatumStatement.lean",
+    "line": 6,
+    "file_sha256": "8224023b62d49ef74e230d5944cd1e0bd92012833330f513cab835fca130ad18",
+    "statement_sha256": "e2991170e29c056921a9262bce1d71198c5fa7dbe28fd219d5a8bb0a42e3c542"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-46",
+   "kind": "literature",
+   "lean_external": "GlobalTheory.FrobeniusCharacterNorms.sixth_weight_purity_alt_alt",
+   "role": "purity-weights",
+   "summit": "both",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SixthWeightPurity.lean",
+    "line": 18,
+    "file_sha256": "a65008950ea24f9f9afa7e13c1e7db2ab6a3329f9a0c917a112408241b36f983",
+    "statement_sha256": "68e62191db0cb91e250be92543962d948582d45b7ca004901ded18f014a2495e"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-47",
+   "kind": "literature",
+   "lean_external": "AnalyticReference.An.posDef_of_inv_ge",
+   "role": "positive-form",
+   "summit": "arithmetic",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/WeilBound/CoreStatements/CentralCharts/TraceMulReNonneg.lean",
+    "line": 91,
+    "file_sha256": "df942c12bafe2a38ec43353d62dba2fc9471c8a7aa8a3acad4f6f6a759743c57",
+    "statement_sha256": "0c9190993747c72b80991c0ab6e61e385c81d9fd4e015b8fdf0c11ffac7c4a3d"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-48",
+   "kind": "literature",
+   "lean_external": "AnalyticReference.An.posDef_smul_one",
+   "role": "positive-form",
+   "summit": "arithmetic",
+   "review": "low",
+   "trust": "unconditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/WeilBound/CoreStatements/CentralCharts/TraceMulReNonneg.lean",
+    "line": 79,
+    "file_sha256": "df942c12bafe2a38ec43353d62dba2fc9471c8a7aa8a3acad4f6f6a759743c57",
+    "statement_sha256": "d3902cf36c9b92754d6ed68680c7ff2cbad958e2166b5bd73cf73a3cd21ff284"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  },
+  {
+   "id": "card-49",
+   "kind": "literature",
+   "lean_external": "UpperTheory.LiteratureTheorems.siegel_weil_unitary_convergent_of_literature",
+   "role": "special-cycles",
+   "summit": "geometric",
+   "review": "reference",
+   "trust": "literature-conditional",
+   "status_of_inputs": "Q",
+   "provenance": {
+    "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean",
+    "line": 481,
+    "file_sha256": "246b74eeb03dae250c45b46c155b3590cb53c2bac86f5e35f4b74338db487068",
+    "statement_sha256": "87d6222f3f8b569133d9ccc612a116bb9fc7055ad1b30e41fc65c6f0c1be8145"
+   },
+   "routable": false,
+   "note": "not replayed: Q, caps at C"
+  }
+ ],
+ "cards_digest": "646ea42052d7b14797ff2748648a22aa83e61874bf8ce28aa9b71d379bd1bcd5"
+}

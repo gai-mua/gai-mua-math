@@ -1,0 +1,138 @@
+{
+ "id": "core-vocabulary",
+ "version": "1",
+ "source": "research library (session, D48)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.AtlasEdges",
+  "GaiMua.Research.StandardConjectures.Specialization"
+ ],
+ "entries": [
+  {
+   "id": "HR2",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.HR2",
+   "logic": "forall",
+   "goal_template": "GaiMua.Research.StandardConjectures.Atlas.HR2 W"
+  },
+  {
+   "id": "TBlockPos",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.TBlockPos",
+   "logic": "forall",
+   "goal_template": "GaiMua.Research.StandardConjectures.Atlas.TBlockPos W"
+  },
+  {
+   "id": "TTPos",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.TTPos",
+   "logic": "forall",
+   "goal_template": "GaiMua.Research.StandardConjectures.Atlas.TTPos B.qS B.AlgS"
+  },
+  {
+   "id": "B",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LWorld.B",
+   "logic": "exists",
+   "goal_template": "X.B"
+  },
+  {
+   "id": "B2T",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.edge_bridge_B",
+   "logic": "exists",
+   "goal_template": "∃ r : W →ₗ[K] V, M.alg r ∧ r ∘ₗ e = LinearMap.id"
+  },
+  {
+   "id": "AlgBridge",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.AlgMaps",
+   "logic": "exists",
+   "goal_template": "χ ∘ₗ φ = LinearMap.id ∧ κ ∘ₗ ψ = LinearMap.id ∧ M.alg χ ∧ M.alg κ"
+  },
+  {
+   "id": "HT2",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.NRing.HodgeType",
+   "logic": "forall",
+   "goal_template": "R.HodgeType 2"
+  },
+  {
+   "id": "SurjLift",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.NRing.Spec",
+   "logic": "exists",
+   "goal_template": "∀ a ∈ R.gr 2, ∃ at' ∈ Rt.gr 2, s.sp at' = a"
+  },
+  {
+   "id": "K3n-Fp-bridged",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.FujikiWorld",
+   "note": "K3^[2]-type fourfold over F̄_p with a K3 bridge (S^[2], M_S(v))",
+   "lifecycle": "active"
+  },
+  {
+   "id": "K3n-Fp",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.FujikiWorld",
+   "note": "K3^[2]-type fourfold over F̄_p",
+   "lifecycle": "active"
+  },
+  {
+   "id": "K3sq",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.TTPos",
+   "note": "square of a K3 surface (the far side of a bridge)",
+   "lifecycle": "active"
+  },
+  {
+   "id": "LWorld",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.LWorld",
+   "note": "a world with Lefschetz data (h, L, Λ, Alg)",
+   "lifecycle": "active"
+  },
+  {
+   "id": "NRing-charp",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.NRing",
+   "note": "numerical ring of a fourfold over F̄_p",
+   "lifecycle": "active"
+  },
+  {
+   "id": "NRing-lift",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.NRing",
+   "note": "numerical ring of a lifting to characteristic 0",
+   "lifecycle": "active"
+  },
+  {
+   "id": "K3n-char0",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.AlgMaps",
+   "note": "K3^[n]-type fourfold over C (transcendental part with a bridge)",
+   "lifecycle": "active"
+  },
+  {
+   "id": "geo-fourfold",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.AlgMaps",
+   "note": "a general smooth projective complex fourfold",
+   "lifecycle": "active"
+  },
+  {
+   "id": "GWorld",
+   "kind": "world-type",
+   "definition": "GaiMua.Discover.GW",
+   "note": "sparse graded world created from data (judged per block)",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "LWorld-dominating",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.LWorld",
+   "note": "a world dominating another, with B known",
+   "lifecycle": "active"
+  }
+ ]
+}

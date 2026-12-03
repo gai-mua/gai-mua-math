@@ -1,0 +1,158 @@
+{
+ "id": "atlas-edges",
+ "version": "1",
+ "source": "edge library (session, D48; FUSION-DESIGN §9)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.AtlasEdges"
+ ],
+ "entries": [
+  {
+   "id": "glue",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.edge_glue",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp",
+    "K3n-Fp-bridged"
+   ],
+   "conclusion": "HR2",
+   "premises": [
+    {
+     "prop": "TBlockPos",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.Atlas.edge_glue W ({0})",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.Fujiki.bridge_nonvacuous",
+   "provenance": "AtlasEdges.lean"
+  },
+  {
+   "id": "iso",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.edge_iso",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp-bridged"
+   ],
+   "conclusion": "TBlockPos",
+   "premises": [
+    {
+     "prop": "TTPos",
+     "world": "K3sq"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.Atlas.edge_iso W B ({0})",
+   "binders": [
+    "(n : Type)",
+    "[Fintype n]",
+    "[DecidableEq n]",
+    "(B : GaiMua.Research.StandardConjectures.Atlas.IsoBridge W n)"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "AtlasEdges.lean; the bridge datum B is the edge's side condition"
+  },
+  {
+   "id": "dom-B",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.edge_dom_B",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "exists"
+   ],
+   "target_types": [
+    "LWorld"
+   ],
+   "conclusion": "B",
+   "premises": [
+    {
+     "prop": "B",
+     "world": "LWorld-dominating"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.Atlas.edge_dom_B X Y Γ Γt hcomp hT hh hL ({0})",
+   "binders": [
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(X Y : GaiMua.Research.StandardConjectures.LWorld.{0, 0} K)",
+    "(Γ : X.H →ₗ[K] Y.H)",
+    "(Γt : Y.H →ₗ[K] X.H)",
+    "(hcomp : ∀ u ∈ Y.Alg, Γt ∘ₗ u ∘ₗ Γ ∈ X.Alg)",
+    "(hT : IsUnit (Γt ∘ₗ Γ : Module.End K X.H))",
+    "(hh : Γ ∘ₗ X.h = Y.h ∘ₗ Γ)",
+    "(hL : Γ ∘ₗ X.L = Y.L ∘ₗ Γ)"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "AtlasEdges.lean (Kleiman.domination_L)"
+  },
+  {
+   "id": "bridge-B",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.edge_bridge_B",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-char0",
+    "geo-fourfold"
+   ],
+   "conclusion": "B2T",
+   "premises": [
+    {
+     "prop": "AlgBridge",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.Atlas.edge_bridge_B M e φ ψ χ κ he ({0}).1 ({0}).2.1 ({0}).2.2.1 ({0}).2.2.2",
+   "binders": [
+    "(K : Type)",
+    "[iF : Field K]",
+    "(M : GaiMua.Research.StandardConjectures.Atlas.AlgMaps K)",
+    "(V U W : Type)",
+    "[iV : AddCommGroup V]",
+    "[iVm : Module K V]",
+    "[iU : AddCommGroup U]",
+    "[iUm : Module K U]",
+    "[iW : AddCommGroup W]",
+    "[iWm : Module K W]",
+    "(e : V →ₗ[K] W)",
+    "(φ : V →ₗ[K] U)",
+    "(ψ : U →ₗ[K] W)",
+    "(χ : U →ₗ[K] V)",
+    "(κ : W →ₗ[K] U)",
+    "(he : e = ψ ∘ₗ φ)"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "AtlasEdges.lean"
+  },
+  {
+   "id": "gate",
+   "kind": "no-go",
+   "lean": "GaiMua.Research.StandardConjectures.Atlas.gate_counterexample",
+   "no_go": "positivity (∀) is not carried by a non-isometric map (L6)"
+  }
+ ]
+}

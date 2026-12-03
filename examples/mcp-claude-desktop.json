@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gai-mua-math": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/gai-mua/work/engine", "gaimua", "mcp-serve", "--prove",
+               "--import", "GaiMua", "--kernels", "2"],
+      "env": {"GAIMUA_MODELS": "/path/to/models"}
+    }
+  }
+}

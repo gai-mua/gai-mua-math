@@ -1,0 +1,440 @@
+{
+ "id": "end-descent",
+ "version": "1",
+ "source": "P5.3: the End-type world extended by descent — products S₁ × S₂ with a dominant rational map S₁ ⇢ S₂ (the relative signs ε₁ε₂ become squares); the Frobenius-blindness of the intrinsic Tate part",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.EndDescent",
+  "GaiMua.Research.StandardConjectures.PurityToeplitz",
+  "GaiMua.Research.StandardConjectures.FermatRankTwo"
+ ],
+ "entries": [
+  {
+   "id": "PurH",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PPurH"
+  },
+  {
+   "id": "KMH",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PKMH"
+  },
+  {
+   "id": "GenH",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PGenH"
+  },
+  {
+   "id": "NSH",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PNSH"
+  },
+  {
+   "id": "WH",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PWH"
+  },
+  {
+   "id": "Z0H",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PZ0H"
+  },
+  {
+   "id": "OrthH",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "POrthH"
+  },
+  {
+   "id": "FrobGramH",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "logic": "exists",
+   "goal_template": "0 < d ∧ (∀ k, ‖lam k‖ = 1) ∧ (∀ i j, q (e i) (e j) = G i j) ∧ (∀ i j, (G i j : ℂ) = (d : ℂ) * ∑ k, lam k ^ (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ))) ∧ (∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → ∃ j, q y (e j) ≠ 0)"
+  },
+  {
+   "id": "CoverTT",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "logic": "forall",
+   "goal_template": "∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → 0 < q y y"
+  },
+  {
+   "id": "DescentH",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndDescent.finite_descent",
+   "logic": "exists",
+   "goal_template": "0 < dg ∧ (∀ z, q (f z) (f z) = dg * qX z z) ∧ (∀ z, f z = 0 → z = 0) ∧ (∀ z ∈ P, f z ∈ Submodule.span ℚ (Set.range e))"
+  },
+  {
+   "id": "TTposH",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndDescent.finite_descent",
+   "logic": "forall",
+   "goal_template": "∀ z ∈ P, z ≠ 0 → 0 < qX z z"
+  },
+  {
+   "id": "PieceDataH",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "exists",
+   "goal_template": "(∀ i j, i ≠ j → qX (x i) (x j) = 0) ∧ (∀ i, x i ≠ 0 → 0 < qX (x i) (x i))"
+  },
+  {
+   "id": "HT2H",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "forall",
+   "goal_template": "∑ i, x i ≠ 0 → 0 < qX (∑ i, x i) (∑ i, x i)"
+  },
+  {
+   "id": "homdom4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "S₁ × S₂ for smooth projective surfaces over F_q with a dominant rational map φ : S₁ ⇢ S₂ (for instance S₂ = S₁/G a quotient by a finite group, or S₂ = S₁^(p) the Frobenius twist), the Frobenius of S₁ on its transcendental part generic (as selfprod4-Fp); the Tate classes of T₁ ⊗ T₂ are relative: their signs are products ε₁ε₂ of the archimedean signs of the two surfaces",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "deligne-purity-H",
+   "kind": "literature",
+   "conclusion": "PurH",
+   "world_types": [
+    "homdom4-Fp"
+   ],
+   "hyp": "hPurH",
+   "binder": "(hPurH : PPurH)",
+   "status_of_inputs": "E-conditional",
+   "source": "Deligne, Weil I, Thm 1.6 (purity for S₁)"
+  },
+  {
+   "id": "katz-messing-H",
+   "kind": "literature",
+   "conclusion": "KMH",
+   "world_types": [
+    "homdom4-Fp"
+   ],
+   "hyp": "hKMH",
+   "binder": "(hKMH : PKMH)",
+   "status_of_inputs": "E-conditional",
+   "source": "Katz–Messing 1974; the classes e_i = π₁^i in T₁ ⊗ T₁ (as end-world)"
+  },
+  {
+   "id": "frob-generic-H",
+   "kind": "literature",
+   "conclusion": "GenH",
+   "world_types": [
+    "homdom4-Fp"
+   ],
+   "hyp": "hGenH",
+   "binder": "(hGenH : PGenH)",
+   "status_of_inputs": "E-conditional",
+   "source": "the hypothesis of the type on S₁ (endworld.generic); T₂ ↪ T₁ by φ^*, so no eigenvalue of T₂ is a root of unity"
+  },
+  {
+   "id": "hodge-index-H",
+   "kind": "literature",
+   "conclusion": "NSH",
+   "world_types": [
+    "homdom4-Fp"
+   ],
+   "hyp": "hNSH",
+   "binder": "(hNSH : PNSH)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index for S₁, S₂ (Grothendieck 1958); kron_sign_posDef; NS ⊗ T and T ⊗ NS carry no Tate class"
+  },
+  {
+   "id": "weil-positivity-H",
+   "kind": "literature",
+   "conclusion": "WH",
+   "world_types": [
+    "homdom4-Fp"
+   ],
+   "hyp": "hWH",
+   "binder": "(hWH : PWH)",
+   "status_of_inputs": "E-conditional",
+   "source": "Rosati positivity on Hom(Alb S₁, Alb S₂) (Weil; Mumford §21)"
+  },
+  {
+   "id": "lefschetz-class-H",
+   "kind": "literature",
+   "conclusion": "Z0H",
+   "world_types": [
+    "homdom4-Fp"
+   ],
+   "hyp": "hZ0H",
+   "binder": "(hZ0H : PZ0H)",
+   "status_of_inputs": "E-conditional",
+   "source": "z = a ⊗ b − (b²)(pt ⊗ 1) − (a²)(1 ⊗ pt) has z² > 0 (direct)"
+  },
+  {
+   "id": "piece-orth-H",
+   "kind": "literature",
+   "conclusion": "OrthH",
+   "world_types": [
+    "homdom4-Fp"
+   ],
+   "hyp": "hOrH",
+   "binder": "(hOrH : POrthH)",
+   "status_of_inputs": "E-conditional",
+   "source": "Clebsch–Gordan for h(S₁) ⊗ h(S₂); algebraic projectors (Katz–Messing, Kleiman)"
+  },
+  {
+   "id": "descent-dominant",
+   "kind": "literature",
+   "conclusion": "DescentH",
+   "world_types": [
+    "homdom4-Fp"
+   ],
+   "hyp": "hDH",
+   "binder": "(hDH : 0 < dg ∧ (∀ z, q (f z) (f z) = dg * qX z z) ∧ (∀ z, f z = 0 → z = 0) ∧ (∀ z ∈ P, f z ∈ Submodule.span ℚ (Set.range e)))",
+   "status_of_inputs": "E-conditional",
+   "source": "f = 1 ⊗ φ^* : T₁ ⊗ T₂ → T₁ ⊗ T₁, φ^* the correspondence of the graph closure; φ_*φ^* = deg φ on H² gives Q₁(φ^*a, φ^*b) = deg φ · Q₂(a, b), hence q(f z, f z) = deg φ · qX(z, z); f is injective; an algebraic class goes to an algebraic class of T₁ ⊗ T₁, which lies in the span of the e_i (the type's genericity, as in end-world/frob-generic-hyp)"
+  },
+  {
+   "id": "frob-gram-cover",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "homdom4-Fp"
+   ],
+   "conclusion": "FrobGramH",
+   "premises": [
+    {
+     "prop": "PurH",
+     "world": "self"
+    },
+    {
+     "prop": "KMH",
+     "world": "self"
+    },
+    {
+     "prop": "GenH",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hFGc ({0}) ({1}) ({2})",
+   "binders": [
+    "(PPurH : Prop)",
+    "(PKMH : Prop)",
+    "(PGenH : Prop)",
+    "(hFGc : PPurH → PKMH → PGenH → 0 < d ∧ (∀ k, ‖lam k‖ = 1) ∧ (∀ i j, q (e i) (e j) = G i j) ∧ (∀ i j, (G i j : ℂ) = (d : ℂ) * ∑ k, lam k ^ (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ))) ∧ (∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → ∃ j, q y (e j) ≠ 0))"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "the analysis of end-world/frob-gram-analysis on S₁ × S₁"
+  },
+  {
+   "id": "purity-cover",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "homdom4-Fp"
+   ],
+   "conclusion": "CoverTT",
+   "premises": [
+    {
+     "prop": "FrobGramH",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge q e G d ({0}).1 lam ({0}).2.1 ({0}).2.2.1 ({0}).2.2.2.1 ({0}).2.2.2.2",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(n r : ℕ)",
+    "(e : Fin n → V)",
+    "(G : Fin n → Fin n → ℚ)",
+    "(d : ℚ)",
+    "(lam : Fin r → ℂ)",
+    "(VX : Type)",
+    "[AddCommGroup VX]",
+    "[Module ℚ VX]",
+    "(qX : LinearMap.BilinForm ℚ VX)",
+    "(f : VX →ₗ[ℚ] V)",
+    "(dg : ℚ)",
+    "(P : Set VX)",
+    "(x : Fin 4 → VX)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_nonvacuous",
+   "provenance": "PurityToeplitz.lean, on the cover S₁ × S₁"
+  },
+  {
+   "id": "homdom-descent",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.EndDescent.finite_descent",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "homdom4-Fp"
+   ],
+   "conclusion": "TTposH",
+   "premises": [
+    {
+     "prop": "CoverTT",
+     "world": "self"
+    },
+    {
+     "prop": "DescentH",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.EndDescent.finite_descent qX q f dg ({1}).1 ({1}).2.1 ({1}).2.2.1 P (Submodule.span ℚ (Set.range e) : Set V) ({1}).2.2.2 ({0})",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(n r : ℕ)",
+    "(e : Fin n → V)",
+    "(G : Fin n → Fin n → ℚ)",
+    "(d : ℚ)",
+    "(lam : Fin r → ℂ)",
+    "(VX : Type)",
+    "[AddCommGroup VX]",
+    "[Module ℚ VX]",
+    "(qX : LinearMap.BilinForm ℚ VX)",
+    "(f : VX →ₗ[ℚ] V)",
+    "(dg : ℚ)",
+    "(P : Set VX)",
+    "(x : Fin 4 → VX)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.EndDescent.descent_nonvacuous",
+   "provenance": "EndDescent.lean"
+  },
+  {
+   "id": "homdom-pieces",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "homdom4-Fp"
+   ],
+   "conclusion": "PieceDataH",
+   "premises": [
+    {
+     "prop": "TTposH",
+     "world": "self"
+    },
+    {
+     "prop": "NSH",
+     "world": "self"
+    },
+    {
+     "prop": "WH",
+     "world": "self"
+    },
+    {
+     "prop": "Z0H",
+     "world": "self"
+    },
+    {
+     "prop": "OrthH",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hPDH ({0}) ({1}) ({2}) ({3}) ({4})",
+   "binders": [
+    "(PNSH : Prop)",
+    "(PWH : Prop)",
+    "(PZ0H : Prop)",
+    "(POrthH : Prop)",
+    "(hPDH : (∀ z ∈ P, z ≠ 0 → 0 < qX z z) → PNSH → PWH → PZ0H → POrthH → (∀ i j, i ≠ j → qX (x i) (x j) = 0) ∧ (∀ i, x i ≠ 0 → 0 < qX (x i) (x i)))"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis: the four pieces of h⁴_prim(S₁ × S₂), as end-world"
+  },
+  {
+   "id": "homdom-hodge",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "homdom4-Fp"
+   ],
+   "conclusion": "HT2H",
+   "premises": [
+    {
+     "prop": "PieceDataH",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "fun h0 => GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos qX x ({0}).1 ({0}).2 h0",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(n r : ℕ)",
+    "(e : Fin n → V)",
+    "(G : Fin n → Fin n → ℚ)",
+    "(d : ℚ)",
+    "(lam : Fin r → ℂ)",
+    "(VX : Type)",
+    "[AddCommGroup VX]",
+    "[Module ℚ VX]",
+    "(qX : LinearMap.BilinForm ℚ VX)",
+    "(f : VX →ₗ[ℚ] V)",
+    "(dg : ℚ)",
+    "(P : Set VX)",
+    "(x : Fin 4 → VX)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.FermatRankTwo.pieces_nonvacuous",
+   "provenance": "FermatRankTwo.lean"
+  },
+  {
+   "id": "intrinsic-blind",
+   "kind": "no-go",
+   "lean": "GaiMua.Research.StandardConjectures.EndDescent.nogo_intrinsic",
+   "no_go": "no Frobenius datum (purity, traces of all powers) decides the sign of the intrinsic Tate part; with T2-A-29 no datum at any place does: positivity must come through a correspondence"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "runs": [
+  {
+   "at": "2026-11-28T17:00:17Z",
+   "only": [],
+   "timeline": [
+    {
+     "id": "B3-latent",
+     "success": true,
+     "seconds": 13.2,
+     "group": null
+    },
+    {
+     "id": "B2-u4",
+     "success": true,
+     "seconds": 66.8,
+     "group": null
+    },
+    {
+     "id": "B8-m3",
+     "success": true,
+     "seconds": 48.0,
+     "group": null
+    },
+    {
+     "id": "B9-k1",
+     "success": true,
+     "seconds": 0.2,
+     "group": null
+    },
+    {
+     "id": "B1-u1",
+     "success": true,
+     "seconds": 220.9,
+     "group": null
+    },
+    {
+     "id": "B5-u5",
+     "success": false,
+     "seconds": 2705.8,
+     "group": null
+    },
+    {
+     "id": "B6-s4",
+     "success": true,
+     "seconds": 2306.5,
+     "group": null
+    },
+    {
+     "id": "B7-gcode",
+     "success": true,
+     "seconds": 46.4,
+     "group": null
+    },
+    {
+     "id": "B4-u2",
+     "success": true,
+     "seconds": 0.0,
+     "group": null
+    },
+    {
+     "id": "B10-map",
+     "success": true,
+     "seconds": 0.0,
+     "group": null
+    },
+    {
+     "id": "B11-accept",
+     "success": true,
+     "seconds": 0.0,
+     "group": null
+    },
+    {
+     "id": "B12-meta",
+     "success": true,
+     "seconds": 0.0,
+     "group": null
+    },
+    {
+     "id": "B13-gates",
+     "success": true,
+     "seconds": 81.3,
+     "group": null
+    }
+   ],
+   "total_seconds": 5140.1
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "id": "iik-chain",
+ "version": "5",
+ "source": "U6: the literature chain behind C-TORUS-K3n, link by link (Ito–Ito–Koshikawa 2021, 2025; Z. Yang 2023; Kisin 2017; Markman 2024), read from the sources 2026-11-24",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.MotiveBlocks"
+ ],
+ "entries": [
+  {
+   "id": "ShimLift",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PShim"
+  },
+  {
+   "id": "EtalePeriod",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PEt"
+  },
+  {
+   "id": "FormalBrauer",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PBr"
+  },
+  {
+   "id": "MarkmanHI",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PMk"
+  },
+  {
+   "id": "KisinCompact",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PKis"
+  },
+  {
+   "id": "CentralPol",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.MotiveBlocks.edge_center",
+   "logic": "exists",
+   "goal_template": "∃ (p : Polynomial ℝ) (L Li : Matrix (Fin (W.k + 1)) (Fin (W.k + 1)) ℝ), L * Li = 1 ∧ Li * L = 1 ∧ L.transpose * L = Matrix.diagonal W.d * Polynomial.aeval F.π p"
+  },
+  {
+   "id": "FrobComm",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.MotiveBlocks.edge_center",
+   "logic": "exists",
+   "goal_template": "∀ S, GaiMua.Research.StandardConjectures.Atlas.AlgClass W S → GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * F.π = F.π * (GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d)"
+  },
+  {
+   "id": "iik-transfer-torus",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp-fh"
+   ],
+   "conclusion": "TorusHodge",
+   "premises": [
+    {
+     "prop": "ShimLift",
+     "world": "self"
+    },
+    {
+     "prop": "EtalePeriod",
+     "world": "self"
+    },
+    {
+     "prop": "FormalBrauer",
+     "world": "self"
+    },
+    {
+     "prop": "MarkmanHI",
+     "world": "self"
+    },
+    {
+     "prop": "KisinCompact",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hImpT ({0}) ({1}) ({2}) ({3}) ({4})",
+   "binders": [
+    "(PShim : Prop)",
+    "(PEt : Prop)",
+    "(PBr : Prop)",
+    "(PMk : Prop)",
+    "(PKis : Prop)",
+    "(hImpT : PShim → PEt → PBr → PMk → PKis → ∀ S, GaiMua.Research.StandardConjectures.Atlas.AlgClass W S → GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S ≠ 0 → ∃ (P : GaiMua.Research.StandardConjectures.CMEdge.PosOp (Matrix.diagonal W.d)) (w wi si M : Matrix (Fin (W.k + 1)) (Fin (W.k + 1)) ℝ), w * wi = 1 ∧ wi * w = 1 ∧ w * P.C = P.C * w ∧ (w - wi) * si = 1 ∧ si * (w - wi) = 1 ∧ M * (1 - GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * (w - wi)) = 1 ∧ (1 - GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * (w - wi)) * M = 1 ∧ (1 + GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * (w - wi)) * M * P.C = P.C * ((1 + GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * (w - wi)) * M))"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis of IIK21 §9 (Thm 9.7) and IIK25 §3 (Thm 3.4, Thm 3.10) for K3^[n] type: the K3-specific inputs of the proof are the one-dimensional formal Brauer group of finite height, the étale period morphism and the algebraicity of Hodge isometries on the CM lifting; unrefereed (status C)",
+   "cites": [
+    "IIK21-Thm9.7",
+    "IIK25-Thm3.4"
+   ]
+  },
+  {
+   "id": "iik-transfer-compact",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp-fh"
+   ],
+   "conclusion": "CentralPol",
+   "premises": [
+    {
+     "prop": "ShimLift",
+     "world": "self"
+    },
+    {
+     "prop": "EtalePeriod",
+     "world": "self"
+    },
+    {
+     "prop": "FormalBrauer",
+     "world": "self"
+    },
+    {
+     "prop": "MarkmanHI",
+     "world": "self"
+    },
+    {
+     "prop": "KisinCompact",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hImpC ({0}) ({1}) ({2}) ({3}) ({4})",
+   "binders": [
+    "(PShim : Prop)",
+    "(PEt : Prop)",
+    "(PBr : Prop)",
+    "(PMk : Prop)",
+    "(PKis : Prop)",
+    "(F : GaiMua.Research.StandardConjectures.Rosati.Frob (Fin (W.k + 1)) (Matrix.diagonal W.d))",
+    "(hImpC : PShim → PEt → PBr → PMk → PKis → ∃ (p : Polynomial ℝ) (L Li : Matrix (Fin (W.k + 1)) (Fin (W.k + 1)) ℝ), L * Li = 1 ∧ Li * L = 1 ∧ L.transpose * L = Matrix.diagonal W.d * Polynomial.aeval F.π p)"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis of IIK25 Lemma 3.5 and Cor. 3.6 (positive involution ⇔ compact unitary group; compactness from the Rosati involution of the Kuga–Satake abelian variety), for the hermitian structure of the Frobenius-isotypic blocks (MotiveBlocks.center_polarization)",
+   "cites": [
+    "IIK25-Thm3.4",
+    "IIK25-Cor3.6"
+   ]
+  },
+  {
+   "id": "center",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.MotiveBlocks.edge_center",
+   "edge_kind": "iso",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp-fh"
+   ],
+   "conclusion": "TBlockPos",
+   "premises": [
+    {
+     "prop": "CentralPol",
+     "world": "self"
+    },
+    {
+     "prop": "FrobComm",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.MotiveBlocks.edge_center W F (Classical.choose ({0})) (Classical.choose (Classical.choose_spec ({0}))) (Classical.choose (Classical.choose_spec (Classical.choose_spec ({0})))) (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec ({0})))).1 (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec ({0})))).2.1 (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec ({0})))).2.2 ({1})",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)",
+    "(F : GaiMua.Research.StandardConjectures.Rosati.Frob (Fin (W.k + 1)) (Matrix.diagonal W.d))"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "MotiveBlocks.lean"
+  },
+  {
+   "id": "IIK-gen",
+   "kind": "literature",
+   "conclusion": "ShimLift",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hShim",
+   "binder": "(hShim : PShim)",
+   "status_of_inputs": "conjecture",
+   "source": "C-IIK-GEN: IIK21 §6–7 (F-crystals on the orthogonal Shimura variety; Thm 7.1, liftings of a point with a prescribed Hodge filtration from a lifting of the formal Brauer group) and Thm 9.7 (liftings preserving a maximal torus of Kisin's group) for the GSpin Shimura variety of the K3^[n] period lattice (rank b₂ − 1 = 22, signature (2, 20)); written in IIK21 for K3 surfaces (L of rank 21 inside a self-dual L̃ of rank 22); expected by the same proof, not in the literature. Refined 2026-11-24 from the sources: the K3-specific inputs of IIK21 §5–9 are Madapusi Pera's comparison theorem for the K3 period morphism ([48] Lemma 6.14, 6.16; [49] Thm 5.8, Prop. 5.11; [37] Prop. A.12: étaleness, ℓ-adic, de Rham and crystalline comparison, LEnd(A_s) ≅ NS) and the formal Brauer group (§8.2); for K3^[n] type the comparison theorem is Z. Yang Thm (3.3.9)(a)–(e) and the formal Brauer group is the setting of Yang's App. A. The remaining content of IIK-gen is the substitution of [48, 49, 37] by Yang (3.3.9) in IIK21 §6–9 and the lattice lemma 2.1 for the K3^[n] lattice"
+  },
+  {
+   "id": "Yang-3.3.9",
+   "kind": "literature",
+   "conclusion": "EtalePeriod",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hEt",
+   "binder": "(hEt : PEt)",
+   "status_of_inputs": "E-conditional",
+   "source": "Z. Yang, Adv. Math. 417 (2023), Thm (3.3.9)(a)–(e): the Kuga–Satake period morphism of the moduli of polarized K3^[n]-type varieties to the integral model of the orthogonal Shimura variety is étale; ℓ-adic and de Rham comparison isometries; the crystalline isometry preserving Frobenius; LEnd(A_s) ≅ NS(X_t) (p > n + 1) — the K3^[n] analogue of Madapusi Pera's Thm 5.17"
+  },
+  {
+   "id": "Artin-Mazur",
+   "kind": "literature",
+   "conclusion": "FormalBrauer",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hBr",
+   "binder": "(hBr : PBr)",
+   "status_of_inputs": "E-conditional",
+   "source": "h^{0,1} = h^{0,3} = 0, h^{0,2} = 1: the formal Brauer group is a one-dimensional smooth formal group with D(Br̂)[1/p] = H²_cris[1/p]_{<1} (Artin–Mazur; Z. Yang App. A uses exactly this setting)"
+  },
+  {
+   "id": "Markman-HI",
+   "kind": "literature",
+   "conclusion": "MarkmanHI",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hMk",
+   "binder": "(hMk : PMk)",
+   "status_of_inputs": "E-conditional",
+   "source": "Markman, Compositio Math. (2024): rational Hodge isometries of hyper-Kähler varieties of K3^[n] type are algebraic (replaces Mukai–Buskin in IIK25 Thm 3.4)"
+  },
+  {
+   "id": "Kisin-compact",
+   "kind": "literature",
+   "conclusion": "KisinCompact",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hKis",
+   "binder": "(hKis : PKis)",
+   "status_of_inputs": "E-conditional",
+   "source": "Kisin, J. AMS 30 (2017): I ⊗ ℚ_ℓ is the centralizer of Frobenius; (I/G_m)(ℝ) is compact by the positivity of the Rosati involution (Cor. 2.1.7)"
+  },
+  {
+   "id": "Galois-comm",
+   "kind": "literature",
+   "conclusion": "FrobComm",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hcomm",
+   "binder": "(hcomm : ∀ S, GaiMua.Research.StandardConjectures.Atlas.AlgClass W S → GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * F.π = F.π * (GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d))",
+   "status_of_inputs": "E",
+   "source": "an algebraic class defined over F_q is invariant under the Galois group: its endomorphism of H² commutes with the Frobenius"
+  },
+  {
+   "id": "IIK21-Thm9.7",
+   "kind": "result",
+   "source": "IIK21 Thm 9.7 (liftings preserving a maximal torus of Kisin's group)",
+   "needs": [
+    "ShimLift",
+    "EtalePeriod",
+    "FormalBrauer"
+   ],
+   "note": "proof: Lemma 8.3 (Kisin's group acts on the formal Brauer group), Lemma 9.6 (liftings of formal groups with a torus action), Thm 7.1 (liftings of points of the Shimura variety), étaleness of the period morphism"
+  },
+  {
+   "id": "IIK25-Thm3.4",
+   "kind": "result",
+   "source": "IIK25 Thm 3.4 (the surjection I_KS → I(p(X)); its kernel G_m; surjective on Q-points)",
+   "cites": [
+    "IIK21-Thm9.7"
+   ],
+   "needs": [
+    "MarkmanHI",
+    "KisinCompact"
+   ],
+   "note": "(2) uses that (I_KS/G_m)(R) is compact (Rosati positivity, Kisin Cor. 2.1.7): every element of I_KS(Q) is semisimple, hence in a maximal torus, to which Thm 9.7 applies; the Hodge conjecture for Hodge isometries (Mukai–Buskin for K3, Markman for K3^[n])"
+  },
+  {
+   "id": "IIK25-Cor3.6",
+   "kind": "result",
+   "source": "IIK25 Lemma 3.5 and Cor. 3.6 (the involution of End(t(X)) is positive)",
+   "cites": [
+    "IIK25-Thm3.4"
+   ],
+   "needs": []
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "2026-11-24: IIK-gen refined after reading IIK21 §5–9 citations and Yang Thm 3.3.9(a)–(e)"
+  },
+  {
+   "version": "3",
+   "reason": "P41 run 1: grouped Prop binders of two packs re-bound the same names (PShim, PBr, PEt) and the kernel rejected the chain (type mismatch PShim vs PShim✝); binders are now one per proposition, so the assembler shares them"
+  },
+  {
+   "version": "4",
+   "reason": "U8: the cited results and what they need are declared, so that the engine audits the premises of the transfer edges"
+  },
+  {
+   "version": "5",
+   "reason": "U8 premise audit (engine): iik-transfer-torus transfers IIK25 Thm 3.4, which needs Kisin's compactness (semisimplicity of I_KS(Q)); the premise KisinCompact is added — the P41 Q4 ablation exposed this (the torus route closed without it)"
+  }
+ ]
+}

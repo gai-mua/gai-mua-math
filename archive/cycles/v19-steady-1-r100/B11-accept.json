@@ -1,0 +1,197 @@
+{
+ "id": "B11-accept",
+ "fn": "accept_v19",
+ "success": true,
+ "seconds": 0.0,
+ "criterion": "verdicts (fresh or carried) and the R3 share, reported as found; not counted for acceptance (build cycle)",
+ "record": {
+  "standards": {
+   "S0": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "S1": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "S2": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "S3′": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "S4′": {
+    "verdict": "fail (3/6)",
+    "source": "fresh (cache on)"
+   },
+   "S5": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "S6": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "S7": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "S8": {
+    "verdict": "pass (caveat: the feature vocabulary of the domain adapter is an R3 design of this cycle)",
+    "source": "carried (P99/P105)"
+   },
+   "S9": {
+    "verdict": "pass",
+    "source": "carried (P107 N2)"
+   },
+   "M1 reflection (4 replays)": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "M2 meta-learning (held-out)": {
+    "verdict": "pass",
+    "source": "carried (P99/P105)"
+   },
+   "M3 creation (synthesized channel on held-out families)": {
+    "verdict": "pass",
+    "source": "fresh (execution-inferred synthesis, held-out primes)"
+   }
+  },
+  "predictions": {
+   "adaptive depth beats fixed": {
+    "verdict": true,
+    "source": "carried (P105)"
+   },
+   "meta repairs replace R3 repairs": {
+    "verdict": false,
+    "source": "fresh (G-code replays)"
+   },
+   "latent beats explicit": {
+    "verdict": true,
+    "source": "fresh (tactic ranking, D81 item 2)"
+   },
+   "M3 atom lowers entropy on held-out": {
+    "verdict": true,
+    "source": "carried (P105)"
+   }
+  },
+  "units": 27,
+  "r3_units": 4,
+  "unit_list": [
+   {
+    "step": "regenerated bit_nonvacuous (RSLTheory)",
+    "source": "engine"
+   },
+   {
+    "step": "regenerated leg_neg_one (RSLTheory)",
+    "source": "engine"
+   },
+   {
+    "step": "regenerated binary_nonvacuous (RSLTheory)",
+    "source": "engine"
+   },
+   {
+    "step": "G-code repair a_opens",
+    "source": "engine"
+   },
+   {
+    "step": "G-code repair c_latency",
+    "source": "engine"
+   },
+   {
+    "step": "M3 inferred program grounded on D6",
+    "source": "engine"
+   },
+   {
+    "step": "M3 inferred program grounded on H2",
+    "source": "engine"
+   },
+   {
+    "step": "M3 inferred program grounded on H4",
+    "source": "engine"
+   },
+   {
+    "step": "M3 inferred program grounded on H8",
+    "source": "engine"
+   },
+   {
+    "step": "M3 inferred program grounded on H10",
+    "source": "engine"
+   },
+   {
+    "step": "M3 inferred program grounded on H12",
+    "source": "engine"
+   },
+   {
+    "step": "latent tactic ranker kept",
+    "source": "engine"
+   },
+   {
+    "step": "spinor-class law on D6",
+    "source": "engine"
+   },
+   {
+    "step": "spinor-class law on H2",
+    "source": "engine"
+   },
+   {
+    "step": "spinor-class law on H4",
+    "source": "engine"
+   },
+   {
+    "step": "spinor-class law on H8",
+    "source": "engine"
+   },
+   {
+    "step": "spinor-class law on H10",
+    "source": "engine"
+   },
+   {
+    "step": "spinor-class law on H12",
+    "source": "engine"
+   },
+   {
+    "step": "total Lie algebras from ring data (U1 mechanism)",
+    "source": "engine"
+   },
+   {
+    "step": "Newton–Hodge decomposition at the walls (U4)",
+    "source": "engine"
+   },
+   {
+    "step": "CM-point candidates by wall rates (U4)",
+    "source": "engine"
+   },
+   {
+    "step": "a new channel decided a leaf (U2)",
+    "source": "engine"
+   },
+   {
+    "step": "applicability certificates of the new channels (U2)",
+    "source": "engine"
+   },
+   {
+    "step": "review of the generated spec",
+    "source": "design:R3"
+   },
+   {
+    "step": "synth4: rename guard (local names never resolved globally; same last component)",
+    "source": "design:R3"
+   },
+   {
+    "step": "synth4: no re-flattening of `have … := ?_`",
+    "source": "design:R3"
+   },
+   {
+    "step": "synth4: instance lets from explicit instance terms",
+    "source": "design:R3"
+   }
+  ],
+  "r3_share_v2": 0.148,
+  "v3_met": false,
+  "v4_met": false,
+  "r3_target_met": true
+ }
+}

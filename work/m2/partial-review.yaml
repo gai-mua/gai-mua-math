@@ -1,0 +1,180 @@
+# The review of every clause a licence rule or record shape covers only in part (D31, M2.5-2).
+#
+# Read by tools/licence_codegen.py. Every clause in a `partial` list of the generated tables has exactly one entry.
+#   gate       the clause is enforced whole by the gate: its positive requirements are on what a record carries
+#              (enforced by the record shape, whose fields the clause lists) or on evidence that a checked receipt
+#              replays (proof, certificate, citation or authority; a `record` receipt shows a field, not a check).
+#              The clause moves to the `bound` list of every rule and shape that covers it.
+#   computed   a computational judgment implements the clause; review_tables.py fails unless the traceability
+#              matrix reports it implemented.
+#   construct  a construction the gate does not perform; `at` names the milestone that builds it.
+# Milestones: M2.5-3 exact linear L1/L2/L4 (Ch. 30-32, 36); M2.5-4 finite topos and Mathlib alignment;
+# M2.5-5 holonomy exact witnesses (Ch. 34); M2.5-6 bounded and heuristic contracts in the engine ring;
+# M3 the remaining worlds, the contract runner and the report pipeline; training: needs the training stack (V2).
+
+GM-ALG-002: {d: gate, why: "BoundedResult requires bound, residual, precision and ceiling; the clause asks for the rejection the shape performs"}
+GM-ALG-003: {d: gate, why: "HeuristicCandidate requires source and a non-empty search trace; MTH-007 refuses the output as proof"}
+GM-ALG-015: {d: construct, at: M3, why: "every contract's negative control compared with its ledger: the contract runner"}
+GM-ALG-017: {d: computed}
+GM-ALG-018: {d: gate, why: "each preflight check is a certificate or proof receipt the gate replays; external calls are recorded"}
+GM-ALG-019: {d: construct, at: M3, why: "the four-valued verification verdict of the contract runner"}
+GM-ALG-021: {d: construct, at: M3, why: "rendering every contract against the frozen ledger's field values: the contract runner"}
+GM-ALG-022: {d: construct, at: M3, why: "exercising every contract's negative control: the contract runner (the 14 bound B/H contracts already do)"}
+GM-ALG-024: {d: construct, at: M3, why: "reference resolution against one frozen epoch"}
+GM-ALG-029: {d: construct, at: M3, why: "a proof-receipt audit by an implementation independent of the producer (Part VIII bridge)"}
+GM-ALG-030: {d: construct, at: M3, why: "a shrinker that replays the failure on the minimised artifact"}
+GM-ALG-032: {d: computed}
+GM-ALG-037: {d: computed}
+GM-ALG-048: {d: construct, at: M3, why: "the finite objects of the etale contracts"}
+GM-ALG-050: {d: construct, at: M3, why: "certifying joint surjectivity of a family"}
+GM-ALG-054: {d: construct, at: M3, why: "the action-groupoid summary and its obligations"}
+GM-ALG-063: {d: computed}
+GM-ALG-064: {d: computed}
+GM-ALG-072: {d: gate, why: "the gate requires record receipts of the residuals and the search bound; SCORE-as-sameness is refused"}
+GM-ALG-075: {d: computed}
+GM-ALG-077: {d: computed}
+GM-ALG-083: {d: construct, at: M3, why: "the tilt/untilt correspondence (ALG-062, perfectoid substrate); the valuation envelope is ALG-063"}
+GM-ALG-084: {d: computed}
+GM-ALG-093: {d: construct, at: M3, why: "the forbidden-collapse receipt of a refused link"}
+GM-ALG-094: {d: construct, at: M3, why: "the conditional obligations of the literal-theory contract"}
+GM-ALG-095: {d: construct, at: M3, why: "the ENG group's heuristic and research contracts (GMUS, GRA substrate)"}
+GM-ALG-103: {d: construct, at: M3, why: "gluing on the declared overlap contract (ENG group)"}
+GM-ALG-106: {d: construct, at: M3, why: "operator extraction linked to source spans (language system)"}
+GM-ALG-108: {d: construct, at: M3, why: "adjudication returning the settling experiment"}
+GM-ALG-109: {d: construct, at: M3, why: "the LNG group's heuristic contracts (lexicon, notation, grammar substrate); ALG-095 returns budget and provenance"}
+GM-ALG-112: {d: construct, at: M3, why: "grounding that returns the unresolved symbols (language system)"}
+GM-ALG-119: {d: construct, at: M3, why: "overlap compatibility compared under the declared semantics"}
+GM-ALG-120: {d: construct, at: M3, why: "the descent datum of the language workflow in the cochain direction of CANON-013; the proof receipt is now of class proof"}
+GM-ALG-123: {d: construct, at: M3, why: "the DER group's search contracts in full (ALG-124 v-site substrate); ALG-113/114/116/119/125 comply"}
+GM-ALG-124: {d: computed}
+GM-ALG-125: {d: computed}
+GM-ALG-128: {d: computed}
+GM-ALG-134: {d: computed}
+GM-ALG-135: {d: gate, why: "theorem-name and hypothesis matches are citation or proof receipts the gate replays"}
+GM-ALG-141: {d: construct, at: M3, why: "the six-layer Foundation IR sealed together"}
+GM-ALG-142: {d: construct, at: M3, why: "the closed failure algebra and the migration gate"}
+GM-ALG-144: {d: construct, at: M3, why: "the typed candidate bundle of ALG-085"}
+GM-ALG-146: {d: construct, at: M3, why: "benchmark freezing before a run is interpreted"}
+GM-ALG-148: {d: computed}
+GM-MTH-004: {d: gate, why: "EffectiveFragment requires representation, primitive operations, equality semantics and resource boundary"}
+GM-MTH-010: {d: computed}
+GM-MTH-013: {d: computed}
+GM-MTH-020: {d: construct, at: M3, why: "affine schemes represented by ring and universe"}
+GM-MTH-022: {d: computed}
+GM-MTH-028: {d: computed}
+GM-MTH-033: {d: construct, at: M3, why: "the three relations of a derived morphism are not enforced by the record table's non-null rule"}
+GM-MTH-034: {d: construct, at: M3, why: "checking the distinguishedness witness of a triangle"}
+GM-MTH-039: {d: computed}
+GM-MTH-041: {d: computed}
+GM-MTH-043: {d: construct, at: M3, why: "reverting to obligation generation outside the evaluator's fragment"}
+GM-MTH-044: {d: computed}
+GM-MTH-049: {d: construct, at: M3, why: "the obligations of a claimed prismatic comparison"}
+GM-MTH-051: {d: computed}
+GM-MTH-052: {d: gate, why: "PRX-009 refuses every consequence; holding a status record is the absence of any evaluation"}
+GM-MTH-057: {d: gate, why: "the unit-isomorphism witness is a proof receipt the kernel re-checks"}
+GM-MTH-058: {d: gate, why: "the monadicity hypotheses are a citation receipt with its hypothesis receipts"}
+GM-MTH-059: {d: gate, why: "index type, degree convention and variance are record receipts the gate requires"}
+GM-MTH-065: {d: gate, why: "hypotheses and conclusions are aligned by signed authority decisions the gate verifies"}
+GM-MTH-066: {d: construct, at: M3, why: "transport restricted to categorical properties"}
+GM-MTH-068: {d: construct, at: M3, why: "open intersections and fibre products as distinct types"}
+GM-MTH-069: {d: construct, at: M3, why: "stability read from the property's stated hypotheses"}
+GM-MTH-071: {d: construct, at: M3, why: "preserved and introduced information of a base change"}
+GM-MTH-075: {d: construct, at: M3, why: "the four identity kinds as distinct types"}
+GM-MTH-076: {d: construct, at: M3, why: "relative duality and absolute biduality as distinct types"}
+GM-MTH-078: {d: computed}
+GM-MTH-086: {d: computed}
+GM-MUE-003: {d: gate, why: "FiniteDiagram records the presentations; transport beyond the diagram needs a citation receipt"}
+GM-MUE-009: {d: gate, why: "BridgePlan requires status R and non-empty comparisons, strengths and hypotheses"}
+GM-SIT-004: {d: computed}
+GM-SIT-005: {d: computed}
+GM-SIT-008: {d: computed}
+GM-SIT-019: {d: computed}
+GM-SIT-022: {d: gate, why: "left exactness is a proof receipt the kernel re-checks"}
+GM-SIT-025: {d: gate, why: "SizeLevel admits exactly the four levels and requires the one in use"}
+GM-SIT-026: {d: gate, why: "subcanonicity is a proof receipt the kernel re-checks"}
+GM-SIT-028: {d: gate, why: "the logical condition is a proof receipt the kernel re-checks"}
+GM-SIT-032: {d: gate, why: "the three hypotheses are citation or proof receipts"}
+GM-SIT-033: {d: gate, why: "acyclicity is a proof receipt the kernel re-checks"}
+GM-SIT-043: {d: gate, why: "the three gates are proof receipts; the neutral-gerbe report is a record"}
+GM-SIT-044: {d: construct, at: M3, why: "an obstruction ledger whose coefficient may stop at band status"}
+GM-SIT-046: {d: gate, why: "the matching-object condition is a proof receipt the kernel re-checks"}
+GM-SIT-049: {d: computed}
+GM-TOP-003: {d: construct, at: M3, why: "layer evaluation order from type dependency (kernel block)"}
+GM-TOP-006: {d: construct, at: M3, why: "per-module degeneration conditions of the tower"}
+GM-TOP-007: {d: construct, at: M3, why: "value- and structure-carrying data as distinct types"}
+GM-TOP-009: {d: computed}
+GM-TOP-012: {d: construct, at: M3, why: "sufficiency re-evaluated after a refinement"}
+GM-TOP-015: {d: construct, at: M3, why: "a cover cache keyed on the transition"}
+GM-TOP-016: {d: construct, at: M3, why: "level identity decided by the tilted structure"}
+GM-TOP-020: {d: computed}
+GM-TOP-022: {d: construct, at: training, why: "edge rank fixed at a phase boundary"}
+GM-TOP-023: {d: construct, at: training, why: "Stiefel parameterisation with polar or Cayley retraction"}
+GM-TOP-024: {d: construct, at: training, why: "the frozen random-Stiefel ablation"}
+GM-TOP-026: {d: construct, at: training, why: "consistency exposed only through the resolvent and diagnostics"}
+GM-TOP-028: {d: construct, at: training, why: "the weight schema frozen before training"}
+GM-TOP-029: {d: construct, at: training, why: "the strictness audit run at commit time"}
+GM-TOP-032: {d: computed}
+GM-TOP-033: {d: gate, why: "the functorial diagram and composition relations are certificate or proof receipts; COEND-claimed is refused"}
+GM-TOP-037: {d: computed}
+GM-TOP-041: {d: computed}
+GM-TOP-042: {d: computed}
+GM-TOP-044: {d: computed}
+GM-TOP-052: {d: gate, why: "the naturality residual and sign-pattern coverage are record receipts the gate requires"}
+GM-TOP-053: {d: construct, at: training, why: "the naturality residual kept out of the objective"}
+GM-TOP-056: {d: computed}
+GM-TOP-058: {d: computed}
+GM-TOP-062: {d: construct, at: training, why: "the transposed-probe Jacobian mismatch certificate"}
+GM-TOP-064: {d: construct, at: M3, why: "each certificate ledger composed by its own law"}
+GM-TOP-066: {d: computed}
+GM-TOP-075: {d: computed}
+GM-TOP-080: {d: construct, at: M3, why: "stalk instruments graded as local measurements"}
+GM-TOP-082: {d: computed}
+GM-TOP-083: {d: computed}
+GM-TOP-087: {d: computed}
+GM-TOP-100: {d: construct, at: M3, why: "the support sieve as a required field of the proposition record"}
+GM-TOP-102: {d: gate, why: "a checked comparison (proof) or an invariance budget (record) is required, as the clause allows"}
+GM-TOP-104: {d: gate, why: "openness of the site morphism is a proof receipt the kernel re-checks"}
+GM-TOP-105: {d: construct, at: training, why: "a non-differentiable logic head"}
+GM-TOP-108: {d: construct, at: M3, why: "the schedule loader that halts on an inadmissible entry"}
+GM-TOP-111: {d: construct, at: M3, why: "the conformal sentinel"}
+GM-TOP-113: {d: computed}
+GM-TOP-114: {d: computed}
+GM-TOP-118: {d: computed}
+GM-TOP-119: {d: computed}
+GM-TOP-120: {d: computed}
+GM-TOP-123: {d: computed}
+GM-TOP-124: {d: computed}
+GM-TOP-128: {d: computed}
+GM-TOP-131: {d: construct, at: training, why: "measurement on one fixed probe set before and after adaptation"}
+GM-TOP-132: {d: construct, at: training, why: "gradient-free read-outs"}
+GM-TOP-133: {d: construct, at: training, why: "a proved hard feasibility condition"}
+GM-TOP-136: {d: computed}
+GM-TOP-137: {d: computed}
+GM-TOP-145: {d: construct, at: training, why: "the surrogate-objective gap"}
+GM-TOP-147: {d: construct, at: training, why: "a router consuming atom-level structure"}
+GM-TOP-149: {d: gate, why: "spectra, selected family, manifest version and exclusions are record receipts the gate requires"}
+GM-TOP-157: {d: construct, at: training, why: "cost statements on a completed configuration cube"}
+GM-TOP-160: {d: gate, why: "the decision-margin certificate is now a proof receipt the kernel re-checks"}
+GM-TOP-161: {d: computed}
+GM-TOP-162: {d: computed}
+GM-TOP-163: {d: computed}
+GM-TOP-171: {d: computed}
+GM-TOP-172: {d: computed}
+GM-TOP-173: {d: construct, at: training, why: "constraints entering as step constraints"}
+GM-TOP-176: {d: gate, why: "strict propriety of the scoring rule is a proof receipt the kernel re-checks"}
+GM-TOP-177: {d: construct, at: training, why: "abstention thresholds derived from cost and value"}
+GM-TOP-180: {d: construct, at: training, why: "the bias ledger of the realised gradient"}
+GM-TOP-185: {d: construct, at: M3, why: "splitting mixed statements into graded parts (report pipeline)"}
+GM-TOP-189: {d: gate, why: "the bridge is an authority decision and its hypotheses a proof receipt"}
+GM-TOP-191: {d: construct, at: M3, why: "grades at the minimum artefact status (report pipeline)"}
+GM-TOP-193: {d: construct, at: M3, why: "each unit kind passing by the evidence its rule names"}
+GM-TOP-194: {d: construct, at: M3, why: "membership of every result sentence in the licence register"}
+GM-TOP-195: {d: construct, at: M3, why: "riders printed in the licensed sentence"}
+GM-TOP-200: {d: gate, why: "endpoint and the four gates are signed authority decisions; otherwise the statement is refused"}
+GM-TOP-203: {d: construct, at: M3, why: "numbered statements consumed at their printed grade (report pipeline)"}
+GM-TOP-204: {d: computed}
+GM-TOP-206: {d: construct, at: M3, why: "typed channels and runtime checks of the kernel block"}
+GM-TOP-208: {d: computed}
+GM-TOP-209: {d: construct, at: training, why: "the rectifier on certificate paths"}
+GM-TOP-210: {d: gate, why: "the declared site morphism and inverse image are record receipts the comparison requires"}
+GM-TOP-213: {d: construct, at: M3, why: "the twelve overclaims screened in reports"}

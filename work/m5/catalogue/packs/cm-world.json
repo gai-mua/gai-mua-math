@@ -1,0 +1,53 @@
+{
+ "id": "cm-world",
+ "version": "1",
+ "source": "P4.11: the CM world — supersingular Fermat fourfolds of every degree, the CM Hodge claim, the remaining walls (session D48, sources read 2026-11-24)",
+ "status": "proposed",
+ "lean_modules": [],
+ "entries": [
+  {
+   "id": "fermat4-ss-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the Fermat fourfold of degree m over F̄_p with p^ν ≡ −1 (mod m) for some ν (supersingular)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "cm4-exotic-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a fourfold of CM-abelian motivic type over F̄_p with exotic (non-Lefschetz) Tate classes in pieces of rank ≥ 4 (e.g. ordinary Fermat fourfolds of degree 5, 7, 8, …)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "ss-fermat-milne",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "fermat4-ss-Fp"
+   ],
+   "hyp": "hK",
+   "binder": "(V : Type)‖[AddCommGroup V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "E-conditional",
+   "source": "two routes: (i) arXiv:2610.01731, Cor. 7.8 (supersingular Fermat varieties are finite quotients of Hermitian varieties; explicit Gram matrices; preprint, status C as a single node); (ii) session route: Shioda–Katsura (the Fermat motives are submotives of products of Fermat curves through algebraic correspondences defined over ℤ[1/m]); on supersingular abelian varieties every Tate class is Lefschetz (Milne, Duke 1999, Thm 3.2 with S(E) = μ₂); the Hodge standard conjecture holds for abelian varieties without exotic algebraic classes (Milne, Ann. of Math. 2002, Rem. 3.7–3.8); the transfer factor δ ∈ E₀ of each rank-one E-motive is totally positive (the correspondence preserves Hodge types on the lift and is an identity of cycles that specializes)"
+  },
+  {
+   "id": "C-CMHC",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "cm4-exotic-Fp"
+   ],
+   "hyp": "hK",
+   "binder": "(V : Type)‖[AddCommGroup V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "conjecture",
+   "source": "the Hodge conjecture for CM abelian varieties (claimed: OpenAI, 'The rational Hodge conjecture for CM abelian varieties', 30 Sep 2026, Lean formalization in github.com/openai/math lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties, ~53k files / 474 MB, toolchain v4.34.1, not checked in our kernel; unrefereed; three related manuscripts withdrawn 7 Oct 2026) with Milne 2002 Thm 3.3 (CM Hodge ⇒ Hodge standard for abelian varieties) and the Shioda–Katsura transfer: conjecture status by our discipline"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "geometric-B",
+ "version": "1",
+ "source": "known cases of B in degree 2 (literature, E10) and the type lattice of fourfolds",
+ "status": "proposed",
+ "lean_modules": [],
+ "entries": [
+  {
+   "id": "K3n-char0",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.AlgMaps",
+   "note": "lattice: a K3^[n]-type fourfold over C is a fourfold",
+   "is_a": [
+    "geo-fourfold"
+   ]
+  },
+  {
+   "id": "K3n-Fp-bridged",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.FujikiWorld",
+   "note": "lattice: a bridged K3^[2]-type fourfold over F̄_p is one of K3^[2] type",
+   "is_a": [
+    "K3n-Fp"
+   ]
+  },
+  {
+   "id": "HK4-lagrangian",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.AlgMaps",
+   "note": "projective hyperkähler fourfold with ρ = 1 covered by Lagrangian surfaces",
+   "lifecycle": "active",
+   "is_a": [
+    "geo-fourfold"
+   ]
+  },
+  {
+   "id": "abelian4",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.AlgMaps",
+   "note": "abelian fourfold",
+   "lifecycle": "active",
+   "is_a": [
+    "geo-fourfold"
+   ]
+  },
+  {
+   "id": "Voisin-lagrangian",
+   "kind": "literature",
+   "conclusion": "B2T",
+   "world_types": [
+    "HK4-lagrangian"
+   ],
+   "hyp": "hV",
+   "binder": "(K : Type)‖[iF : Field K]‖(M : GaiMua.Research.StandardConjectures.Atlas.AlgMaps K)‖(V U W : Type)‖[iV : AddCommGroup V]‖[iVm : Module K V]‖[iU : AddCommGroup U]‖[iUm : Module K U]‖[iW : AddCommGroup W]‖[iWm : Module K W]‖(e : V →ₗ[K] W)‖(φ : V →ₗ[K] U)‖(ψ : U →ₗ[K] W)‖(χ : U →ₗ[K] V)‖(κ : W →ₗ[K] U)‖(he : e = ψ ∘ₗ φ)‖(hV : ∃ r : W →ₗ[K] V, M.alg r ∧ r ∘ₗ e = LinearMap.id)",
+   "status_of_inputs": "E-conditional",
+   "source": "Voisin: B in degree 2 for projective hyperkähler fourfolds with ρ = 1 covered by Lagrangian surfaces (see also Adv. Math. 2021, S0001870821005478)"
+  },
+  {
+   "id": "Lieberman-abelian",
+   "kind": "literature",
+   "conclusion": "B2T",
+   "world_types": [
+    "abelian4"
+   ],
+   "hyp": "hV",
+   "binder": "(K : Type)‖[iF : Field K]‖(M : GaiMua.Research.StandardConjectures.Atlas.AlgMaps K)‖(V U W : Type)‖[iV : AddCommGroup V]‖[iVm : Module K V]‖[iU : AddCommGroup U]‖[iUm : Module K U]‖[iW : AddCommGroup W]‖[iWm : Module K W]‖(e : V →ₗ[K] W)‖(φ : V →ₗ[K] U)‖(ψ : U →ₗ[K] W)‖(χ : U →ₗ[K] V)‖(κ : W →ₗ[K] U)‖(he : e = ψ ∘ₗ φ)‖(hV : ∃ r : W →ₗ[K] V, M.alg r ∧ r ∘ₗ e = LinearMap.id)",
+   "status_of_inputs": "E-conditional",
+   "source": "Lieberman 1968: the Lefschetz standard conjecture for abelian varieties"
+  }
+ ]
+}

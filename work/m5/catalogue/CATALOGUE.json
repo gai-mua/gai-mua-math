@@ -1,0 +1,192 @@
+{
+ "catalogue": "world-atlas catalogue (D56)",
+ "admitted": [
+  {
+   "id": "abelian-transfer",
+   "digest": "726480293f014d8abc9e0241dece4056049f1820aecf9a1c45eeb292ba9040b2"
+  },
+  {
+   "id": "atlas-edges",
+   "digest": "8f7b7a1c308fa52fc767a8915cbb852ec2e0316b3a96e9ae3318ad66648e4c6f"
+  },
+  {
+   "id": "cm-layer2",
+   "digest": "da51ab6d85708398333de7378ad7bdc769793bf8bc5599c52ab18a611f40f7ee"
+  },
+  {
+   "id": "cm-world",
+   "digest": "5611c3d583eb4165233b936db930f821e50bab6e7788b26b7cdf62e096cb1fcf"
+  },
+  {
+   "id": "coniveau",
+   "digest": "54171d7b046a091df7e0e3e4c12cd04e95322181d9bdf47e2c0f9cd1f2021e92"
+  },
+  {
+   "id": "core-vocabulary",
+   "digest": "3fdddd5961d8971577e8149db7d932fb5b06cf11bc79840f1685b39fb8099f8b"
+  },
+  {
+   "id": "end-descent",
+   "digest": "295642bc4f4e1b17909251e797d1d10a20fe8573f9cd48801f2e7087cec5cf54"
+  },
+  {
+   "id": "end-formal",
+   "digest": "3e0598692adbc16c14cb33d9416fd5fffbd7bbe0afcd64d8ceceae58b7662027"
+  },
+  {
+   "id": "end-hilb",
+   "digest": "a8b5d165271ecdb929769a81a9a707f9a901409474cce684b8a0d84c9e4d0f55"
+  },
+  {
+   "id": "end-join",
+   "digest": "6455d2ec2383cdec4b17efb9a8de4c36bf62ec3aac757ffc9a7062dc39722806"
+  },
+  {
+   "id": "end-world",
+   "digest": "0ab94660dd28fc4e74606e9ec0a4765dc18c407439e1e3e201e7e71134908d73"
+  },
+  {
+   "id": "fano-ci",
+   "digest": "f19a81d44eb03f224695e1f88f635c96dc07900ff78b25a712abfaed4325c9a4"
+  },
+  {
+   "id": "fermat-cm",
+   "digest": "84d22b05c75dd5ac52586883d02285c4805cb38f5a9f5773329f0b3629732a97"
+  },
+  {
+   "id": "fourfold-bridges",
+   "digest": "32cd4b65018b0c7faa095c5a719d9dfb7c0862b3de2f03b0ef45b4ab908547e2"
+  },
+  {
+   "id": "fourfold-classes",
+   "digest": "ed00ea1a44f82c70137f48d6a4147023b959ba3d4d0583c6113f0622faa1367d"
+  },
+  {
+   "id": "g2-sections",
+   "digest": "92cc07d5ae645133c05225636a88d3930ff4234b90acb32551dcee2a828288f9"
+  },
+  {
+   "id": "geometric-B",
+   "digest": "8d54df0f2aa270f3b84dca3b39570c023150ca1cfb5c40981b0f40f11a3e72cd"
+  },
+  {
+   "id": "iik-chain",
+   "digest": "57685bd2a5cfebf5198313282a677dc0cf5178e96c5bfbd5efeaabc310ce9c70"
+  },
+  {
+   "id": "iik-gen-split",
+   "digest": "9490a339a33e97543e74e7a0adb87aafcb497459c4348ef9e6dfd07f93bbe013"
+  },
+  {
+   "id": "level-two",
+   "digest": "338012cd6b1a08338bb3b7e45e57a5d36d86d2ec2021748a914b10c85bbc81ac"
+  },
+  {
+   "id": "literature",
+   "digest": "0df2b19d716ee42da045db49ceb8d01a1d267f78eba08030b6acb1f7537c9f18"
+  },
+  {
+   "id": "macros-gmls",
+   "digest": "26ab79d6787fccf2b067d67071cc8c3d71381b288e825e9b2857aefe272c8b7a"
+  },
+  {
+   "id": "macros-gmls-2",
+   "digest": "4a814a2fdc9b104b38db526c704b304921e9ed910519ede39573478a2890ef26"
+  },
+  {
+   "id": "motive-torus",
+   "digest": "9a4b9cc1ec8f620f3567e2e984b0ea19b50c2e75ba7b121d28b9742563fce20b"
+  },
+  {
+   "id": "motivic-arsenal",
+   "digest": "173b438f28bc6f857328c7292b95d188c75ceeb0b6c30ce9fb37ecf6de331756"
+  },
+  {
+   "id": "p37-edges",
+   "digest": "92537b973e6d804a7efc6b746563305fc483cd04072a6841cfe9854528d548ed"
+  },
+  {
+   "id": "p46-classes",
+   "digest": "9b46f773701242d92d958b64462b90cbc2025d228a6f6c5450afbafc3a4bf42c"
+  },
+  {
+   "id": "refinements-l3-arith",
+   "digest": "15c99008709ba4e9f744e1343ad91f24588b22547fc07c21aa565c23d6045620"
+  },
+  {
+   "id": "refinements-l3-geo",
+   "digest": "2914dccd5f18f54cf7cdfda0f536566055bfe9a3bf2b022b7558eef36a90deca"
+  },
+  {
+   "id": "rh-arsenal",
+   "digest": "280056f303a5df32d876f78044fb7284e1e59c7dd6560566ba29739c226c548e"
+  },
+  {
+   "id": "rosati",
+   "digest": "dc6065feebf6d531e21ecd16833945e78c3dfef06b9eac5e7680a9846c5c6fe7"
+  },
+  {
+   "id": "rsl-campaigns",
+   "digest": "114ccb5b1c3a1b63434146f5322728713d68b15f210ccef7d89590f29a71343d"
+  },
+  {
+   "id": "rsl-gen-hgm",
+   "digest": "a446f322a6ecf59313d4c7fd68efc0538aea95e6072a2029443ab6b5c9979861"
+  },
+  {
+   "id": "rsl-gen-newton",
+   "digest": "9d2836d7a793ce6bcb08353fcd73d5b9390bbc46c1645ad5834b007d4170b373"
+  },
+  {
+   "id": "rsl-gen-ogus",
+   "digest": "c360c2931aac61a825c08165950be80d7324ec1e80a5f0f3b104af9238464c74"
+  },
+  {
+   "id": "scalar-bridge",
+   "digest": "5400dfb4ce48290cf2ce13cddaf51d64491e5d48a902b7012c6e5677907e51c2"
+  },
+  {
+   "id": "semireg-chain",
+   "digest": "7fcc788832b6a5c169038dc8dbb9bcb5c0cd91a1dd632bed24cd7464d7c78e78"
+  },
+  {
+   "id": "shimura-w8",
+   "digest": "291ab2394c1c1f92466c0ee40480f74d5ca6033ee9751b3beb84b7a0b46096d6"
+  },
+  {
+   "id": "shimura-w8-e",
+   "digest": "683b60dcf3901d63a20ab8625375cbd30960e1a2188d630d8f8db08635a9b465"
+  },
+  {
+   "id": "shimura-w8-x",
+   "digest": "38fbccd19eb68b960572e4dfcaa0989d5f45f2314d5132942f965fd5fb8d0de3"
+  },
+  {
+   "id": "skeleton-edges",
+   "digest": "914ff11a6b043f6d0f1b7110ab184f0b132a0ad5e8048ef1e94a8c12604cdbc6"
+  },
+  {
+   "id": "skeletons",
+   "digest": "7c7db006776796dbeb9e475ba11aa0cb6b0084abed6de2299b268972a5d85d8c"
+  },
+  {
+   "id": "spinor-tate",
+   "digest": "4de66ed43b06b35883314e6933c1e40dec775ed86cbf9bf3a2be0a5c1c8fe320"
+  },
+  {
+   "id": "tate-corank-one",
+   "digest": "2369ab206eda62cce074d295dfa220ad9bef5c39ee73e5aa822949e942a243d6"
+  },
+  {
+   "id": "tate-rank-one",
+   "digest": "03206c93777793565dd01846274a0fba3727d1a4570cf4cb824d9ff2768720b1"
+  },
+  {
+   "id": "w3-height",
+   "digest": "1037af2fa094962c4d9e956ddb9ca67caecda3592bb881d8afd74c168ccceb98"
+  }
+ ],
+ "admission": "tools/m5_catalogue.py --check: schema, audit/freeze digests, kernel index.resolve, G-NOCOPY; the proposer does not admit",
+ "frozen_at": "2026-11-25T09:09:32Z",
+ "digest": "89093432285f7b1c7a645fcfe4e3a1e6f31e0cbe50338aab42ec42085603cf43"
+}

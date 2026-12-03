@@ -1,0 +1,1043 @@
+{
+ "id": "B1-s4v4",
+ "fn": "s4_v4",
+ "success": true,
+ "seconds": 4345.9,
+ "criterion": "six masked theorems regenerated, reported as found",
+ "record": {
+  "file": "RSLTheory",
+  "targets": [
+   "wall_m1p2",
+   "bit_by_hasse",
+   "bit_nonvacuous",
+   "leg_neg_one",
+   "ogus_hasse",
+   "binary_nonvacuous"
+  ],
+  "proved": [
+   "bit_nonvacuous",
+   "leg_neg_one",
+   "binary_nonvacuous"
+  ],
+  "count": "3/6",
+  "timeline": [
+   {
+    "round": 0,
+    "step": "build masked modules",
+    "seconds": 19.0,
+    "ok": true
+   },
+   {
+    "round": 0,
+    "step": "kernel pool start",
+    "seconds": 20.4
+   },
+   {
+    "round": 0,
+    "step": "phase G",
+    "seconds": 1940.0,
+    "targets": 5,
+    "kernel_calls": 609
+   },
+   {
+    "round": 0,
+    "step": "phase S",
+    "seconds": 348.3,
+    "targets": 4
+   },
+   {
+    "round": 1,
+    "step": "build masked modules",
+    "seconds": 225.0,
+    "ok": true
+   },
+   {
+    "round": 1,
+    "step": "kernel pool start",
+    "seconds": 84.8
+   },
+   {
+    "round": 1,
+    "step": "phase G",
+    "seconds": 1473.9,
+    "targets": 4,
+    "kernel_calls": 591
+   },
+   {
+    "round": 1,
+    "step": "phase S",
+    "seconds": 204.6,
+    "targets": 4
+   }
+  ],
+  "results": {
+   "wall_m1p2": {
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h₁ : 0 < a * u ^ 2 + 2 * b * u * v + c * v ^ 2",
+         "have h₂ : 0 < ℓv * z ^ 2 + (a * u ^ 2 + 2 * b * u * v + c * v ^ 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₁ : 0 < a * u ^ 2 + 2 * b * u * v + c * v ^ 2 := by\n  by_cases h₁ : u = 0\n  · -- Case u = 0\n    by_cases h₂ : v = 0\n    · -- Subcase v = 0\n      exfalso\n      simp_all\n    · -- Subcase v ≠ 0\n      have h₃ : 0 < c * v ^ 2 := by\n        by_contra h₃\n        have h₄ : c * v ^ 2 ≤ 0 := by linarith",
+         "kind": "Failed",
+         "errors": "linarith failed to find a contradiction\nℓv a b c κ₁ κ₂ : ℚ\nhκ₁ : 0 < κ₁\nhκ₂ : 0 < κ₂\nN : ℕ\nhL : ℓv ≠ 0 ∧ ∀ (p : ℕ), N < p → Nat.Prime p → IsSquare ↑(localInt (ℓv * κ₁))\nhD : a * c - b ^ 2 ≠ 0 ∧ ∀ (p : ℕ), N < p → Nat.Prime p → IsSquare ↑(localInt ((a * c - b ^ 2) * κ₂))\nu0 v0 : ℚ\nhbit : 0 < a * u0 ^"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "no proof block"
+       },
+       {
+        "sample": "plan 2",
+        "outcome": "no proof block"
+       },
+       {
+        "sample": "plan 3",
+        "outcome": "open",
+        "subgoals": [],
+        "first_error": {},
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "binary_pd_of_det_pos",
+       "pos_of_local_squares_rat",
+       "sign_by_square_class",
+       "flatChart_sumElim_comp_symm"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 0,
+      "repairs": 2,
+      "proved": false,
+      "left": [
+       [],
+       [
+        "have h₁ : 0 < a * u ^ 2 + 2 * b * u * v + c * v ^ 2",
+        "have h₂ : 0 < ℓv * z ^ 2 + (a * u ^ 2 + 2 * b * u * v + c * v ^ 2)"
+       ]
+      ]
+     },
+     {
+      "how": "G-proof v4",
+      "round": 1,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h₁ : 0 < a * u ^ 2 + 2 * b * u * v + c * v ^ 2",
+         "have h₂ : 0 < ℓv * z ^ 2 + (a * u ^ 2 + 2 * b * u * v + c * v ^ 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₁ : 0 < a * u ^ 2 + 2 * b * u * v + c * v ^ 2 := by\n  have h₂ : 0 < a * u0 ^ 2 + 2 * b * u0 * v0 + c * v0 ^ 2 := hbit\n  have h₃ : 0 < a * u ^ 2 + 2 * b * u * v + c * v ^ 2 := by\n    by_cases h₄ : u ≠ 0 ∨ v ≠ 0\n    · -- Case: u ≠ 0 or v ≠ 0\n      have h₅ : 0 < a * u ^ 2 + 2 * b * u * v + c * v ",
+         "kind": "Failed",
+         "errors": "linarith failed to find a contradiction\nℓv a b c κ₁ κ₂ : ℚ\nhκ₁ : 0 < κ₁\nhκ₂ : 0 < κ₂\nN : ℕ\nhL : ℓv ≠ 0 ∧ ∀ (p : ℕ), N < p → Nat.Prime p → IsSquare ↑(localInt (ℓv * κ₁))\nhD : a * c - b ^ 2 ≠ 0 ∧ ∀ (p : ℕ), N < p → Nat.Prime p → IsSquare ↑(localInt ((a * c - b ^ 2) * κ₂))\nu0 v0 : ℚ\nhbit : 0 < a * u0 ^"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h₁ : 0 < ℓv * z ^ 2 + (a * u ^ 2 + 2 * b * u * v + c * v ^ 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₁ : 0 < ℓv * z ^ 2 + (a * u ^ 2 + 2 * b * u * v + c * v ^ 2) := by\n  by_cases hz1 : z = 0\n  · -- Case: z = 0\n    have h₂ : u ≠ 0 ∨ v ≠ 0 := by\n      cases hz with\n      | inl hz =>\n        exfalso\n        exact hz1 hz\n      | inr hz =>\n        tauto\n    cases h₂ with\n    | inl h₂ =>\n      have",
+         "kind": "Failed",
+         "errors": "Function expected at\n  hz1\nbut this term has type\n  z = 0\n\nNote: Expected a function because this term is being applied to the argument\n  hz linarith failed to find a contradiction\nℓv a b c κ₁ κ₂ : ℚ\nhκ₁ : 0 < κ₁\nhκ₂ : 0 < κ₂\nN : ℕ\nhL : ℓv ≠ 0 ∧ ∀ (p : ℕ), N < p → Nat.Prime p → IsSquare ↑(localInt ("
+        },
+        "renamed": []
+       },
+       {
+        "sample": "plan 2",
+        "outcome": "open",
+        "subgoals": [],
+        "first_error": {},
+        "renamed": []
+       },
+       {
+        "sample": "plan 3",
+        "outcome": "no proof block"
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "binary_pd_of_det_pos",
+       "pos_of_local_squares_rat",
+       "sign_by_square_class",
+       "flatChart_sumElim_comp_symm"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 1,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [],
+       [
+        "have h₁ : 0 < ℓv * z ^ 2 + (a * u ^ 2 + 2 * b * u * v + c * v ^ 2)"
+       ]
+      ]
+     }
+    ]
+   },
+   "bit_by_hasse": {
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "no proof block"
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "no proof block"
+       },
+       {
+        "sample": "plan 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h_forward : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) → ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1",
+         "have h_backward : (∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1) → (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_forward : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) → ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  intro h\n  have h₁' : 0 < a₁ := h.1\n  have h₂' : 0 < a₂ := h.2.1\n  have h₃' : 0 < a₃ := h.2.2\n  have h₄ : ∏ p ∈ S, (GaiMua.Attack.hilbert ",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "plan 3",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  constructor\n  · -- Prove the forward direction: if 0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃, then the product is 1.\n    intro h\n    have h₄ : 0 < a₁ := h.1\n",
+         "kind": "Failed",
+         "errors": "Unknown identifier `GaiMua.Attack.hilbert_mul_left` Unknown identifier `GaiMua.Attack.hilbert_odd_self` Unknown identifier `GaiMua.Attack.hilbert_odd_odd` Unknown identifier `GaiMua.Attack.hilbert_two_odd` linarith failed to find a contradiction\na₁ a₂ a₃ : ℤ\nh₁ : a₁ ≠ 0\nh₂ : a₂ ≠ 0\nh₃ : a₃ ≠ 0\nhpos "
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  constructor\n  · -- Prove the forward direction: if 0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃, then the product is 1.\n    intro h\n    have h₄ : 0 < a₁ := h.1\n",
+         "kind": "Failed",
+         "errors": "Unknown identifier `GaiMua.Attack.hilbert_mul_left` Unknown identifier `GaiMua.Attack.hilbert_odd_self` Unknown identifier `GaiMua.Attack.hilbert_odd_odd` Unknown identifier `GaiMua.Attack.hilbert_two_odd` linarith failed to find a contradiction\na₁ a₂ a₃ : ℤ\nh₁ : a₁ ≠ 0\nh₂ : a₂ ≠ 0\nh₃ : a₃ ≠ 0\nhpos "
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  constructor\n  · -- Prove the forward direction: if 0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃, then the product is 1.\n    intro h\n    have h₄ : 0 < a₁ := h.1\n",
+         "kind": "Failed",
+         "errors": "Unknown identifier `GaiMua.Attack.hilbert_mul_left` Unknown identifier `GaiMua.Attack.hilbert_odd_self` Unknown identifier `GaiMua.Attack.hilbert_odd_odd` Unknown identifier `GaiMua.Attack.hilbert_two_odd` linarith failed to find a contradiction\na₁ a₂ a₃ : ℤ\nh₁ : a₁ ≠ 0\nh₂ : a₂ ≠ 0\nh₃ : a₃ ≠ 0\nhpos "
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  constructor\n  · -- Prove the forward direction: if 0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃, then the product is 1.\n    intro h\n    have h₄ : 0 < a₁ := h.1\n",
+         "kind": "Failed",
+         "errors": "Unknown identifier `GaiMua.Attack.hilbert_mul_left` Unknown identifier `GaiMua.Attack.hilbert_odd_self` Unknown identifier `GaiMua.Attack.hilbert_odd_odd` Unknown identifier `GaiMua.Attack.hilbert_two_odd` linarith failed to find a contradiction\na₁ a₂ a₃ : ℤ\nh₁ : a₁ ≠ 0\nh₂ : a₂ ≠ 0\nh₃ : a₃ ≠ 0\nhpos "
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  constructor\n  · -- Prove the forward direction: if 0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃, then the product is 1.\n    intro h\n    have h₄ : 0 < a₁ := h.1\n",
+         "kind": "Failed",
+         "errors": "Unknown identifier `GaiMua.Attack.hilbert_mul_left` Unknown identifier `GaiMua.Attack.hilbert_odd_self` Unknown identifier `GaiMua.Attack.hilbert_odd_odd` Unknown identifier `GaiMua.Attack.hilbert_two_odd` linarith failed to find a contradiction\na₁ a₂ a₃ : ℤ\nh₁ : a₁ ≠ 0\nh₂ : a₂ ≠ 0\nh₃ : a₃ ≠ 0\nhpos "
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  constructor\n  · -- Prove the forward direction: if 0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃, then the product is 1.\n    intro h\n    have h₄ : 0 < a₁ := h.1\n",
+         "kind": "Failed",
+         "errors": "Unknown identifier `GaiMua.Attack.hilbert_mul_left` Unknown identifier `GaiMua.Attack.hilbert_odd_self` Unknown identifier `GaiMua.Attack.hilbert_odd_odd` Unknown identifier `GaiMua.Attack.hilbert_two_odd` linarith failed to find a contradiction\na₁ a₂ a₃ : ℤ\nh₁ : a₁ ≠ 0\nh₂ : a₂ ≠ 0\nh₃ : a₃ ≠ 0\nhpos "
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  constructor\n  · -- Prove the forward direction: if 0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃, then the product is 1.\n    intro h\n    have h₄ : 0 < a₁ := h.1\n",
+         "kind": "Failed",
+         "errors": "Unknown identifier `GaiMua.Attack.hilbert_mul_left` Unknown identifier `GaiMua.Attack.hilbert_odd_self` Unknown identifier `GaiMua.Attack.hilbert_odd_odd` Unknown identifier `GaiMua.Attack.hilbert_two_odd` linarith failed to find a contradiction\na₁ a₂ a₃ : ℤ\nh₁ : a₁ ≠ 0\nh₂ : a₂ ≠ 0\nh₃ : a₃ ≠ 0\nhpos "
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "bit_iff_complement_neg",
+       "cor95",
+       "ancona_rank2",
+       "pairTransposedLift_comp_pairLift_mul"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 0,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [
+        "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+       ],
+       [
+        "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+       ]
+      ]
+     },
+     {
+      "how": "G-proof v4",
+      "round": 1,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "no proof block"
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "no proof block"
+       },
+       {
+        "sample": "plan 2",
+        "outcome": "open",
+        "subgoals": [],
+        "first_error": {},
+        "renamed": []
+       },
+       {
+        "sample": "plan 3",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n  apply Iff.intro\n  · -- Prove the forward direction: if 0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃, then ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attac",
+         "kind": "Timeout",
+         "errors": ""
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "bit_iff_complement_neg",
+       "cor95",
+       "ancona_rank2",
+       "pairTransposedLift_comp_pairLift_mul"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 1,
+      "repairs": 2,
+      "proved": false,
+      "left": [
+       [],
+       [
+        "have h_main : (0 < a₁ ∧ 0 < a₂ ∧ 0 < a₃) ↔ ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1"
+       ]
+      ]
+     }
+    ]
+   },
+   "bit_nonvacuous": {
+    "proved": true,
+    "tried": [],
+    "by": "closer:decide",
+    "proof": "by decide",
+    "round": 0
+   },
+   "leg_neg_one": {
+    "proved": true,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h2 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h2 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h3 : (p : ℕ) % 2 = 1 := h1\n  have h4 : (p : ℕ) / 2 = (p - 1) / 2 := by\n    have h5 : p % 2 = 1 := h1\n    omega\n  have h5 : (p : ℕ) % 2 = 1 := h1\n  have h6 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n    have h7 : legendreSym p (-1) =",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h₁ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₁ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n    have h₃ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n      haveI : Fact p.Prime := hp\n      have h₄ : p % 2 = 1 := hodd\n      have h₅ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := ",
+         "kind": "Failed",
+         "errors": "Unknown constant `ZMod.nat_cast_self` Unknown constant `ZMod.int_cast_eq_int_cast_iff` Unknown constant `ZMod.eq_iff_mod` Unknown constant `ZMod.nat_cast_self` Unknown constant `ZMod.int_cast_eq_int_cast_iff`"
+        },
+        "renamed": [
+         [
+          "ZMod.nat_cast_self",
+          "ZMod.natCast_self"
+         ]
+        ]
+       },
+       {
+        "sample": "plan 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  rw [legendreSym]\n  <;> simp [hp, hp2, Int.emod_eq_of_lt]\n  <;> ring_nf\n  <;> norm_num\n  <;> field_simp\n  <;> ring_nf\n  <;> norm_num\n  <;> simp_all [Fact.out, Nat.Prime]\n  <;> norm_num\n  <;> ring_nf\n  <;> norm_num\n  <;> omega",
+         "kind": "Failed",
+         "errors": "`ring_nf` made no progress on the goal"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "plan 3",
+        "outcome": "open",
+        "subgoals": [
+         "have h₂ : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h₃ : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₂ : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  haveI : Fact p.Prime := hp\n  have h₃ : legendreSym p (-1) = ZMod p.cast ((-1 : ℤ) ^ (p / 2)) := by\n    rw [legendreSym]\n    <;> simp [ZMod.nat_cast_self, ZMod.nat_cast_self, Nat.div_eq_of_lt, Nat.Prime.one_lt hp.out]\n    <;> norm_num\n   ",
+         "kind": "Failed",
+         "errors": "Function expected at\n  ZMod ↑p\nbut this term has type\n  Type\n\nNote: Expected a function because this term is being applied to the argument\n  ((-1 : ℤ) ^ (p / 2)) Unknown constant `ZMod.nat_cast_self` Unknown constant `ZMod.nat_cast_self` Function expected at\n  ZMod ↑p\nbut this term has type\n  Type\n\n"
+        },
+        "renamed": [
+         [
+          "ZMod.nat_cast_self",
+          "ZMod.natCast_self"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h₂ : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h₃ : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₂ : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  haveI : Fact p.Prime := hp\n  have h₃ : legendreSym p (-1) = ZMod p.cast ((-1 : ℤ) ^ (p / 2)) := by\n    rw [legendreSym]\n    <;> simp [ZMod.nat_cast_self, ZMod.nat_cast_self, Nat.div_eq_of_lt, Nat.Prime.one_lt hp.out]\n    <;> norm_num\n   ",
+         "kind": "Failed",
+         "errors": "Function expected at\n  ZMod ↑p\nbut this term has type\n  Type\n\nNote: Expected a function because this term is being applied to the argument\n  ((-1 : ℤ) ^ (p / 2)) Unknown constant `ZMod.nat_cast_self` Unknown constant `ZMod.nat_cast_self` Function expected at\n  ZMod ↑p\nbut this term has type\n  Type\n\n"
+        },
+        "renamed": [
+         [
+          "ZMod.nat_cast_self",
+          "ZMod.natCast_self"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h₃ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n    have h₄ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n      have h₅ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n        rw [legendreSym.at_neg_one]\n        <;> simp",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h₃ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n    have h₄ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n      have h₅ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n        rw [legendreSym.at_neg_one]\n        <;> simp",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h₃ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n    have h₄ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n      have h₅ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n        rw [legendreSym.at_neg_one]\n        <;",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h₃ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n    have h₄ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n      have h₅ : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n        rw [legendreSym.at_neg_one]\n        <;",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h3 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "2",
+         "text": "have h3 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h4 : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n    have h5 : legendreSym p (-1) = (-1 : ℤ) ^ ((p - 1) / 2) := by\n      rw [legendreSym.at_neg_one]\n      <;> simp [h1, pow_add, pow_mul, pow_one, Nat.div_eq_of_lt, Nat.Prime.one_l",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "legendre_eq",
+       "odd_of_ne_two",
+       "adj_unit",
+       "lattice_modp"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 0,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [
+        "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+       ],
+       [
+        "have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+       ]
+      ]
+     },
+     {
+      "how": "G-proof v4",
+      "round": 1,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h3 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "2",
+         "text": "have h3 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h4 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n    rw [legendreSym.eq_pow]\n    <;> simp_all [Int.emod_eq_emod_iff_emod_sub_eq_zero, pow_add, pow_mul, Nat.div_eq_of_lt]\n    <;> norm_num\n    <;> ring_nf\n    <;> simp_all [Int.emod_eq_em",
+         "kind": "Failed",
+         "errors": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(legendreSym ?p ?a)\nin the target expression\n  legendreSym p (-1) = (-1) ^ (p / 2)\n\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nh1 : p % 2 = 1\nh2 : p / 2 = (p - 1) / 2\n⊢ legendreSym p (-1) = (-1) ^ (p / 2)"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h₁ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₁ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n  have h₂ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n    have h₃ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n      haveI : Fact p.Prime := hp\n      have h₄ : p % 2 = 1 := hodd\n      have h₅ : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := ",
+         "kind": "Failed",
+         "errors": "Unknown constant `ZMod.nat_cast_self` Unknown constant `ZMod.nat_cast_self` Unknown constant `ZMod.nat_cast_self` Unknown constant `ZMod.nat_cast_self` Unknown constant `ZMod.nat_cast_self`"
+        },
+        "renamed": [
+         [
+          "ZMod.nat_cast_self",
+          "ZMod.natCast_self"
+         ]
+        ]
+       },
+       {
+        "sample": "plan 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h_final : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  have h₁ : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n    have h₂ : (p : ℕ) % 2 = 1 := h_odd\n    have h₃ : p.Prime := hp.out\n    have h₄ : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n      rw [legendreSym]\n      <;> sim",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "plan 3",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h_final : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  have h₁ : ¬(p : ℤ) ∣ (-1 : ℤ) := by\n    intro h\n    have h₂ : (p : ℤ) ∣ 1 := by\n      have h₃ : (p : ℤ) ∣ (-1 : ℤ) := h\n      have h₄ : (p : ℤ) ∣ 1 := by\n        simpa [dvd_neg, dvd_one] using h₃\n      exact h₄\n    have h₃ : (p : ℕ) ",
+         "kind": "Failed",
+         "errors": "Unknown identifier `dvd_one` Tactic `split_ifs` failed: no if-then-else conditions to split\n\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nh₁ : ¬↑p ∣ -1\n⊢ (quadraticChar (ZMod p)) ↑(-1) = (-1) ^ ((p - 1) / 2) Unknown constant `ZMod.int_cast_eq_int_cast_iff`"
+        },
+        "renamed": [
+         [
+          "dvd_one",
+          "Nat.dvd_one"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h_final : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  have h₁ : ¬(p : ℤ) ∣ (-1 : ℤ) := by\n    intro h\n    have h₂ : (p : ℤ) ∣ 1 := by\n      have h₃ : (p : ℤ) ∣ (-1 : ℤ) := h\n      have h₄ : (p : ℤ) ∣ 1 := by\n        simpa [dvd_neg, dvd_one] using h₃\n      exact h₄\n    have h₃ : (p : ℕ) ",
+         "kind": "Failed",
+         "errors": "Unknown identifier `dvd_one` Tactic `split_ifs` failed: no if-then-else conditions to split\n\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nh₁ : ¬↑p ∣ -1\n⊢ (quadraticChar (ZMod p)) ↑(-1) = (-1) ^ ((p - 1) / 2) Unknown constant `ZMod.int_cast_eq_int_cast_iff`"
+        },
+        "renamed": [
+         [
+          "dvd_one",
+          "Nat.dvd_one"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h_final : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  have h₁ : ¬(p : ℤ) ∣ (-1 : ℤ) := by\n    intro h\n    have h₂ : (p : ℤ) ∣ 1 := by\n      have h₃ : (p : ℤ) ∣ (-1 : ℤ) := h\n      have h₄ : (p : ℤ) ∣ 1 := by\n        simpa [dvd_neg, dvd_one] using h₃\n      exact h₄\n    have h₃ : (p : ℕ) ",
+         "kind": "Failed",
+         "errors": "Unknown identifier `dvd_one` Tactic `split_ifs` failed: no if-then-else conditions to split\n\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nh₁ : ¬↑p ∣ -1\n⊢ (quadraticChar (ZMod p)) ↑(-1) = (-1) ^ ((p - 1) / 2) Unknown constant `ZMod.int_cast_eq_int_cast_iff`"
+        },
+        "renamed": [
+         [
+          "dvd_one",
+          "Nat.dvd_one"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h_final : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  have h₁ : ¬(p : ℤ) ∣ (-1 : ℤ) := by\n    intro h\n    have h₂ : (p : ℤ) ∣ 1 := by\n      have h₃ : (p : ℤ) ∣ (-1 : ℤ) := h\n      have h₄ : (p : ℤ) ∣ 1 := by\n        simpa [dvd_neg, dvd_one] using h₃\n      exact h₄\n    have h₃ : (p : ℕ) ",
+         "kind": "Failed",
+         "errors": "Unknown identifier `dvd_one` Tactic `split_ifs` failed: no if-then-else conditions to split\n\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nh₁ : ¬↑p ∣ -1\n⊢ (quadraticChar (ZMod p)) ↑(-1) = (-1) ^ ((p - 1) / 2) Unknown constant `ZMod.int_cast_eq_int_cast_iff`"
+        },
+        "renamed": [
+         [
+          "dvd_one",
+          "Nat.dvd_one"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h_final : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  have h₁ : ¬(p : ℤ) ∣ (-1 : ℤ) := by\n    intro h\n    have h₂ : (p : ℤ) ∣ 1 := by\n      have h₃ : (p : ℤ) ∣ (-1 : ℤ) := h\n      have h₄ : (p : ℤ) ∣ 1 := by\n        simpa [dvd_neg, dvd_one] using h₃\n      exact h₄\n    have h₃ : (p : ℕ) ",
+         "kind": "Failed",
+         "errors": "Unknown identifier `dvd_one` Tactic `split_ifs` failed: no if-then-else conditions to split\n\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nh₁ : ¬↑p ∣ -1\n⊢ (quadraticChar (ZMod p)) ↑(-1) = (-1) ^ ((p - 1) / 2) Unknown constant `ZMod.int_cast_eq_int_cast_iff`"
+        },
+        "renamed": [
+         [
+          "dvd_one",
+          "Nat.dvd_one"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h_final : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  have h₁ : ¬(p : ℤ) ∣ (-1 : ℤ) := by\n    intro h\n    have h₂ : (p : ℤ) ∣ 1 := by\n      have h₃ : (p : ℤ) ∣ (-1 : ℤ) := h\n      have h₄ : (p : ℤ) ∣ 1 := by\n        simpa [dvd_neg, dvd_one] using h₃\n      exact h₄\n    have h₃ : (p : ℕ) ",
+         "kind": "Failed",
+         "errors": "Unknown identifier `dvd_one` Tactic `split_ifs` failed: no if-then-else conditions to split\n\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nh₁ : ¬↑p ∣ -1\n⊢ (quadraticChar (ZMod p)) ↑(-1) = (-1) ^ ((p - 1) / 2) Unknown constant `ZMod.int_cast_eq_int_cast_iff`"
+        },
+        "renamed": [
+         [
+          "dvd_one",
+          "Nat.dvd_one"
+         ]
+        ]
+       },
+       {
+        "sample": "correction 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2)",
+         "have h_final : legendreSym p (-1) = (-1) ^ (p / 2)"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : legendreSym p (-1) = (-1 : ZMod p) ^ (p / 2) := by\n  have h₁ : ¬(p : ℤ) ∣ (-1 : ℤ) := by\n    intro h\n    have h₂ : (p : ℤ) ∣ 1 := by\n      have h₃ : (p : ℤ) ∣ (-1 : ℤ) := h\n      have h₄ : (p : ℤ) ∣ 1 := by\n        simpa [dvd_neg, dvd_one] using h₃\n      exact h₄\n    have h₃ : (p : ℕ) ",
+         "kind": "Failed",
+         "errors": "Unknown identifier `dvd_one` Tactic `split_ifs` failed: no if-then-else conditions to split\n\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nh₁ : ¬↑p ∣ -1\n⊢ (quadraticChar (ZMod p)) ↑(-1) = (-1) ^ ((p - 1) / 2) Unknown constant `ZMod.int_cast_eq_int_cast_iff`"
+        },
+        "renamed": [
+         [
+          "dvd_one",
+          "Nat.dvd_one"
+         ]
+        ]
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "legendre_eq",
+       "odd_of_ne_two",
+       "adj_unit",
+       "lattice_modp"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 1,
+      "repairs": 3,
+      "proved": true
+     }
+    ],
+    "by": "G-proof v4 + subgoal search",
+    "proof": "by\n  intro p hp hp2\n  have h1 : p % 2 = 1 := by\n    have h2 := hp.out.eq_two_or_odd\n    cases h2 with\n    | inl h2 =>\n      exfalso\n      apply hp2\n      linarith\n    | inr h2 =>\n      omega\n  have h2 : (p : ℕ) / 2 = (p - 1) / 2 := by\n    have h3 : p % 2 = 1 := h1\n    have h4 : (p : ℕ) / 2 = (p - 1) / 2 := by\n      have h5 : p % 2 = 1 := h3\n      have h6 : p ≥ 2 := hp.out.two_le\n      have h7 : (p : ℕ) / 2 = (p - 1) / 2 := by\n        omega\n      exact h7\n    exact h4\n  have h3 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n    rw [legendreSym.at_neg_one]\n    apply ZMod.χ₄_eq_neg_one_pow <;> assumption\n    exact hp2\n  exact h3",
+    "round": 1
+   },
+   "ogus_hasse": {
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [],
+        "first_error": {},
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h₀ : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h₀ : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1 := by\n  have h₄ : GaiMua.Attack.hilbert u₁ (p * u₂) p = GaiMua.Attack.hilbert u₁ (p * u₂) p := rfl\n  have h₅ : GaiMua.Attack.hilbert u₁ (p * u₃) p = GaiMua.Attack.hilb",
+         "kind": "Failed",
+         "errors": "simp_all made no progress"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "plan 2",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1 := by\n  simp_all [GaiMua.Attack.hilbert, Int.emod_eq_of_lt]\n  <;>\n  (try omega) <;>\n  (try norm_num) <;>\n  (try ring_nf) <;>\n  (try simp_all [Int.emod_eq_of_lt]) <",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "plan 3",
+        "outcome": "open",
+        "subgoals": [
+         "have h_main : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h_main : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1 := by\n  have h₄ : p ≠ 2 := hp2\n  have h₅ : Nat.Prime p := hp.1\n  have h₆ : ¬(p : ℤ) ∣ u₁ := h₁\n  have h₇ : ¬(p : ℤ) ∣ u₂ := h₂\n  have h₈ : ¬(p : ℤ) ∣ u₃ := h₃\n  ha",
+         "kind": "Failed",
+         "errors": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≤ -2\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\nwhere\n a := ↑(GaiMua.Attack.splitP p (↑p * u₂)).1 / 2\n b := ↑(GaiMua.Attack.splitP p (↑p * u₃)).1 / 2\n c := ↑(GaiMua.Attack.splitP p u₁).1 / 2\n d := GaiMua.Attack.sgn ((p - 1) / 2 %"
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "IsOrderTwo.scaledDisc_eq",
+       "IsOrderTwo.sum_eq_zero_and_deriv_derivWeierstrassP_eq",
+       "IsOrderTwo.weierstrassP_ne",
+       "IsOrderTwo.scaledDisc_sum_prod"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 0,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [],
+       [
+        "have h₀ : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1"
+       ]
+      ]
+     },
+     {
+      "how": "G-proof v4",
+      "round": 1,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h₄ : GaiMua.Attack.hilbert u₁ (p * u₂) p = 1",
+         "have h₅ : GaiMua.Attack.hilbert u₁ (p * u₃) p = 1",
+         "have h₆ : GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h₄ : GaiMua.Attack.hilbert u₁ (p * u₂) p = 1 := by\n  have h₄₁ : GaiMua.Attack.hilbert u₁ (p * u₂) p = 1 := by\n    have h₄₂ : (p : ℤ) ∣ p * u₂ := by\n      exact ⟨u₂, by ring⟩\n    have h₄₃ : ¬(p : ℤ) ∣ u₁ := h₁\n    have h₄₄ : (p : ℤ) ∣ p * u₂ := h₄₂\n    have h₄₅ : GaiMua.Attack.hilbert u₁ (p * u₂",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "have h₀ : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h₀ : GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = -1 := by\n  have h₄ : GaiMua.Attack.hilbert u₁ (p * u₂) p = GaiMua.Attack.hilbert u₁ (p * u₂) p := rfl\n  have h₅ : GaiMua.Attack.hilbert u₁ (p * u₃) p = GaiMua.Attack.hilb",
+         "kind": "Failed",
+         "errors": "simp_all made no progress"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "plan 2",
+        "outcome": "open",
+        "subgoals": [],
+        "first_error": {},
+        "renamed": []
+       },
+       {
+        "sample": "plan 3",
+        "outcome": "open",
+        "subgoals": [],
+        "first_error": {},
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "IsOrderTwo.scaledDisc_eq",
+       "IsOrderTwo.sum_eq_zero_and_deriv_derivWeierstrassP_eq",
+       "IsOrderTwo.weierstrassP_ne",
+       "IsOrderTwo.scaledDisc_sum_prod"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 1,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [],
+       []
+      ]
+     }
+    ]
+   },
+   "binary_nonvacuous": {
+    "proved": true,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": true,
+      "by": "G-proof direct 1",
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "have h₁ : 0 < 1 * u ^ 2 + 2 * 0 * u * v + 1 * v ^ 2"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have h₁ : 0 < 1 * u ^ 2 + 2 * 0 * u * v + 1 * v ^ 2 := by\n  by_cases h₂ : u = 0\n  · -- Case: u = 0\n    have h₃ : v ≠ 0 := by\n      by_contra h₄\n      have h₅ : u = 0 ∧ v = 0 := by\n        exact ⟨h₂, h₄⟩\n      simp_all\n    have h₄ : 0 < v ^ 2 := by\n      exact sq_pos_of_ne_zero h₃\n    simp [h₂, mul_z",
+         "kind": "Failed",
+         "errors": "linarith failed to find a contradiction\ncase pos\nu v : ℝ\nh : u ≠ 0 ∨ v ≠ 0\nh₂ : u = 0\nh₃ : v ≠ 0\nh₄ : 0 < v ^ 2\na✝ : v = 0\n⊢ False\nfailed linarith failed to find a contradiction\ncase neg\nu v : ℝ\nh : u ≠ 0 ∨ v ≠ 0\nh₂ : ¬u = 0\nh₃ : 0 < u ^ 2\na✝ : u * u + v * v ≤ 0\n⊢ False\nfailed"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "Success",
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": []
+     }
+    ],
+    "by": "G-proof direct 1",
+    "proof": "by\n  intro u v h\n  have h₁ : 0 < 1 * u ^ 2 + 2 * 0 * u * v + 1 * v ^ 2 := by\n    have h₂ : u ≠ 0 ∨ v ≠ 0 := h\n    have h₃ : 1 * u ^ 2 + 2 * 0 * u * v + 1 * v ^ 2 = u ^ 2 + v ^ 2 := by ring\n    rw [h₃]\n    cases' h₂ with h₂ h₂\n    · -- Case: u ≠ 0\n      have h₄ : u ^ 2 > 0 := by\n        exact sq_pos_of_ne_zero h₂\n      have h₅ : u ^ 2 + v ^ 2 > 0 := by\n        nlinarith [sq_nonneg v]\n      exact h₅\n    · -- Case: v ≠ 0\n      have h₄ : v ^ 2 > 0 := by\n        exact sq_pos_of_ne_zero h₂\n      have h₅ : u ^ 2 + v ^ 2 > 0 := by\n        nlinarith [sq_nonneg u]\n      exact h₅\n  exact h₁",
+    "round": 0
+   }
+  },
+  "examples_dropped_by_guard": 5,
+  "cache_used": false
+ }
+}

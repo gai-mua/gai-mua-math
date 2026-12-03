@@ -1,0 +1,2366 @@
+{
+ "id": "B2-u4",
+ "fn": "u4_walls",
+ "success": true,
+ "seconds": 66.8,
+ "criterion": "Newton–Hodge decomposition at every wall point; CM search per family",
+ "record": {
+  "D6": {
+   "walls": [
+    {
+     "p": 13,
+     "t": 12,
+     "m": 3,
+     "a": -175,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 19,
+     "t": 8,
+     "m": 3,
+     "a": -70,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 37,
+     "t": 36,
+     "m": 3,
+     "a": 1550,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "cm": {
+    "primes": [
+     7,
+     13,
+     19,
+     31,
+     37,
+     43,
+     61,
+     67,
+     73,
+     79,
+     97,
+     103,
+     109,
+     127,
+     139,
+     151,
+     157,
+     163,
+     181,
+     193,
+     199,
+     211,
+     223,
+     229,
+     241,
+     271,
+     277,
+     283,
+     307,
+     313,
+     331,
+     337,
+     349,
+     367,
+     373,
+     379,
+     397
+    ],
+    "height": 30,
+    "values_tested": 1109,
+    "background_wall_rate": 0.0105,
+    "candidates": [],
+    "threshold": 0.25
+   },
+   "lifts": [
+    {
+     "p": 13,
+     "t": 12,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 19,
+     "t": 8,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 37,
+     "t": 36,
+     "cm_candidates_reducing_here": []
+    }
+   ],
+   "seconds": 22.9
+  },
+  "H2": {
+   "walls": [
+    {
+     "p": 7,
+     "t": 3,
+     "m": 3,
+     "a": -10,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 7,
+     "t": 5,
+     "m": 3,
+     "a": -10,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 7,
+     "t": 6,
+     "m": 3,
+     "a": -30,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 11,
+     "t": 10,
+     "m": 3,
+     "a": -42,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 13,
+     "t": 3,
+     "m": 3,
+     "a": 130,
+     "unit_root": false,
+     "slopes": [
+      1.0,
+      2.0,
+      2.0,
+      2.0,
+      3.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [],
+     "pieces": [
+      {
+       "rank": 5,
+       "slopes": [
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        3.0
+       ],
+       "hodge": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 13,
+     "t": 9,
+     "m": 3,
+     "a": 130,
+     "unit_root": false,
+     "slopes": [
+      1.0,
+      2.0,
+      2.0,
+      2.0,
+      3.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [],
+     "pieces": [
+      {
+       "rank": 5,
+       "slopes": [
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        3.0
+       ],
+       "hodge": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 17,
+     "t": 4,
+     "m": 3,
+     "a": -190,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 17,
+     "t": 13,
+     "m": 3,
+     "a": -190,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 19,
+     "t": 2,
+     "m": 3,
+     "a": -10,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 19,
+     "t": 10,
+     "m": 3,
+     "a": -10,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 19,
+     "t": 18,
+     "m": 3,
+     "a": -522,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 23,
+     "t": 22,
+     "m": 3,
+     "a": 930,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 43,
+     "t": 42,
+     "m": 3,
+     "a": -3690,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 47,
+     "t": 35,
+     "m": 3,
+     "a": 2390,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 47,
+     "t": 43,
+     "m": 3,
+     "a": 2390,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 53,
+     "t": 13,
+     "m": 3,
+     "a": -5470,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 53,
+     "t": 49,
+     "m": 3,
+     "a": -5470,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 59,
+     "t": 58,
+     "m": 3,
+     "a": -5162,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 67,
+     "t": 7,
+     "m": 3,
+     "a": 5110,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 67,
+     "t": 48,
+     "m": 3,
+     "a": 5110,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 71,
+     "t": 70,
+     "m": 3,
+     "a": 6882,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 73,
+     "t": 18,
+     "m": 3,
+     "a": 5730,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 73,
+     "t": 69,
+     "m": 3,
+     "a": 5730,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 79,
+     "t": 6,
+     "m": 3,
+     "a": -8682,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 79,
+     "t": 63,
+     "m": 3,
+     "a": 7670,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 79,
+     "t": 66,
+     "m": 3,
+     "a": -8682,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 79,
+     "t": 74,
+     "m": 3,
+     "a": 7670,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "cm": {
+    "primes": [
+     5,
+     7,
+     11,
+     13,
+     17,
+     19,
+     23,
+     29,
+     31,
+     37,
+     41,
+     43,
+     47,
+     53,
+     59,
+     61,
+     67,
+     71,
+     73,
+     79,
+     83,
+     89,
+     97,
+     101,
+     103,
+     107,
+     109,
+     113,
+     127,
+     131,
+     137,
+     139,
+     149,
+     151,
+     157,
+     163,
+     167,
+     173,
+     179,
+     181
+    ],
+    "height": 30,
+    "values_tested": 1109,
+    "background_wall_rate": 0.0379,
+    "candidates": [
+     {
+      "t0": "-4",
+      "primes": 38,
+      "wall_primes": [
+       7,
+       13,
+       17,
+       23,
+       37,
+       43,
+       47,
+       53,
+       67,
+       73,
+       83,
+       97,
+       103,
+       107,
+       113,
+       127,
+       137,
+       157,
+       163,
+       167,
+       173
+      ],
+      "rate": 0.553
+     },
+     {
+      "t0": "-1/4",
+      "primes": 38,
+      "wall_primes": [
+       7,
+       13,
+       17,
+       23,
+       37,
+       43,
+       47,
+       53,
+       67,
+       73,
+       83,
+       97,
+       103,
+       107,
+       113,
+       127,
+       137,
+       157,
+       163,
+       167,
+       173
+      ],
+      "rate": 0.553
+     },
+     {
+      "t0": "-1",
+      "primes": 39,
+      "wall_primes": [
+       7,
+       11,
+       19,
+       23,
+       31,
+       43,
+       47,
+       59,
+       67,
+       71,
+       79,
+       83,
+       103,
+       107,
+       127,
+       131,
+       139,
+       151,
+       163,
+       167,
+       179
+      ],
+      "rate": 0.538
+     }
+    ],
+    "threshold": 0.25
+   },
+   "lifts": [
+    {
+     "p": 7,
+     "t": 3,
+     "cm_candidates_reducing_here": [
+      "-4"
+     ]
+    },
+    {
+     "p": 7,
+     "t": 5,
+     "cm_candidates_reducing_here": [
+      "-1/4"
+     ]
+    },
+    {
+     "p": 7,
+     "t": 6,
+     "cm_candidates_reducing_here": [
+      "-1"
+     ]
+    },
+    {
+     "p": 11,
+     "t": 10,
+     "cm_candidates_reducing_here": [
+      "-1"
+     ]
+    },
+    {
+     "p": 13,
+     "t": 3,
+     "cm_candidates_reducing_here": [
+      "-1/4"
+     ]
+    },
+    {
+     "p": 13,
+     "t": 9,
+     "cm_candidates_reducing_here": [
+      "-4"
+     ]
+    },
+    {
+     "p": 17,
+     "t": 4,
+     "cm_candidates_reducing_here": [
+      "-1/4"
+     ]
+    },
+    {
+     "p": 17,
+     "t": 13,
+     "cm_candidates_reducing_here": [
+      "-4"
+     ]
+    },
+    {
+     "p": 19,
+     "t": 2,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 19,
+     "t": 10,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 19,
+     "t": 18,
+     "cm_candidates_reducing_here": [
+      "-1"
+     ]
+    },
+    {
+     "p": 23,
+     "t": 22,
+     "cm_candidates_reducing_here": [
+      "-1"
+     ]
+    },
+    {
+     "p": 43,
+     "t": 42,
+     "cm_candidates_reducing_here": [
+      "-1"
+     ]
+    },
+    {
+     "p": 47,
+     "t": 35,
+     "cm_candidates_reducing_here": [
+      "-1/4"
+     ]
+    },
+    {
+     "p": 47,
+     "t": 43,
+     "cm_candidates_reducing_here": [
+      "-4"
+     ]
+    },
+    {
+     "p": 53,
+     "t": 13,
+     "cm_candidates_reducing_here": [
+      "-1/4"
+     ]
+    },
+    {
+     "p": 53,
+     "t": 49,
+     "cm_candidates_reducing_here": [
+      "-4"
+     ]
+    },
+    {
+     "p": 59,
+     "t": 58,
+     "cm_candidates_reducing_here": [
+      "-1"
+     ]
+    },
+    {
+     "p": 67,
+     "t": 7,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 67,
+     "t": 48,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 71,
+     "t": 70,
+     "cm_candidates_reducing_here": [
+      "-1"
+     ]
+    },
+    {
+     "p": 73,
+     "t": 18,
+     "cm_candidates_reducing_here": [
+      "-1/4"
+     ]
+    },
+    {
+     "p": 73,
+     "t": 69,
+     "cm_candidates_reducing_here": [
+      "-4"
+     ]
+    },
+    {
+     "p": 79,
+     "t": 6,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 79,
+     "t": 63,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 79,
+     "t": 66,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 79,
+     "t": 74,
+     "cm_candidates_reducing_here": []
+    }
+   ],
+   "seconds": 7.2
+  },
+  "H4": {
+   "walls": [
+    {
+     "p": 13,
+     "t": 9,
+     "m": 3,
+     "a": 34,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "cm": {
+    "primes": [
+     5,
+     13,
+     17,
+     29,
+     37,
+     41,
+     53,
+     61,
+     73,
+     89,
+     97,
+     101,
+     109,
+     113,
+     137,
+     149,
+     157,
+     173,
+     181,
+     193,
+     197,
+     229,
+     233,
+     241,
+     257,
+     269,
+     277,
+     281,
+     293,
+     313,
+     317,
+     337,
+     349,
+     353,
+     373,
+     389,
+     397
+    ],
+    "height": 30,
+    "values_tested": 1109,
+    "background_wall_rate": 0.0076,
+    "candidates": [
+     {
+      "t0": "1/16",
+      "primes": 20,
+      "wall_primes": [
+       13,
+       29,
+       37,
+       41,
+       73,
+       89,
+       97,
+       101,
+       149,
+       157,
+       193
+      ],
+      "rate": 0.55
+     }
+    ],
+    "threshold": 0.25
+   },
+   "lifts": [
+    {
+     "p": 13,
+     "t": 9,
+     "cm_candidates_reducing_here": [
+      "1/16"
+     ]
+    }
+   ],
+   "seconds": 15.8
+  },
+  "H8": {
+   "walls": [],
+   "cm": {
+    "primes": [
+     17,
+     41,
+     73,
+     89,
+     97,
+     113,
+     137,
+     193,
+     233,
+     241,
+     257,
+     281,
+     313,
+     337,
+     353
+    ],
+    "height": 30,
+    "values_tested": 1109,
+    "background_wall_rate": 0.0046,
+    "candidates": [],
+    "threshold": 0.25
+   },
+   "lifts": [],
+   "seconds": 5.6
+  },
+  "H10": {
+   "walls": [],
+   "cm": {
+    "primes": [
+     11,
+     31,
+     41,
+     61,
+     71,
+     101,
+     131,
+     151,
+     181,
+     191,
+     211,
+     241,
+     251,
+     271,
+     281,
+     311,
+     331
+    ],
+    "height": 30,
+    "values_tested": 1109,
+    "background_wall_rate": 0.0,
+    "candidates": [],
+    "threshold": 0.25
+   },
+   "lifts": [],
+   "seconds": 7.0
+  },
+  "H12": {
+   "walls": [
+    {
+     "p": 37,
+     "t": 30,
+     "m": 3,
+     "a": -1978,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 61,
+     "t": 47,
+     "m": 3,
+     "a": -4453,
+     "unit_root": false,
+     "slopes": [
+      1.0,
+      2.0,
+      2.0,
+      2.0,
+      3.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [],
+     "pieces": [
+      {
+       "rank": 5,
+       "slopes": [
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        3.0
+       ],
+       "hodge": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 73,
+     "t": 12,
+     "m": 3,
+     "a": -8260,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "p": 73,
+     "t": 69,
+     "m": 3,
+     "a": -5586,
+     "unit_root": true,
+     "slopes": [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      4.0
+     ],
+     "ordinary": false,
+     "touching_breaks": [
+      1,
+      4
+     ],
+     "pieces": [
+      {
+       "rank": 1,
+       "slopes": [
+        0.0
+       ],
+       "hodge": [
+        0
+       ]
+      },
+      {
+       "rank": 3,
+       "slopes": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "hodge": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "rank": 1,
+       "slopes": [
+        4.0
+       ],
+       "hodge": [
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "cm": {
+    "primes": [
+     13,
+     37,
+     61,
+     73,
+     97,
+     109,
+     157,
+     181,
+     193,
+     229,
+     241,
+     277,
+     313,
+     337,
+     349,
+     373,
+     397
+    ],
+    "height": 30,
+    "values_tested": 1109,
+    "background_wall_rate": 0.0078,
+    "candidates": [
+     {
+      "t0": "-27/16",
+      "primes": 9,
+      "wall_primes": [
+       37,
+       61,
+       73,
+       157
+      ],
+      "rate": 0.444
+     }
+    ],
+    "threshold": 0.25
+   },
+   "lifts": [
+    {
+     "p": 37,
+     "t": 30,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 61,
+     "t": 47,
+     "cm_candidates_reducing_here": []
+    },
+    {
+     "p": 73,
+     "t": 12,
+     "cm_candidates_reducing_here": [
+      "-27/16"
+     ]
+    },
+    {
+     "p": 73,
+     "t": 69,
+     "cm_candidates_reducing_here": []
+    }
+   ],
+   "seconds": 7.8
+  }
+ }
+}

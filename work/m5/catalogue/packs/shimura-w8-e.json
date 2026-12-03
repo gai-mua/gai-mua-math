@@ -1,0 +1,177 @@
+{
+ "id": "shimura-w8-e",
+ "version": "1",
+ "source": "plan v11: W8 upgraded — the congruence step proved (cycle products of length ≤ 3 ⇒ diagonal sign congruence), W8a at E-conditional over published inputs; the orthogonal fourfolds W8c calibrated by the trivial representation",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.ShimuraW8E"
+ ],
+ "entries": [
+  {
+   "id": "W8Cyc",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8E.w8a_cycles_pos",
+   "logic": "exists",
+   "goal_template": "∀ i, ¬ amb i → ∃ (t : ℝ) (d0 : Fin 6 → ℝ) (M : Fin 6 → Fin 6 → ℝ) (m : ℕ) (φ : V → Fin 6 → Fin m → ℝ), t ^ 2 < 4 ∧ t ≠ 0 ∧ (∀ i, 0 < d0 i) ∧ (∀ a b, M a b = M b a) ∧ (∀ a, M a a = d0 a * GaiMua.Research.StandardConjectures.TLGram.G4 t a a * d0 a) ∧ (∀ a b, M a b * M b a = (d0 a * GaiMua.Research.StandardConjectures.TLGram.G4 t a b * d0 b) * (d0 b * GaiMua.Research.StandardConjectures.TLGram.G4 t b a * d0 a)) ∧ (∀ a b c, M a b * M b c * M c a = (d0 a * GaiMua.Research.StandardConjectures.TLGram.G4 t a b * d0 b) * (d0 b * GaiMua.Research.StandardConjectures.TLGram.G4 t b c * d0 c) * (d0 c * GaiMua.Research.StandardConjectures.TLGram.G4 t c a * d0 a)) ∧ (∀ y ∈ p i '' S, φ y = 0 → y = 0) ∧ ∀ y ∈ p i '' S, q y y = ∑ k, ∑ i, ∑ j, φ y i k * M i j * φ y j k"
+  },
+  {
+   "id": "W8SO",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8E.w8c_pos",
+   "logic": "exists",
+   "goal_template": "∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8E.IsSOBlock q (p i '' S)"
+  },
+  {
+   "id": "shimura-so24-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the special fibre at p of a Shimura fourfold for G = Res_{F/ℚ} PSO(V) (or GSpin). F is totally real, V has signature (2, 4) at one infinite place and is definite at the others, so the variety is smooth projective of dimension 4 with good reduction at p > 2. At the p-adic place v matched with the noncompact infinite place, V_v is unramified and non-split (case (b) of Xiao–Zhu, Examples §9.4); at the other places above p the factors are compact at ∞. Every π contributing to the middle Tate space is one-dimensional or tempered at v with Satake parameter avoiding e^{±2ε_i} = 1",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "tian-xiao-cycles",
+   "kind": "literature",
+   "conclusion": "W8Cyc",
+   "world_types": [
+    "shimura-quat4-Fp",
+    "w8-quotient-Fp",
+    "fourfold-langlands-Fp"
+   ],
+   "hyp": "hCyc",
+   "binder": "(hCyc : ∀ i, ¬ amb i → ∃ (t : ℝ) (d0 : Fin 6 → ℝ) (M : Fin 6 → Fin 6 → ℝ) (m : ℕ) (φ : V → Fin 6 → Fin m → ℝ), t ^ 2 < 4 ∧ t ≠ 0 ∧ (∀ i, 0 < d0 i) ∧ (∀ a b, M a b = M b a) ∧ (∀ a, M a a = d0 a * GaiMua.Research.StandardConjectures.TLGram.G4 t a a * d0 a) ∧ (∀ a b, M a b * M b a = (d0 a * GaiMua.Research.StandardConjectures.TLGram.G4 t a b * d0 b) * (d0 b * GaiMua.Research.StandardConjectures.TLGram.G4 t b a * d0 a)) ∧ (∀ a b c, M a b * M b c * M c a = (d0 a * GaiMua.Research.StandardConjectures.TLGram.G4 t a b * d0 b) * (d0 b * GaiMua.Research.StandardConjectures.TLGram.G4 t b c * d0 c) * (d0 c * GaiMua.Research.StandardConjectures.TLGram.G4 t c a * d0 a)) ∧ (∀ y ∈ p i '' S, φ y = 0 → y = 0) ∧ ∀ y ∈ p i '' S, q y y = ∑ k, ∑ i, ∑ j, φ y i k * M i j * φ y j k)",
+   "status_of_inputs": "E-conditional",
+   "source": "Tian–Xiao, Duke Math. J. 168 (2019), Thm 1.1(2), 4.3, 4.4 and the computation (4.4.6). On the π-isotypic part (π cuspidal, parallel weight 2, real embedding ι of E_π), when α/β is not a root of unity:\n(1) the algebraic classes are spanned by the six Goren–Oort cycles X_a, so they are the image of C(Sh_K(B'))[π] ⊗ ℝ⁶;\n(2) the matrix M = (Res_a ∘ Gys_b) acts as M ⊗ id on π^{p,K^p}, by prime-to-p Hecke equivariance and Schur, and q = M ⊗ (counting form) in coordinates φ;\n(3) M is real symmetric, being the intersection matrix of real classes;\n(4) every cyclic product of M equals that of d₀ G4(t) d₀, with d₀ = diag(p^{ℓ(a)/2}) and t² = (α + β)²/αβ (Thm 4.3: (−2)^{m₀} p^{(ℓ(a)+ℓ(b))/2}(T_p/p^{g/2})^{m_T} times link morphisms whose cyclic compositions are the identity on the one-dimensional eigenspaces, by (4.4.6)–(4.4.8));\n(5) t is real with t² < 4: Ramanujan for parallel weight 2 (Carayol 1986; Blasius 2006) gives |α| = |β| = √p and t = 2 cos θ; α ≠ β and α ≠ −β (not a root of unity), so t² ≠ 4 and t ≠ 0."
+  },
+  {
+   "id": "hecke-decomp-so24",
+   "kind": "literature",
+   "conclusion": "W8Dec",
+   "world_types": [
+    "shimura-so24-Fp"
+   ],
+   "hyp": "hDec",
+   "binder": "(hDec : (∀ x ∈ S, x = ∑ i, p i x) ∧ (∀ x ∈ S, ∀ i j, i ≠ j → q (p i x) (p j x) = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Matsushima / Kottwitz: H⁴ ⊗ ℝ = ⊕_π, orthogonal; self-adjoint prime-to-p Hecke algebra; the one-dimensional π are amb"
+  },
+  {
+   "id": "one-dim-lift-so24",
+   "kind": "literature",
+   "conclusion": "W8Amb",
+   "world_types": [
+    "shimura-so24-Fp"
+   ],
+   "hyp": "hAmb",
+   "binder": "(hAmb : ∀ x ∈ S, ∀ i, amb i → p i x ≠ 0 → 0 < q (p i x) (p i x))",
+   "status_of_inputs": "E-conditional",
+   "source": "the one-dimensional π give the image of H⁴ of the compact dual (the quadric Q⁴): Chern classes of automorphic bundles, liftable Hodge classes of type (2, 2); Hodge–Riemann on the lift (signature (2, 0) on this part, as on H⁴(Q⁴))"
+  },
+  {
+   "id": "xiao-zhu-so24",
+   "kind": "literature",
+   "conclusion": "W8SO",
+   "world_types": [
+    "shimura-so24-Fp"
+   ],
+   "hyp": "hSO",
+   "binder": "(hSO : ∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8E.IsSOBlock q (p i '' S))",
+   "status_of_inputs": "C",
+   "source": "Xiao–Zhu, Examples Lemma 9.4.2 and Thm 9.4.4 (with Cycles on Shimura varieties via geometric Satake, Thm 1.1.4): on the π-part the two families of basic-locus components (Deligne–Lusztig varieties of Coxeter type) have intersection matrix c·[[4 + y₁y₂, 2(y₁ + y₂)], [2(y₁ + y₂), 4 + y₁y₂]] ⊗ (counting form), y_i = x_i + x_i⁻¹, with c independent of π. Calibration (ShimuraW8E.so24_calibration): at the trivial π, y_i = p^{k_i} + p^{−k_i} > 2, the composite is injective (det = (4 − y₁²)(4 − y₂²) ≠ 0), and its image lies in the one-dimensional part, positive by Hodge–Riemann on the lift; so c > 0. At tempered π (Ramanujan; for π lifting to cuspidal regular algebraic conjugate self-dual representations of GL₄ over a CM field via SU(2, 2) ≅ Spin(2, 4): Caraiani 2012), y_i² < 4 under the genericity condition. Xiao–Zhu is a preprint: external C"
+  },
+  {
+   "id": "w8a-cycles",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8E.w8a_cycles_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "shimura-quat4-Fp",
+    "w8-quotient-Fp",
+    "fourfold-langlands-Fp"
+   ],
+   "conclusion": "HTW8",
+   "premises": [
+    {
+     "prop": "W8Dec",
+     "world": "self"
+    },
+    {
+     "prop": "W8Amb",
+     "world": "self"
+    },
+    {
+     "prop": "W8Cyc",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ShimuraW8E.w8a_cycles_pos q S p amb ({0}).1 ({0}).2 ({1}) ({2})",
+   "binders": [
+    "(ι V : Type)",
+    "[Fintype ι]",
+    "[DecidableEq ι]",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(S : Set V)",
+    "(p : ι → V → V)",
+    "(amb : ι → Prop)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ShimuraW8E.cycle_nonvacuous",
+   "provenance": "ShimuraW8E.lean (cycle_congruence, tlBlock_of_cycles)"
+  },
+  {
+   "id": "w8c",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8E.w8c_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "shimura-so24-Fp"
+   ],
+   "conclusion": "HTW8",
+   "premises": [
+    {
+     "prop": "W8Dec",
+     "world": "self"
+    },
+    {
+     "prop": "W8Amb",
+     "world": "self"
+    },
+    {
+     "prop": "W8SO",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ShimuraW8E.w8c_pos q S p amb ({0}).1 ({0}).2 ({1}) ({2})",
+   "binders": [
+    "(ι V : Type)",
+    "[Fintype ι]",
+    "[DecidableEq ι]",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(S : Set V)",
+    "(p : ι → V → V)",
+    "(amb : ι → Prop)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ShimuraW8E.so24_nonvacuous",
+   "provenance": "ShimuraW8E.lean"
+  }
+ ]
+}

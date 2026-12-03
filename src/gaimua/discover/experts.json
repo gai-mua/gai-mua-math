@@ -1,0 +1,23 @@
+{
+ "about": "The experts of Topos-MoE in GAI-MUA Math 1.0 (Chapter 35; RELEASE-PLAN.md E4, D93), read by discover/moe.py. The routing site is the finite poset of goal classes, ordered by 'is at most as hard as'. A competence region is a down-closed set of classes, a subterminal object of the presheaf topos, checked by the kernel's competence_region judgment (GM-TOP-136); an expert is the open sub-topos of its region (expert_subtopos, GM-TOP-137). A goal's class is decided by trying: a goal that a closer finishes is class 0.",
+ "poset": {"objects": [0, 1, 2], "le": [[0, 0], [1, 1], [2, 2], [0, 1], [1, 2], [0, 2]]},
+ "classes": {
+  "0": "closable: a goal that a closing tactic or a decision procedure finishes",
+  "1": "local: a goal of a proof sketch, solved on its own tactic state",
+  "2": "statement: a whole statement"
+ },
+ "experts": [
+  {"id": "E0", "name": "symbolic portfolio", "region": [0], "cost": 1, "routed": true,
+   "implementation": "the closing tactics and decision procedures of Lean (discover/synth4.closers)"},
+  {"id": "E3", "name": "step hybrid", "region": [0, 1], "cost": 4, "routed": true, "model": "BFS-Prover-V2-7B",
+   "implementation": "BFS-Prover-V2-7B (Apache-2.0) proposing tactics, then Lean's library search and closers, in a best-first search (proposers/hybrid.py, discover/proofsearch.py)"},
+  {"id": "E2", "name": "G-proof", "region": [0, 1, 2], "cost": 16, "routed": true, "model": "Goedel-Prover-V2-8B",
+   "implementation": "Goedel-Prover-V2-8B (Apache-2.0) writing whole proofs, repaired step by step and corrected from the kernel's messages; what stays open is its sketch (discover/synth4.attempt_g)"},
+  {"id": "E1", "name": "premise retrieval", "region": [], "cost": 0, "routed": false,
+   "implementation": "the kernel's premise index (index.premises): context for E2 and E3; it proves nothing"},
+  {"id": "E4", "name": "G-code", "region": [], "cost": 0, "routed": false, "model": "Qwen2.5-Coder-7B-Instruct",
+   "implementation": "Qwen2.5-Coder-7B-Instruct (Apache-2.0) in the meta-layer, writing atoms in the atom DSL behind their gate; not a proof expert"},
+  {"id": "E5", "name": "frontier model (optional)", "region": [0, 1, 2], "cost": 64, "routed": false,
+   "implementation": "the hosted proposer (proposers/hosted.py), off unless a campaign manifest and GAIMUA_HOSTED=1 enable it; not routed by prove in 1.0"}
+ ]
+}

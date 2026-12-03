@@ -1,0 +1,11 @@
+{"must_flag": [
+  {"decl": "AuditFixtures.uses_sorry", "code": "AXIOM-FORBIDDEN"},
+  {"decl": "AuditFixtures.uses_native_decide", "code": "AXIOM-*"},
+  {"decl": "AuditFixtures.uses_own_axiom", "code": "AXIOM-NOT-ADMITTED"},
+  {"decl": "AuditFixtures.convenient", "code": "AXIOM-NOT-ADMITTED"},
+  {"decl": "AuditFixtures.peek", "code": "UNSAFE"},
+  {"decl": "AuditFixtures.slowSpec", "code": "IMPLEMENTED-BY"},
+  {"decl": "AuditFixtures.loopForever", "code": "PARTIAL"},
+  {"decl": "AuditFixtures.externAdd", "code": "EXTERN"},
+  {"decl": "AuditFixtures.countDown", "code": "USES-PARTIAL"}],
+ "must_pass": ["AuditFixtures.clean", "AuditFixtures.clean_propext", "AuditFixtures.fastImpl"]}

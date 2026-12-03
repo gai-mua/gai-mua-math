@@ -1,0 +1,7 @@
+# One kernel standard ([GM-TRE-048]): declarations of the modules of Parts V and VI whose names say they are a
+# kernel operation, each with the layer of Part IV it calls (checked by hygiene H7).
+calls:
+  # Chapter 45: a localization is a covering family of the world's context site, decided by L0 (Context.covers)
+  Localization: L0
+  checkLocalization: L0
+  checkLocalization_sound: L0

@@ -1,0 +1,343 @@
+{
+ "id": "shimura-w8",
+ "version": "1",
+ "source": "plan v10: the Shimura world W8 — special fibres of Shimura fourfolds at inert primes, where the Tate classes are spanned by the basic locus (Tian–Xiao, Xiao–Zhu) and the intersection pairing is the definite-inner-form L² product tensored with a Satake matrix that Ramanujan makes definite (u10)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.ShimuraW8"
+ ],
+ "entries": [
+  {
+   "id": "W8Dec",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.w8a_pos",
+   "logic": "exists",
+   "goal_template": "(∀ x ∈ S, x = ∑ i, p i x) ∧ (∀ x ∈ S, ∀ i j, i ≠ j → q (p i x) (p j x) = 0)"
+  },
+  {
+   "id": "W8Amb",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.w8a_pos",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ S, ∀ i, amb i → p i x ≠ 0 → 0 < q (p i x) (p i x)"
+  },
+  {
+   "id": "W8TL",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.w8a_pos",
+   "logic": "exists",
+   "goal_template": "∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8.IsTLBlock q (p i '' S)"
+  },
+  {
+   "id": "W8U",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.w8b_pos",
+   "logic": "exists",
+   "goal_template": "∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8.IsUBlock q (p i '' S)"
+  },
+  {
+   "id": "HTW8",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.w8a_pos",
+   "logic": "forall",
+   "goal_template": "∀ x ∈ S, x ≠ 0 → 0 < q x x"
+  },
+  {
+   "id": "W8DescD",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.descent_real",
+   "logic": "exists",
+   "goal_template": "0 < dg ∧ (∀ x, q (f x) (f x) = dg * qX x x) ∧ (∀ x, f x = 0 → x = 0) ∧ (∀ x ∈ P, f x ∈ S)"
+  },
+  {
+   "id": "HTW8D",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.descent_real",
+   "logic": "forall",
+   "goal_template": "∀ x ∈ P, x ≠ 0 → 0 < qX x x"
+  },
+  {
+   "id": "shimura-quat4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the special fibre X = Sh_K(B) ⊗ F̄_p of a quaternionic Shimura fourfold. F is totally real of degree 4 and p > 2 is inert in F. B/F is split at every infinite place and ramified at a nonempty even set of finite places, not containing p, so X is smooth projective of dimension 4. K is neat and K_p hyperspecial. For every parallel-weight-2 cuspidal π with π_B^K ≠ 0, the Satake ratio α_π/β_π at p is not a root of unity (density 1 of the inert primes for non-CM π: E33). h^{4,0}(X) = Σ_π dim π_B^K > 0 once a cusp form of level K exists. The Tate classes are not liftable (Tian–Xiao Rem. 1.2(3))",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "kottwitz-u14-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the special fibre of a Kottwitz arithmetic variety for GU(D, ∗) at a prime p inert in E. D is a division algebra of degree 5 over the CM field E with an involution of the second kind, of signature (1, 4) at one infinite place and definite at the others. The variety is smooth projective of dimension 4, with basic locus of dimension 2 and V_μ^{Tate} of dimension 1. Every π contributing to H⁴ is strongly general at p in the sense of Xiao–Zhu Def. 1.4.2",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "w8-quotient-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold Y over F̄_p with a finite surjective map X → Y from a W8a variety X (for instance a quotient by a finite group of Hecke or Galois automorphisms acting freely, or a smooth model of it): pullback multiplies the form by deg > 0 and maps algebraic classes to algebraic classes of X",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "fourfold-langlands-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold Y over F̄_p together with an algebraic correspondence f from Y to a W8a variety X with q_X(f y, f y) = d·q_Y(y, y), d > 0, injective on algebraic classes. This is the Langlands route input: H⁴_prim(Y) realized by a correspondence inside the cohomology of a Shimura special fibre (conjecture level, E36)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "hecke-decomp-quat",
+   "kind": "literature",
+   "conclusion": "W8Dec",
+   "world_types": [
+    "shimura-quat4-Fp",
+    "w8-quotient-Fp",
+    "fourfold-langlands-Fp"
+   ],
+   "hyp": "hDec",
+   "binder": "(hDec : (∀ x ∈ S, x = ∑ i, p i x) ∧ (∀ x ∈ S, ∀ i j, i ≠ j → q (p i x) (p j x) = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Matsushima / Brylinski–Labesse: H⁴(X) ⊗ ℝ = ⊕ over the automorphic representations π of B^× (trivial central character), the parts orthogonal for the cup product. Prime-to-p Hecke correspondences are algebraic and self-adjoint, so the decomposition restricts to the numerical classes ⊗ ℝ: the real eigenspaces of the commutative self-adjoint prime-to-p Hecke algebra. Index set: the one-dimensional χ ∘ Nrd parts (amb) and the cuspidal parts (real embeddings of the coefficient fields)"
+  },
+  {
+   "id": "one-dim-lift-quat",
+   "kind": "literature",
+   "conclusion": "W8Amb",
+   "world_types": [
+    "shimura-quat4-Fp",
+    "w8-quotient-Fp",
+    "fourfold-langlands-Fp"
+   ],
+   "hyp": "hAmb",
+   "binder": "(hAmb : ∀ x ∈ S, ∀ i, amb i → p i x ≠ 0 → 0 < q (p i x) (p i x))",
+   "status_of_inputs": "E-conditional",
+   "source": "the χ ∘ Nrd part of H⁴ is spanned by the products ω_iω_j of the Chern classes of the automorphic line bundles (the cohomology of the compact dual (P¹)⁴), which lift with X to characteristic 0. On the primitive classes the form is positive by Hodge–Riemann on the complex fibre (intersection numbers agree by specialization). All Tate classes of this part are these classes"
+  },
+  {
+   "id": "tian-xiao-tl",
+   "kind": "literature",
+   "conclusion": "W8TL",
+   "world_types": [
+    "shimura-quat4-Fp",
+    "w8-quotient-Fp",
+    "fourfold-langlands-Fp"
+   ],
+   "hyp": "hTL",
+   "binder": "(hTL : ∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8.IsTLBlock q (p i '' S))",
+   "status_of_inputs": "C",
+   "source": "for cuspidal π (real embedding ι of E_π): Tian–Xiao, Duke Math. J. 168 (2019), Thm 1.1(2), 4.4(2'): when α/β is not a root of unity, the π-part of the Tate classes over every finite extension is spanned by the six Goren–Oort cycles X_a (a ∈ B_2), each an iterated P¹-bundle over the Shimura set Sh_K(B') of the definite form. So the algebraic classes are exactly this span and their coordinates live in C(Sh_K(B'))[π_B'] ⊗ ℝ⁶. Strong multiplicity one and the prime-to-p equivariance of the link morphisms make each Res_a ∘ Gys_b a scalar c_ab on this space; c_ab is real and symmetric because the intersection matrix of the actual cycles is. By Thm 4.3(3) and the computation (4.4.6), every cycle product of (p^{−ℓ(a)/2} c_ab p^{−ℓ(b)/2}) equals that of the TL Gram G₂(t), t² = (α + β)²/αβ. In particular c_ab² = G_ab² and the signs form a coboundary, so the matrix is D G₂(t) D (engine: non-coboundary patterns change the signature, P71). Ramanujan for parallel weight 2 (Carayol 1986; Blasius 2006) gives t² = 4cos²θ < 4 when α ≠ β. The extraction of D G₂(t) D from Thm 4.3 is the session's: status C"
+  },
+  {
+   "id": "hecke-decomp-u14",
+   "kind": "literature",
+   "conclusion": "W8Dec",
+   "world_types": [
+    "kottwitz-u14-Fp"
+   ],
+   "hyp": "hDec",
+   "binder": "(hDec : (∀ x ∈ S, x = ∑ i, p i x) ∧ (∀ x ∈ S, ∀ i j, i ≠ j → q (p i x) (p j x) = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Kottwitz (Invent. Math. 108 (1992)): H⁴ ⊗ ℝ = ⊕_π over the automorphic π of GU(D, ∗), orthogonal; self-adjoint prime-to-p Hecke algebra; the one-dimensional π are amb"
+  },
+  {
+   "id": "one-dim-lift-u14",
+   "kind": "literature",
+   "conclusion": "W8Amb",
+   "world_types": [
+    "kottwitz-u14-Fp"
+   ],
+   "hyp": "hAmb",
+   "binder": "(hAmb : ∀ x ∈ S, ∀ i, amb i → p i x ≠ 0 → 0 < q (p i x) (p i x))",
+   "status_of_inputs": "E-conditional",
+   "source": "the one-dimensional π contribute the powers of the Hodge class (the compact dual P⁴), liftable; Hodge–Riemann on the lift"
+  },
+  {
+   "id": "xiao-zhu-u14",
+   "kind": "literature",
+   "conclusion": "W8U",
+   "world_types": [
+    "kottwitz-u14-Fp"
+   ],
+   "hyp": "hU",
+   "binder": "(hU : ∀ i, ¬ amb i → GaiMua.Research.StandardConjectures.ShimuraW8.IsUBlock q (p i '' S))",
+   "status_of_inputs": "C",
+   "source": "Xiao–Zhu, Cycles on Shimura varieties via geometric Satake, Thm 1.1.4(3) (Kottwitz arithmetic varieties, strongly general Satake parameters): the π-part of the Tate classes is spanned by the 2-dimensional components X_g of the basic locus (Deligne–Lusztig surfaces of GU₅(F_p)), parametrized by the Shimura set of the definite unitary group. The intersection X_g · X_g' is the Hecke operator h of Thm 9.3.5 (Examples §9.3), which acts on π by h(σ) = p⁶ (y₁ − 2)(y₂ − 2), y_i = x_i + x_i⁻¹ (engine: closed form 75/75 against the transcribed formula; the r = 1 case reproduces the Hodge index theorem for Picard modular surfaces). Ramanujan for the base change to GL₅ (Caraiani, Duke Math. J. 161 (2012)) gives |x_i| = 1, so y_i ∈ [−2, 2), and strong generality excludes y_i = 2; hence h(σ) > 0 (ShimuraW8.unitary_sign, r = 2). The block form is h(σ)·(counting form). Xiao–Zhu is a preprint: external C"
+  },
+  {
+   "id": "descent-quotient",
+   "kind": "literature",
+   "conclusion": "W8DescD",
+   "world_types": [
+    "w8-quotient-Fp"
+   ],
+   "hyp": "hDD",
+   "binder": "(hDD : 0 < dg ∧ (∀ x, q (f x) (f x) = dg * qX x x) ∧ (∀ x, f x = 0 → x = 0) ∧ (∀ x ∈ P, f x ∈ S))",
+   "status_of_inputs": "E-conditional",
+   "source": "π : X → Y finite surjective, f = π^*: π_*π^* = deg π gives q_X(π^*y, π^*y) = deg π · q_Y(y, y). f is injective and maps algebraic classes to algebraic classes"
+  },
+  {
+   "id": "langlands-realization",
+   "kind": "literature",
+   "conclusion": "W8DescD",
+   "world_types": [
+    "fourfold-langlands-Fp"
+   ],
+   "hyp": "hDD",
+   "binder": "(hDD : 0 < dg ∧ (∀ x, q (f x) (f x) = dg * qX x x) ∧ (∀ x, f x = 0 → x = 0) ∧ (∀ x ∈ P, f x ∈ S))",
+   "status_of_inputs": "conjecture",
+   "source": "the Langlands route: an algebraic correspondence realizing H⁴_prim(Y) inside the cohomology of a Shimura special fibre with a scaled form. Over F̄_p this needs automorphy of H⁴(Y) (not known for irregular Hodge numbers such as those of sextic fourfolds) and an algebraic correspondence (a Tate-type statement)"
+  },
+  {
+   "id": "w8a",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.w8a_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "shimura-quat4-Fp",
+    "w8-quotient-Fp",
+    "fourfold-langlands-Fp"
+   ],
+   "conclusion": "HTW8",
+   "premises": [
+    {
+     "prop": "W8Dec",
+     "world": "self"
+    },
+    {
+     "prop": "W8Amb",
+     "world": "self"
+    },
+    {
+     "prop": "W8TL",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ShimuraW8.w8a_pos q S p amb ({0}).1 ({0}).2 ({1}) ({2})",
+   "binders": [
+    "(ι V : Type)",
+    "[Fintype ι]",
+    "[DecidableEq ι]",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(S : Set V)",
+    "(p : ι → V → V)",
+    "(amb : ι → Prop)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ShimuraW8.w8a_nonvacuous",
+   "provenance": "ShimuraW8.lean, TLGram.lean"
+  },
+  {
+   "id": "w8b",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.w8b_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "kottwitz-u14-Fp"
+   ],
+   "conclusion": "HTW8",
+   "premises": [
+    {
+     "prop": "W8Dec",
+     "world": "self"
+    },
+    {
+     "prop": "W8Amb",
+     "world": "self"
+    },
+    {
+     "prop": "W8U",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ShimuraW8.w8b_pos q S p amb ({0}).1 ({0}).2 ({1}) ({2})",
+   "binders": [
+    "(ι V : Type)",
+    "[Fintype ι]",
+    "[DecidableEq ι]",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(S : Set V)",
+    "(p : ι → V → V)",
+    "(amb : ι → Prop)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ShimuraW8.w8_nonvacuous",
+   "provenance": "ShimuraW8.lean"
+  },
+  {
+   "id": "w8-descent",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ShimuraW8.descent_real",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "w8-quotient-Fp",
+    "fourfold-langlands-Fp"
+   ],
+   "conclusion": "HTW8D",
+   "premises": [
+    {
+     "prop": "HTW8",
+     "world": "self"
+    },
+    {
+     "prop": "W8DescD",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ShimuraW8.descent_real qX q f dg ({1}).1 ({1}).2.1 ({1}).2.2.1 P S ({1}).2.2.2 ({0})",
+   "binders": [
+    "(ι V : Type)",
+    "[Fintype ι]",
+    "[DecidableEq ι]",
+    "[AddCommGroup V]",
+    "[Module ℝ V]",
+    "(q : LinearMap.BilinForm ℝ V)",
+    "(S : Set V)",
+    "(p : ι → V → V)",
+    "(amb : ι → Prop)",
+    "(VX : Type)",
+    "[AddCommGroup VX]",
+    "[Module ℝ VX]",
+    "(qX : LinearMap.BilinForm ℝ VX)",
+    "(f : VX →ₗ[ℝ] V)",
+    "(dg : ℝ)",
+    "(P : Set VX)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ShimuraW8.w8_nonvacuous",
+   "provenance": "ShimuraW8.lean (descent over ℝ)"
+  }
+ ]
+}

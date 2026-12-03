@@ -1,0 +1,116 @@
+{
+ "id": "B10-map",
+ "fn": "t3_map",
+ "success": true,
+ "seconds": 0.0,
+ "criterion": "the leaf map of both walls",
+ "record": {
+  "arithmetic_wall": [
+   {
+    "family": "D6",
+    "walls": 3,
+    "unit_root": 3,
+    "newton_hodge_pieces": [
+     [
+      1,
+      3,
+      1
+     ]
+    ],
+    "cm_candidates": [],
+    "walls_with_cm_candidate": 0
+   },
+   {
+    "family": "H2",
+    "walls": 27,
+    "unit_root": 25,
+    "newton_hodge_pieces": [
+     [
+      1,
+      3,
+      1
+     ],
+     [
+      5
+     ]
+    ],
+    "cm_candidates": [
+     "-4",
+     "-1/4",
+     "-1"
+    ],
+    "walls_with_cm_candidate": 19
+   },
+   {
+    "family": "H4",
+    "walls": 1,
+    "unit_root": 1,
+    "newton_hodge_pieces": [
+     [
+      1,
+      3,
+      1
+     ]
+    ],
+    "cm_candidates": [
+     "1/16"
+    ],
+    "walls_with_cm_candidate": 1
+   },
+   {
+    "family": "H8",
+    "walls": 0,
+    "unit_root": 0,
+    "newton_hodge_pieces": [],
+    "cm_candidates": [],
+    "walls_with_cm_candidate": 0
+   },
+   {
+    "family": "H10",
+    "walls": 0,
+    "unit_root": 0,
+    "newton_hodge_pieces": [],
+    "cm_candidates": [],
+    "walls_with_cm_candidate": 0
+   },
+   {
+    "family": "H12",
+    "walls": 4,
+    "unit_root": 3,
+    "newton_hodge_pieces": [
+     [
+      1,
+      3,
+      1
+     ],
+     [
+      5
+     ]
+    ],
+    "cm_candidates": [
+     "-27/16"
+    ],
+    "walls_with_cm_candidate": 1
+   }
+  ],
+  "geometric_wall_symmetry": {
+   "K3[2] type": "so(4,21)",
+   "Kum2 (Verbitsky component)": "so(4,5)",
+   "cubic fourfold": "A1",
+   "Dwork sextic fourfold": "A1"
+  },
+  "channels_that_acted": {
+   "mukai-isometry": [
+    "GM fourfold over C"
+   ],
+   "compact-gram": [
+    "supersingular E×E (codim 1)"
+   ],
+   "llv-block": [
+    "K3[2]-type fourfold (middle cohomology)"
+   ]
+  },
+  "wall_points_decided_by_new_channels": false,
+  "reading": "no wall point of the Dwork families is decided by the new channels; the leaf map records the Newton–Hodge pieces, the CM-lift candidates and the applicability certificates"
+ }
+}

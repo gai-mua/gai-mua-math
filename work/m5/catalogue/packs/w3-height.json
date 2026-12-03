@@ -1,0 +1,537 @@
+{
+ "id": "w3-height",
+ "version": "1",
+ "source": "plan v6.2 W3*: the mixed Leray–height world — fourfolds fibred in rationally chain connected threefolds; positivity from Néron–Tate heights on the Mordell–Weil group of the algebraic representative of the generic fibre (source u8)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.HeightWorld"
+ ],
+ "entries": [
+  {
+   "id": "Inter",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "logic": "exists",
+   "goal_template": "0 < a ∧ d ≠ 0"
+  },
+  {
+   "id": "OrthDec",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "logic": "exists",
+   "goal_template": "Nonempty (((GaiMua.Research.StandardConjectures.HeightWorld.gram2 a d 0).prod QW).IsometryEquiv QV)"
+  },
+  {
+   "id": "OrthDecP",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.pencil_A4_chain",
+   "logic": "exists",
+   "goal_template": "Nonempty (((GaiMua.Research.StandardConjectures.HeightWorld.gram2 d 0 (-d)).prod QW).IsometryEquiv QV)"
+  },
+  {
+   "id": "InterP",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.pencil_A4_chain",
+   "logic": "exists",
+   "goal_template": "0 < d"
+  },
+  {
+   "id": "AJInj",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "logic": "exists",
+   "goal_template": "Function.Injective AJ"
+  },
+  {
+   "id": "HgtData",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "logic": "exists",
+   "goal_template": "0 < c ∧ (∀ (n : ℕ) Q, Hgt (n • Q) = (n : ℝ) ^ 2 * Hgt Q) ∧ (∀ (n : ℕ) x, ℓ (n • x) = n * ℓ x) ∧ ∀ x, |((QW x : ℚ) : ℝ) - c * Hgt (AJ x) - ℓ x| ≤ C"
+  },
+  {
+   "id": "PolLocus",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "logic": "exists",
+   "goal_template": "IsClopen U ∧ s₀ ∈ U"
+  },
+  {
+   "id": "LangNeron",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "logic": "exists",
+   "goal_template": "η ∈ U → ∀ Q, Q ≠ 0 → 0 < Hgt Q"
+  },
+  {
+   "id": "Ancona",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "logic": "exists",
+   "goal_template": "sigNeg QN = 1 ∧ QP.radical = ⊥ ∧ Nonempty ((QN.prod QP).IsometryEquiv QV)"
+  },
+  {
+   "id": "BlowDown",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.pencil_A4_chain",
+   "logic": "exists",
+   "goal_template": "sigNeg QN₀ = 0 ∧ sigNeg QE = 1 ∧ QP₀.radical = ⊥ ∧ Nonempty (((QN₀.prod QP₀).prod QE).IsometryEquiv (QN.prod QP))"
+  },
+  {
+   "id": "HT4F",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "logic": "forall",
+   "goal_template": "QP.PosDef"
+  },
+  {
+   "id": "HT4P",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.pencil_A4_chain",
+   "logic": "forall",
+   "goal_template": "QP₀.PosDef"
+  },
+  {
+   "id": "fibred4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold X over F̄_p with ρ(X) = 2, a morphism f : X → P¹ whose general fibre Y is a smooth Fano threefold with b₂(Y) = 1, whose singular fibres have one node each with nonzero vanishing cycle (irreducible, factorial), H² of X spanned by the fibre F and an f-ample H; h^{4,0}(X) = 0, h^{3,1}(X) and the Tate corank unbounded",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "bideg4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a general smooth hypersurface of bidegree (a, d), a ≥ 1, 2 ≤ d ≤ 4, in P¹ × P⁴ over F̄_p, p ≠ 2 (fibres: degree-d threefolds; N = 5a(d−1)⁴ nodal fibres; b₄ = 2 + N − 2b₃, engine gate)",
+   "lifecycle": "active",
+   "is_a": [
+    "fibred4-Fp"
+   ]
+  },
+  {
+   "id": "pencil4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold X over F̄_p with b₂(X) = 1 and a Lefschetz pencil in |m h| whose members are Fano threefolds (Fano index > m), with smooth base surface B of degree d = m² h⁴",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "cubic4-pencil-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth cubic fourfold over F̄_p, p ≠ 2, with the Lefschetz pencil in |2h| (SGA 7 XVII 2.5.2): fibres (2,3) complete intersection Fano threefolds",
+   "lifecycle": "active",
+   "is_a": [
+    "pencil4-Fp"
+   ]
+  },
+  {
+   "id": "quartic4-pencil-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth quartic fourfold over F̄_p admitting a Lefschetz pencil in |h| (h^{3,1} = 21; fibres quartic Fano threefolds)",
+   "lifecycle": "active",
+   "is_a": [
+    "pencil4-Fp"
+   ]
+  },
+  {
+   "id": "trivial-lattice-bideg",
+   "kind": "literature",
+   "conclusion": "Inter",
+   "world_types": [
+    "fibred4-Fp"
+   ],
+   "hyp": "hInt",
+   "binder": "(hInt : 0 < a ∧ d ≠ 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "intersection numbers on X ⊂ P¹ × P⁴ of bidegree (a, d): H₂⁴ = a, F·H₂³ = d, F² = 0 (Fulton, Ex. 8.4.x; engine worldalg.bidegree); for the general fibred type: a = H⁴ > 0, d = F·H³ = deg Y"
+  },
+  {
+   "id": "orth-decomposition",
+   "kind": "literature",
+   "conclusion": "OrthDec",
+   "world_types": [
+    "fibred4-Fp"
+   ],
+   "hyp": "hOD",
+   "binder": "(hOD : Nonempty (((GaiMua.Research.StandardConjectures.HeightWorld.gram2 a d 0).prod QW).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "the trivial lattice T = span{H², F·H} is nondegenerate (det = −d² ≠ 0), so Z²_num = T ⊕ T^⊥ orthogonally (Mathlib LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate); W := T^⊥"
+  },
+  {
+   "id": "orth-decomposition-P",
+   "kind": "literature",
+   "conclusion": "OrthDecP",
+   "world_types": [
+    "pencil4-Fp"
+   ],
+   "hyp": "hODP",
+   "binder": "(hODP : Nonempty (((GaiMua.Research.StandardConjectures.HeightWorld.gram2 d 0 (-d)).prod QW).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "on X̃ = Bl_B X: T = span{h², hE}, Gram diag(d, −d) (h³E = 0, h²E² = −d, E|_E = O(−1)); nondegenerate; Z²_num(X̃) = T ⊕ T^⊥"
+  },
+  {
+   "id": "trivial-lattice-P",
+   "kind": "literature",
+   "conclusion": "InterP",
+   "world_types": [
+    "pencil4-Fp"
+   ],
+   "hyp": "hIP",
+   "binder": "(hIP : 0 < d)",
+   "status_of_inputs": "E-conditional",
+   "source": "d = deg B = m² h⁴ > 0"
+  },
+  {
+   "id": "aj-on-W",
+   "kind": "literature",
+   "conclusion": "AJGen",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp"
+   ],
+   "hyp": "hAJG",
+   "binder": "(hAJG : ∀ x, AJ x = 0 → gen x = 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "for x ∈ W = T^⊥: Z_η·H|_Y = x·F·H = 0, so Z_η ≡ 0 numerically, hence homologically (H²(Y) = ℚH and H⁴(Y) = ℚH²: Lefschetz, SGA 2 XII), hence algebraically trivial in CH²(Y_η̄)_ℚ (Bloch–Srinivas, Amer. J. Math. 105 (1983), Thm 1, Y rationally chain connected by Kollár–Miyaoka–Mori; characteristic p with alterations: ACMV, arXiv:2007.07180); the Abel–Jacobi map is injective on CH²_alg(Y_η̄)_ℚ (Bloch–Srinivas Thm 1; Murre, J. reine angew. Math. 1985), Galois-equivariant into Ab²(K) ⊗ ℚ"
+  },
+  {
+   "id": "localization",
+   "kind": "literature",
+   "conclusion": "Loc",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp"
+   ],
+   "hyp": "hLoc",
+   "binder": "(hLoc : ∀ x, gen x = 0 → x ∈ vert)",
+   "status_of_inputs": "E-conditional",
+   "source": "a codimension-2 cycle on X with trivial generic fibre in CH²(Y_η)_ℚ is rationally equivalent to one supported on finitely many fibres (Fulton, Prop 1.8); every singular fibre has one node with nonzero vanishing cycle, hence is factorial with Cl ⊗ ℚ = ℚH (type hypothesis), so the vertical classes lie in T"
+  },
+  {
+   "id": "t-cap-tperp",
+   "kind": "literature",
+   "conclusion": "TcapW",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp"
+   ],
+   "hyp": "hTW",
+   "binder": "(hTW : ∀ x ∈ vert, x = 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "vert ⊆ T and x ∈ W = T^⊥, T nondegenerate ⇒ x ∈ T ∩ T^⊥ = 0"
+  },
+  {
+   "id": "AJGen",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.aj_injective_of",
+   "logic": "exists",
+   "goal_template": "∀ x, AJ x = 0 → gen x = 0"
+  },
+  {
+   "id": "Loc",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.aj_injective_of",
+   "logic": "exists",
+   "goal_template": "∀ x, gen x = 0 → x ∈ vert"
+  },
+  {
+   "id": "TcapW",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.aj_injective_of",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ vert, x = 0"
+  },
+  {
+   "id": "aj-injective",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.aj_injective_of",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fibred4-Fp",
+    "pencil4-Fp"
+   ],
+   "conclusion": "AJInj",
+   "premises": [
+    {
+     "prop": "AJGen",
+     "world": "self"
+    },
+    {
+     "prop": "Loc",
+     "world": "self"
+    },
+    {
+     "prop": "TcapW",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.HeightWorld.aj_injective_of AJ gen vert ({0}) ({1}) ({2})",
+   "binders": [
+    "(G : Type)",
+    "[AddCommGroup G]",
+    "(gen : W → G)",
+    "(vert : Set W)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.HeightWorld.fibration_nonvacuous",
+   "provenance": "HeightWorld.aj_injective_of (L-1)"
+  },
+  {
+   "id": "height-identity",
+   "kind": "literature",
+   "conclusion": "HgtData",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp"
+   ],
+   "hyp": "hHg",
+   "binder": "(hHg : 0 < c ∧ (∀ (n : ℕ) Q, Hgt (n • Q) = (n : ℝ) ^ 2 * Hgt Q) ∧ (∀ (n : ℕ) x, ℓ (n • x) = n * ℓ x) ∧ ∀ x, |((QW x : ℚ) : ℝ) - c * Hgt (AJ x) - ℓ x| ≤ C)",
+   "status_of_inputs": "C",
+   "source": "L-2. (a) For x ∈ W the cycle Z extending Z_η is admissible: its restriction to every fibre is numerically trivial (smooth fibres by specialization; nodal fibres are factorial with Cl ⊗ ℚ = ℚH and x·F·H = 0), so x² = deg Z² is the function-field height ⟨Z_η, Z_η⟩, independent of the admissible extension (S. Zhang, Gross–Schoen cycles and dualising sheaves, Invent. Math. 179 (2010), §2.1, valid over every constant field; the same computation as N. Li, arXiv:2609.27916v1, (9.2)). (b) For algebraically trivial Z_η = Γ_*(D), D a degree-0 divisor on a curve, this height is the Néron–Tate height of the Abel–Jacobi point for the symmetric homomorphism ε of the cup product (Künnemann's argument, Amer. J. Math. 118 (1996), carried to function fields with the Faltings–Hriljac formula for curves over k(t), valid in every characteristic); quadratic part ĥ_ε, linear part ℓ, bounded C = 0; sign calibrated by the cubic plane (8/3). Status C: step (b) is the session's transport of Künnemann's number-field theorem, to be written"
+  },
+  {
+   "id": "polarization-locus",
+   "kind": "literature",
+   "conclusion": "PolLocus",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp"
+   ],
+   "hyp": "hPL",
+   "binder": "(hPL : IsClopen U ∧ s₀ ∈ U)",
+   "status_of_inputs": "E-conditional",
+   "source": "L-3. S = Spec W(k) ∪ (the smooth locus U ⊂ P¹), connected; ε symmetric on the relative algebraic representative (ACMV, A functorial approach to regular homomorphisms, Algebraic Geometry 10 (2023)); the polarization locus of a symmetric homomorphism of abelian schemes is open (EGA III 4.7.1) and closed (Mumford, Abelian varieties §16, index theorem, χ(L) locally constant); s₀ = a characteristic-0 point: Fano threefolds lift to W(k) (Kawakami–Tanaka, arXiv:2404.04764, 2503.10236), and there ε is the Clemens–Griffiths polarization of the intermediate Jacobian (Clemens–Griffiths, Ann. of Math. 95 (1972); h^{3,0} = 0)"
+  },
+  {
+   "id": "lang-neron",
+   "kind": "literature",
+   "conclusion": "LangNeron",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp"
+   ],
+   "hyp": "hLN",
+   "binder": "(hLN : η ∈ U → ∀ Q, Q ≠ 0 → 0 < Hgt Q)",
+   "status_of_inputs": "E-conditional",
+   "source": "if ε_η is a polarization, the Néron–Tate height ĥ_ε is positive definite on Ab²(K)/trace ⊗ ℚ (Lang–Néron, Amer. J. Math. 81 (1959); Lang, Fundamentals, Ch. 5, Prop 5.4 and Ch. 6)"
+  },
+  {
+   "id": "ancona-decomposition",
+   "kind": "literature",
+   "conclusion": "Ancona",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp"
+   ],
+   "hyp": "hAnc",
+   "binder": "(hAnc : sigNeg QN = 1 ∧ QP.radical = ⊥ ∧ Nonempty ((QN.prod QP).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "Z²_num = L·Z¹ ⊕ Z²_prim (EndWorldFormal.numerical_lefschetz2); sigNeg(L·Z¹) = ρ₁ − 1 = 1 by Hodge index for divisors D ↦ D²L² (Kleiman, Dix exposés 1968; HodgeIndexSig.sigNeg_eq_pred); Z²_prim nondegenerate (numerical classes); Ancona, Standard conjectures for abelian fourfolds, Prop 3.15"
+  },
+  {
+   "id": "blow-down-pencil",
+   "kind": "literature",
+   "conclusion": "BlowDown",
+   "world_types": [
+    "pencil4-Fp"
+   ],
+   "hyp": "hBD",
+   "binder": "(hBD : sigNeg QN₀ = 0 ∧ sigNeg QE = 1 ∧ QP₀.radical = ⊥ ∧ Nonempty (((QN₀.prod QP₀).prod QE).IsometryEquiv (QN.prod QP)))",
+   "status_of_inputs": "E-conditional",
+   "source": "X̃ = Bl_B X: Z²(X̃) ≅ Z²(X) ⊕ NS(B) with the form −Q_B (Manin 1968; Fulton Prop 6.7), sigNeg(−Q_B) = 1 (HodgeIndexSig.sigNeg_neg_eq_one), ρ₁(X) = 1 so sigNeg(L·Z¹(X)) = 0, ρ₁(X̃) = 2"
+  },
+  {
+   "id": "fibred-A4",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fibred4-Fp"
+   ],
+   "conclusion": "HT4F",
+   "premises": [
+    {
+     "prop": "Inter",
+     "world": "self"
+    },
+    {
+     "prop": "OrthDec",
+     "world": "self"
+    },
+    {
+     "prop": "AJInj",
+     "world": "self"
+    },
+    {
+     "prop": "HgtData",
+     "world": "self"
+    },
+    {
+     "prop": "PolLocus",
+     "world": "self"
+    },
+    {
+     "prop": "LangNeron",
+     "world": "self"
+    },
+    {
+     "prop": "Ancona",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.HeightWorld.fibred_A4_chain QV QW QN QP a d ({0}) ({1}) AJ ({2}) Hgt c ℓ C ({3}) U η s₀ ({4}) ({5}) ({6})",
+   "binders": [
+    "(V W N P M S : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "[FiniteDimensional ℚ V]",
+    "[AddCommGroup W]",
+    "[Module ℚ W]",
+    "[FiniteDimensional ℚ W]",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup M]",
+    "[Module ℚ M]",
+    "[TopologicalSpace S]",
+    "[PreconnectedSpace S]",
+    "(QV : QuadraticForm ℚ V)",
+    "(QW : QuadraticForm ℚ W)",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(a d : ℚ)",
+    "(AJ : W →ₗ[ℚ] M)",
+    "(Hgt : M → ℝ)",
+    "(c : ℝ)",
+    "(ℓ : W → ℝ)",
+    "(C : ℝ)",
+    "(U : Set S)",
+    "(η s₀ : S)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.HeightWorld.fibration_nonvacuous",
+   "provenance": "HeightWorld.lean (tate_limit, clopen_all, height_posDef, bidegree_T, fibration_A4)"
+  },
+  {
+   "id": "pencil-A4",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.HeightWorld.pencil_A4_chain",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "pencil4-Fp"
+   ],
+   "conclusion": "HT4P",
+   "premises": [
+    {
+     "prop": "InterP",
+     "world": "self"
+    },
+    {
+     "prop": "OrthDecP",
+     "world": "self"
+    },
+    {
+     "prop": "AJInj",
+     "world": "self"
+    },
+    {
+     "prop": "HgtData",
+     "world": "self"
+    },
+    {
+     "prop": "PolLocus",
+     "world": "self"
+    },
+    {
+     "prop": "LangNeron",
+     "world": "self"
+    },
+    {
+     "prop": "Ancona",
+     "world": "self"
+    },
+    {
+     "prop": "BlowDown",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.HeightWorld.pencil_A4_chain QV QW QN QP d ({0}) ({1}) AJ ({2}) Hgt c ℓ C ({3}) U η s₀ ({4}) ({5}) ({6}) QN₀ QP₀ QE ({7})",
+   "binders": [
+    "(V W N P M S : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "[FiniteDimensional ℚ V]",
+    "[AddCommGroup W]",
+    "[Module ℚ W]",
+    "[FiniteDimensional ℚ W]",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup M]",
+    "[Module ℚ M]",
+    "[TopologicalSpace S]",
+    "[PreconnectedSpace S]",
+    "(QV : QuadraticForm ℚ V)",
+    "(QW : QuadraticForm ℚ W)",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(a d : ℚ)",
+    "(AJ : W →ₗ[ℚ] M)",
+    "(Hgt : M → ℝ)",
+    "(c : ℝ)",
+    "(ℓ : W → ℝ)",
+    "(C : ℝ)",
+    "(U : Set S)",
+    "(η s₀ : S)",
+    "(N₀ P₀ E : Type)",
+    "[AddCommGroup N₀]",
+    "[Module ℚ N₀]",
+    "[FiniteDimensional ℚ N₀]",
+    "[AddCommGroup P₀]",
+    "[Module ℚ P₀]",
+    "[FiniteDimensional ℚ P₀]",
+    "[AddCommGroup E]",
+    "[Module ℚ E]",
+    "[FiniteDimensional ℚ E]",
+    "(QN₀ : QuadraticForm ℚ N₀)",
+    "(QP₀ : QuadraticForm ℚ P₀)",
+    "(QE : QuadraticForm ℚ E)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.HeightWorld.fibration_nonvacuous",
+   "provenance": "HeightWorld.lean (pencil_T, fibration_A4) + EndWorldFormal.blowdown_HS"
+  }
+ ]
+}

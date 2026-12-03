@@ -1,0 +1,34 @@
+{
+ "id": "refinements-l3-geo",
+ "version": "1",
+ "source": "TNCA + L3 refinement by obstruction (U1, U2)",
+ "status": "proposed",
+ "lean_modules": [],
+ "entries": [
+  {
+   "id": "geo-fourfold∖(K3n-char0 ∪ HK4-lagrangian ∪ abelian4)",
+   "kind": "world-type",
+   "definition": "",
+   "note": "geo-fourfold outside every supplier",
+   "is_a": [
+    "geo-fourfold"
+   ]
+  },
+  {
+   "id": "C-AlgBridge-geo-fourfold-residual",
+   "kind": "literature",
+   "conclusion": "AlgBridge",
+   "world_types": [
+    "geo-fourfold∖(K3n-char0 ∪ HK4-lagrangian ∪ abelian4)"
+   ],
+   "hyp": "hB",
+   "binder": "(hB : χ ∘ₗ φ = LinearMap.id ∧ κ ∘ₗ ψ = LinearMap.id ∧ M.alg χ ∧ M.alg κ)",
+   "status_of_inputs": "conjecture",
+   "source": "engine conjecture (U2): AlgBridge holds on every world of type geo-fourfold outside K3n-char0, HK4-lagrangian, abelian4",
+   "falsifier": "a world of type geo-fourfold∖(K3n-char0 ∪ HK4-lagrangian ∪ abelian4) where AlgBridge fails",
+   "value": "closes B2T on geo-fourfold∖(K3n-char0 ∪ HK4-lagrangian ∪ abelian4); with the pieces K3n-char0, HK4-lagrangian, abelian4 the whole of geo-fourfold",
+   "lifted": false,
+   "deciders": []
+  }
+ ]
+}

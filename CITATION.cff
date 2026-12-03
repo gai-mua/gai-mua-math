@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use GAI-MUA Math 1.0, please cite this software record and the paper."
+title: "GAI-MUA Math 1.0 (Topos-MoE): the engine"
+abstract: "A verification-first engine for recursive mathematical discovery: a Lean 4 kernel, kernel-gated proof experts, recorded runs and reproduction scripts."
+version: "1.0.0"
+date-released: "2026-12-02"
+license: "Apache-2.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24745089"
+    description: "Zenodo record of the software"
+repository-code: "https://github.com/gai-mua/gai-mua-math"
+url: "https://grothendiecklab.com/gai-mua/"
+authors:
+  - family-names: Liu
+    given-names: Vincent
+    orcid: "https://orcid.org/0009-0000-8718-222X"
+    affiliation: "WiseMotif.ai"
+references:
+  - type: software
+    title: "GAI-MUA: The Engineering Specification, version 1.0.0"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.24745109"
+  - type: article
+    title: "GAI-MUA Math: A Topos-Native Engine for Recursive Mathematical Discovery"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.24745118"

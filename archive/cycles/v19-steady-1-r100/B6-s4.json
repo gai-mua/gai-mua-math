@@ -1,0 +1,720 @@
+{
+ "id": "B6-s4",
+ "fn": "s4_v4",
+ "success": true,
+ "seconds": 2306.5,
+ "criterion": "six masked theorems, cache off; pass only 6/6",
+ "record": {
+  "file": "RSLTheory",
+  "targets": [
+   "wall_m1p2",
+   "bit_by_hasse",
+   "bit_nonvacuous",
+   "leg_neg_one",
+   "ogus_hasse",
+   "binary_nonvacuous"
+  ],
+  "proved": [
+   "bit_nonvacuous",
+   "leg_neg_one",
+   "binary_nonvacuous"
+  ],
+  "count": "3/6",
+  "timeline": [
+   {
+    "round": 0,
+    "step": "build masked modules",
+    "seconds": 4.7,
+    "ok": true
+   },
+   {
+    "round": 0,
+    "step": "kernel pool start",
+    "seconds": 27.0
+   },
+   {
+    "round": 0,
+    "step": "phase G",
+    "seconds": 726.4,
+    "targets": 4,
+    "kernel_calls": 1036
+   },
+   {
+    "round": 0,
+    "step": "phase S",
+    "seconds": 334.6,
+    "targets": 4
+   },
+   {
+    "round": 1,
+    "step": "build masked modules",
+    "seconds": 4.1,
+    "ok": true
+   },
+   {
+    "round": 1,
+    "step": "kernel pool start",
+    "seconds": 27.1
+   },
+   {
+    "round": 1,
+    "step": "phase G",
+    "seconds": 811.8,
+    "targets": 3,
+    "kernel_calls": 942
+   },
+   {
+    "round": 1,
+    "step": "phase S",
+    "seconds": 351.7,
+    "targets": 3
+   }
+  ],
+  "results": {
+   "wall_m1p2": {
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "facts 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have hf2 := GaiMua.Research.StandardConjectures.SpinorTate.pos_of_local_squares_rat _ _ hD.1 N hD.2",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  hD.left\nhas type\n  a * c - b ^ 2 ≠ 0\nof sort `Prop` but is expected to have type\n  ℕ\nof sort `Type` in the application\n  pos_of_local_squares_rat ?m.364 ?m.365 hD.left"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "facts 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have hf2 := GaiMua.Research.StandardConjectures.SpinorTate.pos_of_local_squares_rat (a * c - b ^ 2) hD.1 N hD.2",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  hD.right\nhas type\n  ∀ (p : ℕ), N < p → Nat.Prime p → IsSquare ↑(localInt ((a * c - b ^ 2) * κ₂))\nbut is expected to have type\n  ∀ (ℓ : ℕ), N < ℓ → Nat.Prime ℓ → IsSquare ↑(localInt (a * c - b ^ 2))\nin the application\n  pos_of_local_squares_rat (a * c - b ^ 2"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "9",
+         "text": "exact Or.inr h'",
+         "kind": "Failed",
+         "errors": "Type mismatch\n  Or.inr h'\nhas type\n  ?m.464 ∨ v = 0\nbut is expected to have type\n  False"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have hf2 := GaiMua.Research.StandardConjectures.SpinorTate.pos_of_local_squares_rat _ _ hD.1 _ hD.2",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  hD.left\nhas type\n  a * c - b ^ 2 ≠ 0\nof sort `Prop` but is expected to have type\n  ℕ\nof sort `Type` in the application\n  pos_of_local_squares_rat ?m.364 ?m.365 hD.left"
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "binary_pd_of_det_pos",
+       "pos_of_local_squares_rat",
+       "sign_by_square_class",
+       "flatChart_sumElim_comp_symm"
+      ],
+      "facts": [
+       "have hf1 := GaiMua.Research.StandardConjectures.SpinorTate.sign_by_square_class _ _ hL.1 hκ₁ _ hL.2"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 0,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [
+        "rest"
+       ],
+       [
+        "rest"
+       ]
+      ]
+     },
+     {
+      "how": "G-proof v4",
+      "round": 1,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "facts 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have hf2 := GaiMua.Research.StandardConjectures.SpinorTate.pos_of_local_squares_rat _ _ hD.1 N hD.2",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  hD.left\nhas type\n  a * c - b ^ 2 ≠ 0\nof sort `Prop` but is expected to have type\n  ℕ\nof sort `Type` in the application\n  pos_of_local_squares_rat ?m.364 ?m.365 hD.left"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "facts 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have hf2 := GaiMua.Research.StandardConjectures.SpinorTate.pos_of_local_squares_rat (a * c - b ^ 2) hD.1 N hD.2",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  hD.right\nhas type\n  ∀ (p : ℕ), N < p → Nat.Prime p → IsSquare ↑(localInt ((a * c - b ^ 2) * κ₂))\nbut is expected to have type\n  ∀ (ℓ : ℕ), N < ℓ → Nat.Prime ℓ → IsSquare ↑(localInt (a * c - b ^ 2))\nin the application\n  pos_of_local_squares_rat (a * c - b ^ 2"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest",
+         "rest",
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "34",
+         "text": "cases h₆ with\n| inl h₇ =>\n  have h₈ : z ≠ 0 := h₇\n  have h₉ : 0 < ℓv * z ^ 2 + (a * u ^ 2 + 2 * b * u * v + c * v ^ 2) := by\n    have h₁₀ : 0 < ℓv * z ^ 2 := by\n      have h₁₁ : ℓv ≠ 0 := hL.1\n      have h₁₂ : 0 < z ^ 2 := by\n        by_contra h₁₃\n        have h₁₄ : z ^ 2 ≤ 0 := by linarith\n        ",
+         "kind": "Failed",
+         "errors": "Unknown identifier `ℓ` Alternative `inr` has not been provided"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "1",
+         "text": "have hf2 := GaiMua.Research.StandardConjectures.SpinorTate.pos_of_local_squares_rat _ _ hD.1 N hD.2",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  hD.left\nhas type\n  a * c - b ^ 2 ≠ 0\nof sort `Prop` but is expected to have type\n  ℕ\nof sort `Type` in the application\n  pos_of_local_squares_rat ?m.364 ?m.365 hD.left"
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "binary_pd_of_det_pos",
+       "pos_of_local_squares_rat",
+       "sign_by_square_class",
+       "flatChart_sumElim_comp_symm"
+      ],
+      "facts": [
+       "have hf1 := GaiMua.Research.StandardConjectures.SpinorTate.sign_by_square_class _ _ hL.1 hκ₁ _ hL.2"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 1,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [
+        "rest"
+       ],
+       [
+        "rest"
+       ]
+      ]
+     }
+    ]
+   },
+   "bit_by_hasse": {
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "facts 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "30",
+         "text": "simp_all [Finset.prod_const, Finset.card_univ, GaiMua.Attack.hilbert, Int.mul_emod, Int.add_emod, Int.emod_emod]\n<;>",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "facts 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "12",
+         "text": "have hf13 := GaiMua.Base.Hilbert.hilbert_mul_left 2 (by decide) a₁ a₂ 1",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  a₁\nhas type\n  ℤ\nof sort `Type` but is expected to have type\n  ?m.140 ≠ 0\nof sort `Prop` in the application\n  hilbert_mul_left 2 ?m.139 a₁ numerals are data in Lean, but the expected type is a proposition\n  ?m.142 ≠ 0 : Prop"
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [],
+        "first_error": {},
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "bit_iff_complement_neg",
+       "ahc_of_tate_hr",
+       "cor95",
+       "ancona_rank2"
+      ],
+      "facts": [
+       "have hf1 := GaiMua.Base.Hilbert.product_formula h₁ h₂ g₁₂",
+       "have hf2 := GaiMua.Base.Hilbert.product_formula h₁ h₃ g₁₃",
+       "have hf3 := GaiMua.Base.Hilbert.product_formula h₂ h₃ g₂₃",
+       "have hf4 := GaiMua.Base.Hilbert.hilbert_two _ _ h₁ h₂",
+       "have hf5 := GaiMua.Base.Hilbert.hilbert_two _ _ h₁ h₃",
+       "have hf6 := GaiMua.Base.Hilbert.hilbert_two _ _ h₂ h₁",
+       "have hf7 := GaiMua.Base.Hilbert.signs_two h₁ h₂",
+       "have hf8 := GaiMua.Base.Hilbert.signs_two h₁ h₃"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 0,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [],
+       [
+        "rest"
+       ]
+      ]
+     },
+     {
+      "how": "G-proof v4",
+      "round": 1,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "facts 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "41",
+         "text": "calc\n  _ = ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) := rfl\n  _ = 1 := by\n    have h₃₄ : ∏ p ∈ S, (GaiMua.Attack.hilbert a₁ a₂ p * GaiMua.Attack.hilbert a₁ a₃ p * GaiMua.Attack.hilbert a₂ a₃ p) = 1 := by\n      have h₃₅ : ∏ p ∈ S, (GaiMua",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "facts 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "14",
+         "text": "have hf15 := GaiMua.Base.Hilbert.odd_self 3",
+         "kind": "Failed",
+         "errors": "numerals are data in Lean, but the expected type is a proposition\n  Nat.Prime ?m.143 : Prop"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "2",
+         "text": "rw [RSLTheory.bit_by_hasse a₁ a₂ a₃ h₁ h₂ h₃ (by positivity) S g₁₂ g₁₃ g₂₃]\n<;> aesop",
+         "kind": "Failed",
+         "errors": "Unknown identifier `RSLTheory.bit_by_hasse`"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "16",
+         "text": "simp_all [Finset.prod_eq_zero_iff, Finset.prod_eq_one_iff, Finset.prod_eq_zero_iff, Finset.prod_eq_one_iff, Finset.prod_eq_zero_iff, Finset.prod_eq_one_iff, Finset.prod_eq_zero_iff, Finset.prod_eq_one_iff]\n<;>",
+         "kind": "Rejection",
+         "errors": ""
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "bit_iff_complement_neg",
+       "ahc_of_tate_hr",
+       "cor95",
+       "ancona_rank2"
+      ],
+      "facts": [
+       "have hf1 := GaiMua.Base.Hilbert.product_formula h₁ h₂ g₁₂",
+       "have hf2 := GaiMua.Base.Hilbert.product_formula h₁ h₃ g₁₃",
+       "have hf3 := GaiMua.Base.Hilbert.product_formula h₂ h₃ g₂₃",
+       "have hf4 := GaiMua.Base.Hilbert.hilbert_two _ _ h₁ h₂",
+       "have hf5 := GaiMua.Base.Hilbert.hilbert_two _ _ h₁ h₃",
+       "have hf6 := GaiMua.Base.Hilbert.hilbert_two _ _ h₂ h₁",
+       "have hf7 := GaiMua.Base.Hilbert.signs_two h₁ h₂",
+       "have hf8 := GaiMua.Base.Hilbert.signs_two h₁ h₃"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 1,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [
+        "rest"
+       ],
+       [
+        "rest"
+       ]
+      ]
+     }
+    ]
+   },
+   "bit_nonvacuous": {
+    "proved": true,
+    "tried": [],
+    "by": "cache",
+    "proof": "by decide",
+    "round": 0
+   },
+   "leg_neg_one": {
+    "proved": true,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "direct 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "18",
+         "text": "rw [← ZMod.eq_iff_modEq_nat]\n<;> simp [legendreSym, ZMod.pow_card_sub_one_eq_one, ZMod.natCast_zmod_eq_zero_iff_dvd]\n<;> norm_num\n<;> cases p with\n| zero => contradiction\n| succ p =>\n  cases p with\n  | zero => contradiction\n  | succ p =>\n    simp_all [Nat.succ_eq_add_one, Nat.div_eq_of_lt, Nat.add_a",
+         "kind": "Failed",
+         "errors": "Unknown constant `ZMod.eq_iff_modEq_nat`"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "0",
+         "text": "have h := legendreSym.at_neg_one p hp hp2",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  p\nhas type\n  ℕ\nof sort `Type` but is expected to have type\n  ?m.32 ≠ 2\nof sort `Prop` in the application\n  legendreSym.at_neg_one p"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "3",
+         "text": "rw [legendreSym.eq_pow]\n<;> simp [hp2, Int.emod_eq_of_lt]\n<;> norm_num\n<;> ring_nf\n<;> norm_num\n<;> cases' p with p\n<;> simp_all [Nat.Prime, Nat.succ_eq_add_one]\n<;> norm_num\n<;> ring_nf\n<;> norm_num\n<;> omega",
+         "kind": "Failed",
+         "errors": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(legendreSym ?p ?a)\nin the target expression\n  legendreSym p (-1) = (-1) ^ (p / 2)\n\ncase refine_1\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nthis : Fact (Nat.Prime p)\n⊢ legendreSym p (-1) = (-1) ^ (p / 2)"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "3",
+         "text": "rw [legendreSym.eq_pow]\n<;> simp [hp2, Int.emod_eq_of_lt]\n<;> norm_num\n<;> ring_nf\n<;> norm_num\n<;> cases' p with p\n<;> simp_all [Nat.Prime, Nat.succ_eq_add_one]\n<;> norm_num\n<;> ring_nf\n<;> norm_num\n<;> omega",
+         "kind": "Failed",
+         "errors": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(legendreSym ?p ?a)\nin the target expression\n  legendreSym p (-1) = (-1) ^ (p / 2)\n\ncase refine_1\np : ℕ\nhp : Fact (Nat.Prime p)\nhp2 : p ≠ 2\nthis : Fact (Nat.Prime p)\n⊢ legendreSym p (-1) = (-1) ^ (p / 2)"
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "odd_of_ne_two",
+       "legendre_eq",
+       "adj_unit",
+       "lattice_modp"
+      ],
+      "facts": []
+     },
+     {
+      "how": "phase S",
+      "round": 0,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [
+        "rest"
+       ],
+       [
+        "rest"
+       ]
+      ]
+     }
+    ],
+    "by": "cache",
+    "proof": "by\n  intro p hp hp2\n  have h1 : p % 2 = 1 := by\n    have h2 := hp.out.eq_two_or_odd\n    cases h2 with\n    | inl h2 =>\n      exfalso\n      apply hp2\n      linarith\n    | inr h2 =>\n      omega\n  have h2 : (p : ℕ) / 2 = (p - 1) / 2 := by\n    have h3 : p % 2 = 1 := h1\n    have h4 : (p : ℕ) / 2 = (p - 1) / 2 := by\n      have h5 : p % 2 = 1 := h3\n      have h6 : p ≥ 2 := hp.out.two_le\n      have h7 : (p : ℕ) / 2 = (p - 1) / 2 := by\n        omega\n      exact h7\n    exact h4\n  have h3 : legendreSym p (-1) = (-1 : ℤ) ^ (p / 2) := by\n    rw [legendreSym.at_neg_one]\n    apply ZMod.χ₄_eq_neg_one_pow <;> assumption\n    exact hp2\n  exact h3",
+    "round": 1
+   },
+   "ogus_hasse": {
+    "proved": false,
+    "tried": [
+     {
+      "how": "G-proof v4",
+      "round": 0,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "facts 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "7",
+         "text": "simp [GaiMua.Base.Hilbert.hilbert_mul_left, hp.2.ne_zero, hp.2.ne_zero]\n<;> ring_nf\n<;> simp_all [Int.emod_eq_emod_iff_emod_sub_eq_zero]\n<;> norm_num\n<;> omega",
+         "kind": "Failed",
+         "errors": "Invalid projection: Index `2` is invalid for this structure; the only valid index is 1\n\nNote: The expression\n  hp\nhas type `Fact (Nat.Prime p)` which has only 1 field Invalid projection: Index `2` is invalid for this structure; the only valid index is 1\n\nNote: The expression\n  hp\nhas type `Fact (Nat"
+        },
+        "renamed": [
+         [
+          "GaiMua.Attack.hilbert_mul_left",
+          "GaiMua.Base.Hilbert.hilbert_mul_left"
+         ]
+        ]
+       },
+       {
+        "sample": "facts 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "3",
+         "text": "have hf4 := GaiMua.Base.Hilbert.two_odd _ hp hp2",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  hp\nhas type\n  Fact (Nat.Prime p)\nbut is expected to have type\n  ?m.87 ≠ 2\nin the application\n  two_odd ?m.88 hp"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "4",
+         "text": "rw [show GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = 1 by\n  have h₅₁ : ¬(p : ℤ) ∣ u₁ := h₁\n  have h₅₂ : ¬(p : ℤ) ∣ u₂ := h₂\n  have h₅₃ : ¬(p : ℤ) ∣ u₃ := h₃\n  have h₅₄ : ¬IsSquare (((-u₂ * u₃ : ℤ)) : ZMod p) := hns\n  have h₅",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       },
+       {
+        "sample": "correction 0",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "15",
+         "text": "omega",
+         "kind": "Failed",
+         "errors": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
+        },
+        "renamed": [
+         [
+          "ZMod.isSquare_iff_exists_sq",
+          "isSquare_iff_exists_sq"
+         ]
+        ]
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "ogus_bridge",
+       "ogus_bridge_ab",
+       "unit_disc_square",
+       "IsOrderTwo.scaledDisc_eq"
+      ],
+      "facts": [
+       "have hf1 := GaiMua.Base.Hilbert.legendre_eq _ hp2 _ h₁",
+       "have hf2 := GaiMua.Base.Hilbert.legendre_eq _ hp2 _ h₂",
+       "have hf3 := GaiMua.Base.Hilbert.legendre_eq _ hp2 _ h₃"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 0,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [
+        "rest"
+       ],
+       [
+        "rest"
+       ]
+      ]
+     },
+     {
+      "how": "G-proof v4",
+      "round": 1,
+      "proved": false,
+      "tried": [
+       {
+        "sample": "facts 0",
+        "outcome": "open",
+        "subgoals": [],
+        "first_error": {},
+        "renamed": []
+       },
+       {
+        "sample": "facts 1",
+        "outcome": "open",
+        "subgoals": [
+         "rest",
+         "rest",
+         "rest",
+         "rest"
+        ],
+        "first_error": {
+         "step": "21",
+         "text": "have h₁₄ := GaiMua.Base.Hilbert.legendre_eq _ hp2 _ u₁",
+         "kind": "Failed",
+         "errors": "Application type mismatch: The argument\n  u₁\nhas type\n  ℤ\nof sort `Type` but is expected to have type\n  ¬↑p ∣ ?m.159\nof sort `Prop` in the application\n  legendre_eq p hp2 ?m.159 u₁"
+        },
+        "renamed": []
+       },
+       {
+        "sample": "direct 2",
+        "outcome": "open",
+        "subgoals": [
+         "rest"
+        ],
+        "first_error": {
+         "step": "4",
+         "text": "rw [show GaiMua.Attack.hilbert u₁ (p * u₂) p * GaiMua.Attack.hilbert u₁ (p * u₃) p * GaiMua.Attack.hilbert (p * u₂) (p * u₃) p = 1 by\n  have h₅₁ : ¬(p : ℤ) ∣ u₁ := h₁\n  have h₅₂ : ¬(p : ℤ) ∣ u₂ := h₂\n  have h₅₃ : ¬(p : ℤ) ∣ u₃ := h₃\n  have h₅₄ : ¬IsSquare (((-u₂ * u₃ : ℤ)) : ZMod p) := hns\n  have h₅",
+         "kind": "Failed",
+         "errors": ""
+        },
+        "renamed": []
+       }
+      ],
+      "premises": 24,
+      "examples": [
+       "ogus_bridge",
+       "ogus_bridge_ab",
+       "unit_disc_square",
+       "IsOrderTwo.scaledDisc_eq"
+      ],
+      "facts": [
+       "have hf1 := GaiMua.Base.Hilbert.legendre_eq _ hp2 _ h₁",
+       "have hf2 := GaiMua.Base.Hilbert.legendre_eq _ hp2 _ h₂",
+       "have hf3 := GaiMua.Base.Hilbert.legendre_eq _ hp2 _ h₃"
+      ]
+     },
+     {
+      "how": "phase S",
+      "round": 1,
+      "repairs": 3,
+      "proved": false,
+      "left": [
+       [],
+       [
+        "rest"
+       ]
+      ]
+     }
+    ]
+   },
+   "binary_nonvacuous": {
+    "proved": true,
+    "tried": [],
+    "by": "cache",
+    "proof": "by\n  intro\n  rintro x (hx | hx) <;> nlinarith [sq_pos_of_ne_zero hx]",
+    "round": 0
+   }
+  },
+  "examples_dropped_by_guard": 7,
+  "cache_used": true
+ }
+}

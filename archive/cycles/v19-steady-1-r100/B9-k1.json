@@ -1,0 +1,72 @@
+{
+ "id": "B9-k1",
+ "fn": "t3_k1",
+ "success": true,
+ "seconds": 0.2,
+ "criterion": "the spinor-class law on all six families",
+ "record": {
+  "families": {
+   "D6": {
+    "sqclass(P(1))|const-up-to-p(eps=-1)": true,
+    "sqclass(P(1))|value(eps=-1)": [
+     6
+    ],
+    "sqclass(P(-1))|const-up-to-p(eps=1)": true,
+    "sqclass(P(-1))|value(eps=1)": [
+     -2
+    ]
+   },
+   "H2": {
+    "sqclass(P(1))|const-up-to-p(eps=-1)": true,
+    "sqclass(P(1))|value(eps=-1)": [
+     2
+    ],
+    "sqclass(P(-1))|const-up-to-p(eps=1)": true,
+    "sqclass(P(-1))|value(eps=1)": [
+     -2
+    ]
+   },
+   "H4": {
+    "sqclass(P(1))|const-up-to-p(eps=-1)": true,
+    "sqclass(P(1))|value(eps=-1)": [
+     1
+    ],
+    "sqclass(P(-1))|const-up-to-p(eps=1)": true,
+    "sqclass(P(-1))|value(eps=1)": [
+     -2
+    ]
+   },
+   "H8": {
+    "sqclass(P(1))|const-up-to-p(eps=-1)": true,
+    "sqclass(P(1))|value(eps=-1)": [
+     1
+    ],
+    "sqclass(P(-1))|const-up-to-p(eps=1)": true,
+    "sqclass(P(-1))|value(eps=1)": [
+     -2
+    ]
+   },
+   "H10": {
+    "sqclass(P(1))|const-up-to-p(eps=-1)": true,
+    "sqclass(P(1))|value(eps=-1)": [
+     2
+    ],
+    "sqclass(P(-1))|const-up-to-p(eps=1)": true,
+    "sqclass(P(-1))|value(eps=1)": [
+     -2
+    ]
+   },
+   "H12": {
+    "sqclass(P(1))|const-up-to-p(eps=-1)": true,
+    "sqclass(P(1))|value(eps=-1)": [
+     3
+    ],
+    "sqclass(P(-1))|const-up-to-p(eps=1)": true,
+    "sqclass(P(-1))|value(eps=1)": [
+     -2
+    ]
+   }
+  },
+  "reading": "a family-constant spinor class of P(±1) (v14 law) on every family: the condition for the SO(3, 2) monodromy to lift to GSp(4) (R3 reading)"
+ }
+}

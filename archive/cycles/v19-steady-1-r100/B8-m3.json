@@ -1,0 +1,114 @@
+{
+ "id": "B8-m3",
+ "fn": "m3_inferred",
+ "success": true,
+ "seconds": 48.0,
+ "criterion": "inferred programs grounded on every family, held out p > 43",
+ "record": {
+  "families": {
+   "D6": {
+    "program": "sqf(mul(liftform.bh_data(family)['dV'], det(liftform.invariant_forms(liftform.w_companion(member))[0])))",
+    "alternatives": 88,
+    "train": 120,
+    "held_out": [
+     266,
+     266
+    ],
+    "walls": 11,
+    "d(A)>0 at walls": 11,
+    "values_enumerated": 271939,
+    "seconds": 7.1
+   },
+   "H2": {
+    "program": "sqf(mul(liftform.bh_data(family)['dV'], det(liftform.invariant_forms(liftform.w_companion(member))[0])))",
+    "alternatives": 70,
+    "train": 120,
+    "held_out": [
+     461,
+     461
+    ],
+    "walls": 58,
+    "d(A)>0 at walls": 58,
+    "values_enumerated": 411489,
+    "seconds": 9.0
+   },
+   "H4": {
+    "program": "sqf(det(liftform.invariant_forms(liftform.w_companion(member))[0]))",
+    "alternatives": 619,
+    "train": 120,
+    "held_out": [
+     180,
+     180
+    ],
+    "walls": 5,
+    "d(A)>0 at walls": 5,
+    "values_enumerated": 260587,
+    "seconds": 12.3
+   },
+   "H8": {
+    "program": "sqf(det(liftform.invariant_forms(liftform.w_companion(member))[0]))",
+    "alternatives": 605,
+    "train": 54,
+    "held_out": [
+     70,
+     70
+    ],
+    "walls": 1,
+    "d(A)>0 at walls": 1,
+    "values_enumerated": 227026,
+    "seconds": 7.6
+   },
+   "H10": {
+    "program": "sqf(mul(liftform.bh_data(family)['dV'], det(liftform.invariant_forms(liftform.w_companion(member))[0])))",
+    "alternatives": 90,
+    "train": 77,
+    "held_out": [
+     128,
+     128
+    ],
+    "walls": 0,
+    "d(A)>0 at walls": 0,
+    "values_enumerated": 228937,
+    "seconds": 5.0
+   },
+   "H12": {
+    "program": "sqf(mul(liftform.bh_data(family)['dV'], det(liftform.invariant_forms(liftform.w_companion(member))[0])))",
+    "alternatives": 66,
+    "train": 44,
+    "held_out": [
+     126,
+     126
+    ],
+    "walls": 6,
+    "d(A)>0 at walls": 6,
+    "values_enumerated": 216664,
+    "seconds": 6.2
+   }
+  },
+  "functions_in_pool": [
+   "latmodels.LI_primes",
+   "latmodels.alpha_poly",
+   "latmodels.companion",
+   "latmodels.cyclotomic",
+   "liftform.bh_data",
+   "liftform.invariant_forms",
+   "liftform.sqf",
+   "liftform.w_companion",
+   "liftform.w_poly"
+  ],
+  "masked_composites": [
+   "bh_lattice",
+   "check_generic",
+   "constrained",
+   "dA_class",
+   "det_N",
+   "hasse_of_form",
+   "invariant_form",
+   "kappa",
+   "models",
+   "shape",
+   "splits"
+  ],
+  "grounding": "RankOneTate.rank_one_tate (kernel theorem): square class det_B·P(1)P(−1) of the Tate line"
+ }
+}

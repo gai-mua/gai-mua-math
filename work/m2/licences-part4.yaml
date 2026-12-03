@@ -1,0 +1,421 @@
+# Licence rules of Part IV (Chapters 28-37), transcribed from the frozen clauses: every move a clause refuses
+# outright (never: true) or admits only with named obligations discharged (requires). The codes are the
+# identifiers of each chapter's failure family. Clauses whose decision is a computation (the context site, the
+# nucleus, the obstruction head, the logic head, holonomy, site change, the advantage) are judged by their modules.
+
+rules:
+  # ---------------------------------------------------------------- Chapter 28
+  - {id: KRN-001.forced-order-transposed, test: T-KRN-001, clauses: [GM-TOP-003], code: F-KRN-ORDER-VIOLATED, never: true,
+     statement: two layers are not reordered where the output of one appears in the input type of the other}
+  - {id: KRN-007.l3-as-cartesian, test: T-KRN-007, clauses: [GM-TOP-205], code: F-KRN-RESTRICTION-UNDECLARED, never: true,
+     statement: L3 is not presented as commuting with restriction}
+  - {id: KRN-007.noncartesian-layer, test: T-KRN-007, clauses: [GM-TOP-205], code: F-KRN-RESTRICTION-UNDECLARED,
+     requires: [restriction-relation-declared, defect-measure-reported],
+     statement: a layer that is not cartesian is registered only with its relation to restriction declared and the quantity it measures in place of cartesianness}
+  - {id: KRN-008.certificate-in-loss, test: T-KRN-008, clauses: [GM-TOP-206], code: F-KRN-CHANNELS-MIXED, never: true,
+     statement: a certificate is not routed into a primary loss}
+  - {id: KRN-008.runtime-check-disabled, test: T-KRN-008, clauses: [GM-TOP-206], code: F-KRN-CHANNELS-MIXED, never: true,
+     statement: the runtime check of a layer's operational invariant is not disabled, for any caller}
+  - {id: KRN-002.module-registration, test: T-KRN-002, clauses: [GM-TOP-004], code: F-KRN-DEGENERATION-ABSENT,
+     requires: [degeneration-condition, degeneration-proof-or-open-obligation],
+     statement: a kernel module is registered only with its degeneration condition and the proof or the open obligation}
+  - {id: KRN-003.end-to-end-specialisation, test: T-KRN-003, clauses: [GM-TOP-005], code: F-KRN-END-TO-END-CLAIMED, never: true,
+     statement: end-to-end specialisation of the tower is not claimed}
+  - {id: KRN-004.single-degeneration-path, test: T-KRN-004, clauses: [GM-TOP-006], code: F-KRN-SINGLE-PATH, never: true,
+     statement: no single degeneration path or switch is presented for the tower}
+  - {id: KRN-005.structure-elided, test: T-KRN-005, clauses: [GM-TOP-007], code: F-KRN-STRUCTURE-ELIDED, never: true,
+     statement: two kernel results whose structure-carrying inputs differ are not identified}
+  - {id: KRN-006.reported-number, test: T-KRN-006, clauses: [GM-TOP-008], code: F-KRN-NUMBER-UNQUALIFIED,
+     requires: [invariance-class-or-resource-budget],
+     statement: a number is reported by the kernel only with an invariance class or a resource budget}
+  # ---------------------------------------------------------------- Chapter 29
+  - {id: CTX-003.linear-coverage, test: T-CTX-003, clauses: [GM-TOP-011], code: F-CTX-LINEAR-COVERAGE, never: true,
+     statement: coverage is not constructed as a span or join of linear subspaces}
+  - {id: CTX-004.sufficiency-across-refinement, test: T-CTX-004, clauses: [GM-TOP-012], code: F-CTX-SUFFICIENCY-CACHED, never: true,
+     statement: a sufficiency verdict is not carried across a refinement; it is recomputed}
+  - {id: CTX-005.relative-as-minimal, test: T-CTX-005, clauses: [GM-TOP-013], code: F-CTX-RELATIVE-AS-MINIMAL, never: true,
+     statement: a relative maximum-coverage result is not named a minimal sufficient cover}
+  - {id: CTX-006.approximate-selection, test: T-CTX-006, clauses: [GM-TOP-014], code: F-CTX-RATIO-ABSENT,
+     requires: [approximation-ratio],
+     statement: an approximate cover selection is reported only with its approximation ratio}
+  - {id: CTX-006.exact-selection, test: T-CTX-006, clauses: [GM-TOP-014], code: F-CTX-RATIO-ABSENT,
+     requires: [exactness-bound],
+     statement: an exact cover selection is reported only with the bound within which exactness holds}
+  - {id: CTX-013.msc-status, test: T-CTX-013, clauses: [GM-TOP-208], code: F-CTX-MSC-UNWITNESSED,
+     requires: [exact-cover-witness, existence-witness, uniqueness-witness],
+     statement: MSC status is granted only by a verifier holding the exact-cover, existence and uniqueness witnesses}
+  - {id: CTX-013.routing-audit-msc, test: T-CTX-013, clauses: [GM-TOP-208], code: F-CTX-MSC-UNWITNESSED, never: true,
+     statement: the executable routine does not emit MSC status; it returns UNDETERMINED}
+  - {id: CTX-013.greedy-injectivity-guarantee, test: T-CTX-013, clauses: [GM-TOP-208], code: F-CTX-MSC-UNWITNESSED, never: true,
+     statement: a greedy selection carries no guarantee covering the injectivity condition of sufficiency}
+  - {id: CTX-007.cache-by-cover, test: T-CTX-007, clauses: [GM-TOP-015], code: F-CTX-CACHE-BY-COVER, never: true,
+     statement: a cover cache does not key on the cover, the nerve or the section buffer alone; it keys on the transition}
+  - {id: CTX-008.levels-by-values, test: T-CTX-008, clauses: [GM-TOP-016], code: F-CTX-LEVEL-BY-VALUES, never: true,
+     statement: two levels of a context tower are not identified by their value buffers}
+  - {id: CTX-009.cross-level-identification, test: T-CTX-009, clauses: [GM-TOP-017], code: F-CTX-LEVEL-BY-VALUES,
+     requires: [identification-supplied-by-tower],
+     statement: a cross-level identification is used only where the tower supplies it}
+  - {id: CTX-010.router-inverted, test: T-CTX-010, clauses: [GM-TOP-018], code: F-CTX-ROUTER-INVERTED, never: true,
+     statement: the one-way router between the context site and the standard arrangement is not applied in reverse}
+  # ---------------------------------------------------------------- Chapter 30
+  - {id: SHF-001.composite-parameterised, test: T-SHF-001, clauses: [GM-TOP-020], code: F-SHF-COMPOSITE-PARAMETERISED, never: true,
+     statement: the restriction along a composite inclusion is not parameterised separately, nor are the presheaf identities enforced by a loss term}
+  - {id: SHF-003.rank-within-phase, test: T-SHF-003, clauses: [GM-TOP-022], code: F-SHF-RANK-QUERY-DEPENDENT, never: true,
+     statement: the active edge rank does not depend on the query and restriction tensors are not reallocated within a phase}
+  - {id: SHF-004.qr-retraction, test: T-SHF-004, clauses: [GM-TOP-023], code: F-SHF-QR-RETRACTION, never: true,
+     statement: a thin QR factorisation is not used as an optimiser retraction}
+  - {id: SHF-005.identity-ablation, test: T-SHF-005, clauses: [GM-TOP-024], code: F-SHF-IDENTITY-ABLATION, never: true,
+     statement: no ablation sets the restriction maps to the identity}
+  - {id: SHF-006.fixture-as-containment, test: T-SHF-006, clauses: [GM-TOP-025], code: F-SHF-FIXTURE-AS-CONTAINMENT, never: true,
+     statement: the constant-sheaf fixture is not reported as an internal parameter value or as evidence that a residual-stream architecture is contained}
+  - {id: SHF-007.consistency-in-objective, test: T-SHF-007, clauses: [GM-TOP-026], code: F-SHF-CONSISTENCY-IN-LOSS, never: true,
+     statement: the sheaf-consistency quantity does not appear as an additive term in a training objective}
+  - {id: SHF-008.contrastive-anti-collapse, test: T-SHF-008, clauses: [GM-TOP-027], code: F-SHF-ESTIMATOR-UNDECLARED,
+     requires: [estimator-bias, estimator-range, zero-configuration],
+     statement: an anti-collapse argument on a contrastive estimator is admitted only with the estimator's bias, range and zero configuration declared}
+  - {id: SHF-008.inherit-exact-mi, test: T-SHF-008, clauses: [GM-TOP-027], code: F-SHF-ESTIMATOR-UNDECLARED, never: true,
+     statement: a contrastive anti-collapse argument does not inherit a conclusion established for exact mutual information}
+  - {id: SHF-009.schema-from-trained, test: T-SHF-009, clauses: [GM-TOP-028], code: F-SHF-SCHEMA-INFERRED, never: true,
+     statement: a weight schema is not inferred from trained matrices; it is frozen with the site record before training}
+  - {id: SHF-010.audit-per-query, test: T-SHF-010, clauses: [GM-TOP-029], code: F-SHF-AUDIT-PER-QUERY, never: true,
+     statement: the strictness audit is not run per query; it is run at commit time}
+  - {id: SHF-011.graded-across-schemata, test: T-SHF-011, clauses: [GM-TOP-030], code: F-SHF-GRADED-ACROSS-SCHEMATA, never: true,
+     statement: a graded observable is not compared across schemata}
+  - {id: SHF-012.tolerance-resolved, test: T-SHF-012, clauses: [GM-TOP-031], code: F-SHF-TOLERANCE-RESOLVED, never: true,
+     statement: a strictness verdict within the declared tolerance of the rank boundary is not resolved in either direction}
+  - {id: SHF-013.transport-materialised, test: T-SHF-013, clauses: [GM-TOP-032], code: F-SHF-TRANSPORT-MATERIALISED, never: true,
+     statement: the composite overlap transport is not materialised; it is applied as a restriction followed by an adjoint inclusion}
+  - {id: SHF-014.coend-claimed, test: T-SHF-014, clauses: [GM-TOP-033], code: F-SHF-COEND-CLAIMED, never: true,
+     statement: a weighted attention operator is not described as a coend or as a partition of unity}
+  - {id: SHF-014.transported-coend, test: T-SHF-014, clauses: [GM-TOP-033], code: F-SHF-COEND-CLAIMED,
+     requires: [functorial-diagram, composition-relations-checked],
+     statement: a transported coend claim is admitted only with a functorial diagram and its checked composition relations}
+  - {id: SHF-015.numerical-specialisation, test: T-SHF-015, clauses: [GM-TOP-034], code: F-SHF-SPECIALISATION-UNHEDGED,
+     requires: [specialisation-hypothesis-1, specialisation-hypothesis-2, specialisation-hypothesis-3, mask-hypothesis],
+     statement: the numerical specialisation of a descent-attention head is reported only with its four hypotheses}
+  - {id: SHF-015.sublayer-equality, test: T-SHF-015, clauses: [GM-TOP-034], code: F-SHF-SPECIALISATION-UNHEDGED, never: true,
+     statement: the specialisation is not reported as equality of a complete sublayer or as subsumption of a transformer}
+  - {id: SHF-016.histogram-as-certificate, test: T-SHF-016, clauses: [GM-TOP-035], code: F-SHF-SYMBOL-BY-SIZE, never: true,
+     statement: a residual histogram is not admitted in place of an almost-descent certificate}
+  - {id: SHF-016.almost-descent-head, test: T-SHF-016, clauses: [GM-TOP-035], code: F-SHF-SYMBOL-BY-SIZE,
+     requires: [ring-with-presented-idempotency, defect-module-with-symbols, factorisation-certificate-per-symbol, declared-comparison],
+     statement: a head claims almost-descent only with the ring, the defect module, a factorisation certificate per symbol and the declared comparison}
+  - {id: SHF-017.certificate-as-gluing, test: T-SHF-017, clauses: [GM-TOP-036], code: F-SHF-CERTIFICATE-AS-GLUING, never: true,
+     statement: an almost-descent certificate is not read as establishing that the head glues}
+  - {id: SHF-018.second-ring, test: T-SHF-018, clauses: [GM-TOP-037], code: F-SHF-SECOND-RING, never: true,
+     statement: a head does not declare a coefficient ring other than the one declared at L0}
+  - {id: SHF-019.withdrawn-metric, test: T-SHF-019, clauses: [GM-TOP-038], code: F-SHF-WITHDRAWN-METRIC, never: true,
+     statement: the withdrawn relative metric is not reported}
+  - {id: SHF-019.replacement-metric, test: T-SHF-019, clauses: [GM-TOP-038], code: F-SHF-METRIC-UNBUDGETED,
+     requires: [invariance-record-1, invariance-record-2, invariance-record-3, gauge-record],
+     statement: the replacement metric is reported only with its four invariance records; otherwise the value is withdrawn}
+  - {id: SHF-020.residuals-across-covers, test: T-SHF-020, clauses: [GM-TOP-039], code: F-SHF-COMPDEF-ACROSS-COVERS,
+     requires: [registered-refinement, collapse-commutation-printed],
+     statement: idempotence residuals on covers of different cardinality are compared only along a registered refinement with the collapse-commutation quantity printed}
+  - {id: SHF-021.residual-as-distance, test: T-SHF-021, clauses: [GM-TOP-040], code: F-SHF-COMPDEF-AS-DISTANCE, never: true,
+     statement: an idempotence residual is not reported as a categorical distance, a distance to the nearest idempotent, or evidence of a profunctor hom-object}
+  - {id: SHF-022.heads-without-link, test: T-SHF-022, clauses: [GM-TOP-041], code: F-SHF-LINK-UNDECLARED, never: true,
+     statement: the outputs of two heads are not compared through an undeclared identification}
+  - {id: SHF-023.probe-on-aggregate, test: T-SHF-023, clauses: [GM-TOP-042], code: F-SHF-PROBE-ON-AGGREGATE, never: true,
+     statement: a probe on the aggregated output is not reported as measuring pre-aggregation disagreement}
+  - {id: SHF-024.telemetry-as-certificate, test: T-SHF-024, clauses: [GM-TOP-043], code: F-SHF-TELEMETRY-AS-CERTIFICATE, never: true,
+     statement: retained pre-aggregation disagreement is not presented as a cohomological certificate or submitted as independent edge data}
+  # ---------------------------------------------------------------- Chapter 31
+  - {id: NUC-003.almost-coherence, test: T-NUC-003, clauses: [GM-TOP-046], code: F-NUC-NUMBERS-AS-CERTIFICATE,
+     requires: [order, both-constants, realisation-interval, defect-modules],
+     statement: an almost-coherence certificate carries the order, both constants, the realisation interval and the two defect modules; measured numbers alone are a norm record}
+  - {id: NUC-004.power-law-as-annihilation, test: T-NUC-004, clauses: [GM-TOP-047], code: F-NUC-NORM-AS-ANNIHILATOR, never: true,
+     statement: a power-law bound on a defect family is not reported as discharging the annihilation obligation of its module}
+  - {id: NUC-024.nucleus-as-topology, test: T-NUC-024, clauses: [GM-TOP-209], code: F-NUC-NUCLEUS-AS-TOPOLOGY, never: true,
+     statement: ReLU or any nucleus activation is not described as a Lawvere–Tierney topology or as acting on the subobject classifier of the ambient topos}
+  - {id: NUC-024.certificate-path-smooth, test: T-NUC-024, clauses: [GM-TOP-209], code: F-NUC-NUCLEUS-AS-TOPOLOGY, never: true,
+     statement: a path whose output feeds a certificate does not use an activation other than the rectifier}
+  - {id: NUC-005.smooth-as-nucleus, test: T-NUC-005, clauses: [GM-TOP-048], code: F-NUC-SMOOTH-AS-NUCLEUS, never: true,
+     statement: a smooth activation or a layer normalisation is not described as a closure operator, a nucleus or a modality}
+  - {id: NUC-006.ladder-as-almost-idempotence, test: T-NUC-006, clauses: [GM-TOP-049], code: F-NUC-LADDER-AS-SCHEDULE, never: true,
+     statement: a stabiliser schedule from a finite exponent set is not reported as establishing almost-idempotence}
+  - {id: NUC-009.sheaf-structure-claim, test: T-NUC-009, clauses: [GM-TOP-052], code: F-NUC-RESIDUAL-ABSENT,
+     requires: [naturality-residual, sign-pattern-coverage],
+     statement: a claim resting on the sheaf structure is published only with the naturality residual and the sign-pattern coverage}
+  - {id: NUC-010.residual-in-objective, test: T-NUC-010, clauses: [GM-TOP-053], code: F-NUC-RESIDUAL-IN-LOSS, never: true,
+     statement: the naturality residual is not added to a training objective}
+  - {id: NUC-011.residuals-across-models, test: T-NUC-011, clauses: [GM-TOP-054], code: F-NUC-RESIDUAL-CROSS-MODEL,
+     requires: [equal-edge-counts-and-common-frame-or-gauge-budget],
+     statement: naturality residuals are tabulated across models only at equal edge counts in a common frame, or with the gauge budget}
+  - {id: NUC-013.duplicated-geometry, test: T-NUC-013, clauses: [GM-TOP-056], code: F-NUC-GEOMETRY-DUPLICATED, never: true,
+     statement: the descent solver does not parameterise a geometry separate from the attention layer's restriction maps}
+  - {id: NUC-014.condition-number, test: T-NUC-014, clauses: [GM-TOP-057], code: F-NUC-CONDITION-UNQUALIFIED,
+     requires: [space-named],
+     statement: a condition number is reported only with the space it is taken on}
+  - {id: NUC-014.oracle-to-finite-step, test: T-NUC-014, clauses: [GM-TOP-057], code: F-NUC-ORACLE-TRANSFERRED,
+     requires: [conformance-bound],
+     statement: a spectral statement about the exact oracle is transferred to a finite-step solve only with a conformance bound}
+  - {id: NUC-015.asymptotic-step-size, test: T-NUC-015, clauses: [GM-TOP-058], code: F-NUC-TAU-ASYMPTOTIC, never: true,
+     statement: the identity degeneration is not realised by an asymptotic limit of the step size}
+  - {id: NUC-016.graph-convolution-degeneration, test: T-NUC-016, clauses: [GM-TOP-059], code: F-NUC-DEGENERATION-UNHEDGED,
+     requires: [gc-hypothesis-1, gc-hypothesis-2, gc-hypothesis-3],
+     statement: the graph-convolution degeneration is reported only with its three hypotheses}
+  - {id: NUC-016.base-change-invariance, test: T-NUC-016, clauses: [GM-TOP-059], code: F-NUC-DEGENERATION-UNHEDGED,
+     requires: [typed-commuting-comparison],
+     statement: base-change invariance is claimed only with the typed commuting comparison}
+  - {id: NUC-017.gradient-from-certificate-solve, test: T-NUC-017, clauses: [GM-TOP-060], code: F-NUC-GRADIENT-FROM-ORACLE, never: true,
+     statement: a tolerance-stopped or exact solve does not define the training gradient}
+  - {id: NUC-018.residual-bounds-mismatch, test: T-NUC-018, clauses: [GM-TOP-061], code: F-NUC-RESIDUAL-BOUNDS-BIAS, never: true,
+     statement: the realised residual is not reported as bounding the Jacobian mismatch}
+  - {id: NUC-019.estimated-mismatch, test: T-NUC-019, clauses: [GM-TOP-062], code: F-NUC-MISMATCH-ESTIMATED, never: true,
+     statement: an estimate of the Jacobian mismatch is not substituted for the transposed-probe measurement}
+  - {id: NUC-020.gaps-summed, test: T-NUC-020, clauses: [GM-TOP-063], code: F-NUC-GAPS-SUMMED, never: true,
+     statement: the deployed mismatch and the oracle gap are not summed into one gradient error}
+  - {id: NUC-021.norm-as-annihilator, test: T-NUC-021, clauses: [GM-TOP-064], code: F-NUC-NORM-AS-ANNIHILATOR, never: true,
+     statement: a norm certificate is not reported as an annihilator certificate, nor composed by the annihilator law}
+  - {id: NUC-022.a-priori-bias-budget, test: T-NUC-022, clauses: [GM-TOP-065], code: F-NUC-BUDGET-APRIORI,
+     requires: [uniform-gradient-bound],
+     statement: an a-priori bias budget is presented only with a supplied uniform gradient bound}
+  - {id: NUC-023.nerve-refinement, test: T-NUC-023, clauses: [GM-TOP-066], code: F-NUC-REFINEMENT-INERT,
+     requires: [contributes-on-essential-subspace],
+     statement: a nerve refinement for the descent solver is admitted only on a candidate contributing on the declared essential subspace}
+  # ---------------------------------------------------------------- Chapter 32
+  - {id: OBS-003.vanishing-as-evidence, test: T-OBS-003, clauses: [GM-TOP-069], code: F-OBS-TRUNCATION-AS-EVIDENCE, never: true,
+     statement: vanishing in an omitted degree is not reported as a property of the evidence; it is a property of the declared truncation}
+  - {id: OBS-007.residual-as-no-section, test: T-OBS-007, clauses: [GM-TOP-073], code: F-OBS-KERNEL-CLAIMED, never: true,
+     statement: a positive obstruction residual is not reported as establishing that the sheaf has no global section}
+  - {id: OBS-008.detector-claimed, test: T-OBS-008, clauses: [GM-TOP-074], code: F-OBS-DETECTOR-CLAIMED, never: true,
+     statement: the obstruction head is not presented as a detector of false answers}
+  - {id: OBS-012.encoder-as-certificate, test: T-OBS-012, clauses: [GM-TOP-078], code: F-OBS-ENCODER-CERTIFICATE, never: true,
+     statement: output of a learned overlap encoder is not admitted as certificate evidence}
+  - {id: OBS-014.stalk-verdict, test: T-OBS-014, clauses: [GM-TOP-080], code: F-OBS-STALK-VERDICT, never: true,
+     statement: a gluing verdict is not routed through a stalk-level instrument}
+  - {id: OBS-015.across-cycle-rank, test: T-OBS-015, clauses: [GM-TOP-081], code: F-OBS-CROSS-NERVE,
+     requires: [invariance-record, refinement-budget],
+     statement: obstruction exports are compared across nerves of different cycle rank only with the invariance record and the refinement budget}
+  - {id: OBS-016.unconverged-in-statistic, test: T-OBS-016, clauses: [GM-TOP-082], code: F-OBS-UNCONVERGED-REPORTED, never: true,
+     statement: a certificate whose solve did not converge to its tolerance is not included in a reported statistic}
+  - {id: OBS-018.almost-descent-claimed, test: T-OBS-018, clauses: [GM-TOP-084], code: F-OBS-ALMOST-DESCENT-CLAIMED, never: true,
+     statement: the obstruction head is not described as certifying almost-descent}
+  - {id: OBS-019.eigenvalue-alone, test: T-OBS-019, clauses: [GM-TOP-085], code: F-OBS-EIGENVALUE-ALONE,
+     requires: [cause-of-eigenvalue-change-named],
+     statement: a refinement report states whether the smallest non-zero eigenvalue rose by conditioning or fell as directions left the kernel}
+  - {id: OBS-023.calibrated-probability, test: T-OBS-023, clauses: [GM-TOP-089], code: F-OBS-CALIBRATION-CLAIMED, never: true,
+     statement: the obstruction residual is not reported as a calibrated probability}
+  # ---------------------------------------------------------------- Chapter 33
+  - {id: LOG-013.nongeometric-transport, test: T-LOG-013, clauses: [GM-TOP-102], code: F-LOG-COMPARISON-ABSENT,
+     requires: [checked-comparison-or-invariance-budget],
+     statement: a non-geometric construction crosses a declared base change only with a checked comparison or an invariance budget}
+  - {id: LOG-014.identifiers-as-check, test: T-LOG-014, clauses: [GM-TOP-103], code: F-LOG-IDENTIFIERS-AS-CHECK, never: true,
+     statement: a refinement square's Beck–Chevalley obligation is not discharged by comparing identifiers returned by the two routes}
+  - {id: LOG-015.constraint-across-site-change, test: T-LOG-015, clauses: [GM-TOP-104], code: F-LOG-CONSTRAINT-TRANSPORTED,
+     requires: [site-morphism-certified-open],
+     statement: a negated or universally quantified property survives a site change only along a site morphism certified open}
+  - {id: LOG-016.relaxed-truth-in-objective, test: T-LOG-016, clauses: [GM-TOP-105], code: F-LOG-RELAXED-TRUTH, never: true,
+     statement: a relaxed truth value is not introduced into a training objective}
+  - {id: LOG-018.schedule-mutated, test: T-LOG-018, clauses: [GM-TOP-107], code: F-LOG-SCHEDULE-MUTATED, never: true,
+     statement: no entry of the tracked-proposition schedule is added, rewritten, weakened or dropped at run time}
+  - {id: LOG-021.certificates-merged, test: T-LOG-021, clauses: [GM-TOP-110], code: F-LOG-CERTIFICATES-MERGED, never: true,
+     statement: the obstruction residual with its blame vector and the proposition record are not merged into one score}
+  - {id: LOG-022.abstention-threshold, test: T-LOG-022, clauses: [GM-TOP-111], code: F-LOG-THRESHOLD-UNLEVELLED,
+     requires: [guaranteed-level, bounded-direction],
+     statement: an abstention threshold set by the conformal rule is reported with the level it guarantees and the direction it bounds}
+  - {id: LOG-023.bounds-equated, test: T-LOG-023, clauses: [GM-TOP-112], code: F-LOG-BOUNDS-EQUATED, never: true,
+     statement: the distribution-free and the assumption-dependent bounds are not presented as equally supported}
+  # ---------------------------------------------------------------- Chapter 34
+  - {id: HOL-003.strict-reduction, test: T-HOL-003, clauses: [GM-TOP-115], code: F-HOL-STRICT-OPPOSITION, never: true,
+     statement: enlarging the holonomy group is not reported as strictly reducing the dimension of the global sections}
+  - {id: HOL-006.filtration-from-orthogonal, test: T-HOL-006, clauses: [GM-TOP-118], code: F-HOL-FILTRATION-EXTRACTED, never: true,
+     statement: a monodromy filtration is not extracted from a deployed orthogonal transport}
+  - {id: HOL-007.index-as-birth-index, test: T-HOL-007, clauses: [GM-TOP-119], code: F-HOL-INDEX-SUBSTITUTED, never: true,
+     statement: a layer index, a head index or a coordinate block is not substituted for a birth index}
+  - {id: HOL-008.scalar-exponent, test: T-HOL-008, clauses: [GM-TOP-120], code: F-HOL-SCALAR-BETA, never: true,
+     statement: no scalar estimate of the growth exponent is emitted}
+  - {id: HOL-011.count-certified, test: T-HOL-011, clauses: [GM-TOP-123], code: F-HOL-COUNT-CERTIFIED, never: true,
+     statement: the holonomy dichotomy is not certified from a covering count, a collision count or a tolerance-based enumeration}
+  - {id: HOL-012.numerical-ping-pong, test: T-HOL-012, clauses: [GM-TOP-124], code: F-HOL-NUMERICAL-PINGPONG, never: true,
+     statement: a numerical ping-pong table in a compact group is not admitted as a witness}
+  - {id: HOL-013.summary-as-verdict, test: T-HOL-013, clauses: [GM-TOP-125], code: F-HOL-SUMMARY-AS-VERDICT, never: true,
+     statement: a degree-one holonomy summary is not substituted for the dichotomy, nor route-dependence inferred from it}
+  - {id: HOL-014.site-change-declaration, test: T-HOL-014, clauses: [GM-TOP-126], code: F-HOL-DIRECTION-CONFLATED,
+     requires: [atom-level-map, presenting-functor, directions-recorded],
+     statement: a site change names the atom-level map and the presenting functor with their directions}
+  - {id: HOL-014.guarantee-along-functor, test: T-HOL-014, clauses: [GM-TOP-126], code: F-HOL-DIRECTION-CONFLATED, never: true,
+     statement: a guarantee is not transported along the presenting functor in place of the site arrow}
+  - {id: HOL-016.unverified-direction, test: T-HOL-016, clauses: [GM-TOP-128], code: F-HOL-MERGING-ALIGNMENT,
+     requires: [refining-alignment-checked, cover-preservation-verified-in-direction],
+     statement: a guarantee is transported across a tokenisation change only in a direction whose cover-preservation is verified on a refining alignment}
+  - {id: HOL-017.exactness-as-preservation, test: T-HOL-017, clauses: [GM-TOP-129], code: F-HOL-EXACTNESS-AS-PRESERVATION, never: true,
+     statement: left exactness of a linear adaptation map is not presented as evidence that structure is preserved}
+  - {id: HOL-018.logical-form, test: T-HOL-018, clauses: [GM-TOP-130], code: F-HOL-CONSTRAINT-UNSTATED,
+     requires: [logical-form-recorded],
+     statement: a property claimed preserved across a site change is reported with its logical form}
+  - {id: HOL-019.behavioural-score, test: T-HOL-019, clauses: [GM-TOP-131], code: F-HOL-CONSTRAINT-UNSTATED,
+     requires: [probe-set-before, probe-set-after],
+     statement: a non-geometric property is reported preserved only from its measurement on a fixed probe set before and after adaptation}
+  - {id: HOL-020.residual-in-objective, test: T-HOL-020, clauses: [GM-TOP-132], code: F-HOL-RESIDUAL-IN-OBJECTIVE, never: true,
+     statement: the limit residual, the Beck–Chevalley deviation or any structural residual is not added to a training objective under any name}
+  - {id: HOL-021.soft-constraint, test: T-HOL-021, clauses: [GM-TOP-133], code: F-HOL-SOFT-CONSTRAINT, never: true,
+     statement: a bound on coverage or rank is not treated as discharging the hard feasibility obligation of a structural constraint}
+  - {id: HOL-022.mate-claimed, test: T-HOL-022, clauses: [GM-TOP-134], code: F-HOL-MATE-CLAIMED, never: true,
+     statement: the Beck–Chevalley deviation is not described as a mate}
+  - {id: HOL-024.undeclared-link, test: T-HOL-024, clauses: [GM-TOP-210], code: F-HOL-UNDECLARED-LINK,
+     requires: [declared-site-morphism, inverse-image],
+     statement: quantities over two sites are compared only through the declared site morphism and its inverse image}
+  # ---------------------------------------------------------------- Chapter 35
+  - {id: MOE-003.combine-link, test: T-MOE-003, clauses: [GM-TOP-138], code: F-MOE-LINK-TACIT,
+     requires: [declared-link],
+     statement: a combine over selected experts declares the link under which their outputs are identified}
+  - {id: MOE-004.structure-as-value, test: T-MOE-004, clauses: [GM-TOP-139], code: F-MOE-STRUCTURE-AS-VALUE, never: true,
+     statement: structure-carrying data are not given ordinary value-tensor semantics under base change}
+  - {id: MOE-005.defect-term-adoption, test: T-MOE-005, clauses: [GM-TOP-140], code: F-MOE-ADOPTION-INCOMPLETE,
+     requires: [adoption-obligations-listed-by-rule],
+     statement: an ambidexterity-defect term is accompanied by every adoption obligation its governing rule lists}
+  - {id: MOE-006.cost-as-percentage, test: T-MOE-006, clauses: [GM-TOP-141], code: F-MOE-COST-AS-PERCENTAGE, never: true,
+     statement: the forward cost of a defect diagnostic is not reported as a percentage of an unstated baseline}
+  - {id: MOE-007.scores-as-cover, test: T-MOE-007, clauses: [GM-TOP-142], code: F-MOE-SCORES-AS-COVER, never: true,
+     statement: a routed family is not admitted on its router scores alone; the sufficiency predicate decides}
+  - {id: MOE-009.density-guarantee, test: T-MOE-009, clauses: [GM-TOP-144], code: F-MOE-DENSITY-GUARANTEE, never: true,
+     statement: the withdrawn density guarantee is not reported}
+  - {id: MOE-010.surrogate-as-objective, test: T-MOE-010, clauses: [GM-TOP-145], code: F-MOE-SURROGATE-AS-OBJECTIVE, never: true,
+     statement: a surrogate value is not presented as the coverage objective value}
+  - {id: MOE-011.audit-as-router, test: T-MOE-011, clauses: [GM-TOP-146], code: F-MOE-AUDIT-AS-ROUTER, never: true,
+     statement: an audit result under fixed-budget, zero-cost, fixed-tie-break conditions is not reported as a property of the deployed router}
+  - {id: MOE-012.pooled-router, test: T-MOE-012, clauses: [GM-TOP-147], code: F-MOE-POOLED-ROUTER, never: true,
+     statement: a router does not consume a pooled query representation alone}
+  - {id: MOE-013.uncapped-for-capped, test: T-MOE-013, clauses: [GM-TOP-148], code: F-MOE-UNCAPPED-STABILITY, never: true,
+     statement: a stability result for the uncapped analytical rule is not reported as applying to the capped, tolerance-stopped audit}
+  - {id: MOE-014.verdict-exclusions, test: T-MOE-014, clauses: [GM-TOP-149], code: F-MOE-VERDICT-UNQUALIFIED,
+     requires: [spectra, selected-family, manifest-version, exclusions],
+     statement: a coverage-refinement verdict is quoted with its spectra, selected family, manifest version and exclusions}
+  - {id: MOE-015.promotion-by-name, test: T-MOE-015, clauses: [GM-TOP-150], code: F-MOE-PROMOTION-BY-NAME, never: true,
+     statement: a status is not promoted by renaming a record, widening a tolerance or citing a benchmark result}
+  - {id: MOE-016.glued-without-link, test: T-MOE-016, clauses: [GM-TOP-151], code: F-MOE-GLUE-LINK-DROPPED, never: true,
+     statement: a glued expert output is not presented as independent of the combine link that produced it}
+  - {id: MOE-017.cech-as-derived, test: T-MOE-017, clauses: [GM-TOP-152], code: F-MOE-CECH-AS-DERIVED, never: true,
+     statement: a computed Čech class is not reported as the derived-functor group; it is a sub-object of it}
+  - {id: MOE-018.no-edges-as-agreement, test: T-MOE-018, clauses: [GM-TOP-153], code: F-MOE-NOEDGES-AS-AGREEMENT, never: true,
+     statement: a no-edges verdict is not reported as agreement between experts}
+  - {id: MOE-019.degree-two-class, test: T-MOE-019, clauses: [GM-TOP-154], code: F-MOE-DEGREE-TWO-REPORTED, never: true,
+     statement: no degree-two class is reported on the expert nerve}
+  - {id: MOE-021.gate-convention, test: T-MOE-021, clauses: [GM-TOP-156], code: F-MOE-CONVENTION-UNNAMED,
+     requires: [gate-convention-named],
+     statement: a conformance claim names its gate convention; two conventions are not one function}
+  - {id: MOE-022.additive-from-chain, test: T-MOE-022, clauses: [GM-TOP-157], code: F-MOE-LADDER-ADDITIVE, never: true,
+     statement: an additive increment between configurations is not reported as established by rung-by-rung ablation}
+  - {id: MOE-023.residual-as-evidence, test: T-MOE-023, clauses: [GM-TOP-158], code: F-MOE-RESIDUAL-AS-EVIDENCE, never: true,
+     statement: a non-zero terminal residual on a completed cube is not reported as evidence about the architecture}
+  - {id: MOE-024.index-match, test: T-MOE-024, clauses: [GM-TOP-159], code: F-MOE-INDEX-MATCH, never: true,
+     statement: a rung is not discharged by an index-match test}
+  - {id: MOE-025.logit-margin, test: T-MOE-025, clauses: [GM-TOP-160], code: F-MOE-MARGIN-UNCERTIFIED,
+     requires: [decision-margin-certificate],
+     statement: a transition touching the router logits certifies its decision margin}
+  # ---------------------------------------------------------------- Chapter 36
+  - {id: ADV-002.uniform-as-optimal, test: T-ADV-002, clauses: [GM-TOP-162], code: F-ADV-UNIFORM-AS-OPTIMAL,
+     requires: [covariance-condition-verified],
+     statement: uniform leave-one-out weights are reported variance-optimal only with the covariance condition verified}
+  - {id: ADV-003.nominal-size, test: T-ADV-003, clauses: [GM-TOP-163], code: F-ADV-NOMINAL-SIZE, never: true,
+     statement: a variance statement about a group does not use the nominal group size}
+  - {id: ADV-004.advantage-as-class, test: T-ADV-004, clauses: [GM-TOP-164], code: F-ADV-CLASS-CLAIMED, never: true,
+     statement: a group-relative advantage is not described as a cohomology class}
+  - {id: ADV-005.preference-as-advantage, test: T-ADV-005, clauses: [GM-TOP-165], code: F-ADV-COMPLEX-CONFLATED, never: true,
+     statement: a preference residual is not conflated with the advantage of the rollout nerve}
+  - {id: ADV-006.shift-and-scale, test: T-ADV-006, clauses: [GM-TOP-166], code: F-ADV-DOUBLE-INVARIANCE, never: true,
+     statement: an advantage map does not claim exact invariance under both shift and scale}
+  - {id: ADV-007.std-scaled-guarantee, test: T-ADV-007, clauses: [GM-TOP-167], code: F-ADV-MINORISATION-CLAIMED, never: true,
+     statement: no policy-improvement guarantee is cited for an advantage divided by the group standard deviation}
+  - {id: ADV-008.schema-pooled, test: T-ADV-008, clauses: [GM-TOP-168], code: F-ADV-SCHEMA-POOLED,
+     requires: [registered-admissible-morphism],
+     statement: rollout records with different schema digests are pooled only with a registered admissible morphism identifying the fields}
+  - {id: ADV-009.pareto-claimed, test: T-ADV-009, clauses: [GM-TOP-169], code: F-ADV-PARETO-CLAIMED, never: true,
+     statement: measure search is not presented as a search over the Pareto frontier}
+  - {id: ADV-010.implication-from-scalar, test: T-ADV-010, clauses: [GM-TOP-170], code: F-ADV-IMPLICATION-DERIVED, never: true,
+     statement: a conditional or an implication is not derived from a scalarised value}
+  - {id: ADV-011.gate-on-h1, test: T-ADV-011, clauses: [GM-TOP-171], code: F-ADV-GATE-ON-H1, never: true,
+     statement: a descent gate does not gate on a first-cohomology quantity; it tests the degree-zero gluing condition}
+  - {id: ADV-012.uncorrected-baseline, test: T-ADV-012, clauses: [GM-TOP-172], code: F-ADV-BASELINE-UNCORRECTED, never: true,
+     statement: a gated group does not use an uncorrected baseline}
+  - {id: ADV-012.global-hack-caught, test: T-ADV-012, clauses: [GM-TOP-172], code: F-ADV-GLOBAL-HACK-CLAIMED, never: true,
+     statement: the gate is not reported as masking a globally consistent false rollout at any threshold}
+  - {id: ADV-013.constraint-in-objective, test: T-ADV-013, clauses: [GM-TOP-173], code: F-ADV-STRUCTURE-IN-LOSS, never: true,
+     statement: the sheaf condition, the indeterminacy functional and the coricity functional are not added to the objective under any name}
+  - {id: ADV-014.structural-reward, test: T-ADV-014, clauses: [GM-TOP-174], code: F-ADV-CORICITY-REWARDED, never: true,
+     statement: a structural functional evaluated on policy-emitted structure is not a reward term}
+  - {id: ADV-015.indeterminacy-as-bound, test: T-ADV-015, clauses: [GM-TOP-175], code: F-ADV-IND-AS-BOUND, never: true,
+     statement: the indeterminacy constraint is not reported as supplying a new improvement bound}
+  - {id: ADV-016.improper-score, test: T-ADV-016, clauses: [GM-TOP-176], code: F-ADV-IMPROPER-SCORE,
+     requires: [scoring-rule-strictly-proper],
+     statement: a confidence report is scored only by a strictly proper rule}
+  - {id: ADV-017.thresholds-set-directly, test: T-ADV-017, clauses: [GM-TOP-177], code: F-ADV-BAND-SET-DIRECTLY, never: true,
+     statement: abstention thresholds are not set directly; the band is derived from the declared assertion cost and abstention value}
+  - {id: ADV-018.published-name, test: T-ADV-018, clauses: [GM-TOP-178], code: F-ADV-NAME-COLLAPSED, never: true,
+     statement: the objective is not named by the published rule it extends; it carries its canonical expansion}
+  - {id: ADV-019.specialisation, test: T-ADV-019, clauses: [GM-TOP-179], code: F-ADV-SPECIALISATION-REVERSED,
+     requires: [full-hypothesis-list, learning-rate-rescaling-declared],
+     statement: a specialisation to a published rule is reported with the full hypothesis list and any declared learning-rate rescaling}
+  - {id: ADV-019.reverse-specialisation, test: T-ADV-019, clauses: [GM-TOP-179], code: F-ADV-SPECIALISATION-REVERSED, never: true,
+     statement: a specialisation is not asserted in the reverse direction}
+  - {id: ADV-020.estimated-ledger, test: T-ADV-020, clauses: [GM-TOP-180], code: F-ADV-LEDGER-ESTIMATED, never: true,
+     statement: an estimate is not substituted for the complete bias ledger of the realised gradient}
+  - {id: ADV-021.fixture-as-improvement, test: T-ADV-021, clauses: [GM-TOP-181], code: F-ADV-FIXTURE-AS-IMPROVEMENT, never: true,
+     statement: passing a conformance fixture is not reported as empirical containment or improvement}
+  - {id: ADV-022.exact-reduction, test: T-ADV-022, clauses: [GM-TOP-211], code: F-ADV-EXACT-REDUCTION, never: true,
+     statement: DGSPO is not reported as reducing exactly to GRPO, GSPO or RLOO, and a containment of programs is not a performance guarantee}
+  - {id: ADV-023.training-claimed, test: T-ADV-023, clauses: [GM-TOP-212], code: F-ADV-TRAINING-CLAIMED, never: true,
+     statement: no training result, measured improvement or routed deployment is reported as part of version 1.0.0}
+  # ---------------------------------------------------------------- Chapter 37
+  - {id: LIC-001.grade-at-level-of-use, test: T-LIC-001, clauses: [GM-TOP-182], code: F-LIC-GRADE-ABSENT,
+     requires: [one-evidential-grade-at-level-of-use],
+     statement: a claim about the kernel carries exactly one evidential grade at the level at which it is used}
+  - {id: LIC-001.grades-as-scale, test: T-LIC-001, clauses: [GM-TOP-182], code: F-LIC-GRADE-AS-SCALE, never: true,
+     statement: the evidential grades are not treated as an ordered scale}
+  - {id: LIC-002.metaphor-argues, test: T-LIC-002, clauses: [GM-TOP-183], code: F-LIC-METAPHOR-ARGUES, never: true,
+     statement: a metaphor-grade claim does not discharge a proof obligation, justify a safety claim, select a baseline or explain a failed experiment}
+  - {id: LIC-002.rejected-as-dependency, test: T-LIC-002, clauses: [GM-TOP-183], code: F-LIC-REJECTED-CITED, never: true,
+     statement: a rejected claim carries no outgoing dependency edge}
+  - {id: LIC-003.signature-exceeded, test: T-LIC-003, clauses: [GM-TOP-184], code: F-LIC-SIGNATURE-EXCEEDED, never: true,
+     statement: a claim is not cited at a stronger invariance level than its signature}
+  - {id: LIC-004.mixed-unsplit, test: T-LIC-004, clauses: [GM-TOP-185], code: F-LIC-MIXED-UNSPLIT, never: true,
+     statement: the grade of a proved component is not carried onto an inferential one; the statement is split}
+  - {id: LIC-005.number-into-gate, test: T-LIC-005, clauses: [GM-TOP-186], code: F-LIC-NUMBER-UNBUDGETED,
+     requires: [exact-invariance-proof-or-named-budget-with-link],
+     statement: a number enters a proof, a gate, a risk score or a headline result only with an exact-invariance proof or a named ambiguity budget with its comparison link}
+  - {id: LIC-006.effect-below-budget, test: T-LIC-006, clauses: [GM-TOP-187], code: F-LIC-EFFECT-BELOW-BUDGET, never: true,
+     statement: an effect smaller than its own ambiguity budget is not reported as a result in either direction}
+  - {id: LIC-007.above-analogy-tier, test: T-LIC-007, clauses: [GM-TOP-188], code: F-LIC-TIER-UNTESTED,
+     requires: [restatement-test-passed],
+     statement: a construction is recorded above the analogy tier only when it survives restatement in ordinary mathematical language}
+  - {id: LIC-008.inherited-by-citation, test: T-LIC-008, clauses: [GM-TOP-189], code: F-LIC-INHERITED-BY-CITATION,
+     requires: [registered-bridge, bridge-hypotheses-checked-for-carrier],
+     statement: an architectural sentence inherits a theorem grade only through a registered bridge whose hypotheses are checked for the carrier in use}
+  - {id: LIC-009.licence-from-class, test: T-LIC-009, clauses: [GM-TOP-190], code: F-LIC-LICENCE-FROM-CLASS, never: true,
+     statement: a licence grade is not derived from the declaration class, nor the class from the grade}
+  - {id: LIC-010.maximum-status, test: T-LIC-010, clauses: [GM-TOP-191], code: F-LIC-MAXIMUM-STATUS, never: true,
+     statement: a licence grade is not evaluated at the maximum or the intended artefact status of the support}
+  - {id: LIC-011.machine-checked, test: T-LIC-011, clauses: [GM-TOP-192], code: F-LIC-MACHINE-CLAIMED, never: true,
+     statement: no part of version 1.0.0 of the topos-native work is described as machine-checked, kernel-checked or formally verified}
+  - {id: LIC-012.existence-as-pass, test: T-LIC-012, clauses: [GM-TOP-193], code: F-LIC-EXISTENCE-AS-PASS, never: true,
+     statement: the presence of a document or a declaration on disk is not recorded as a passing verdict}
+  - {id: LIC-013.unregistered-sentence, test: T-LIC-013, clauses: [GM-TOP-194], code: F-LIC-UNREGISTERED-SENTENCE, never: true,
+     statement: a sentence outside the licence register is not emitted as a result of the kernel}
+  - {id: LIC-014.rider-elsewhere, test: T-LIC-014, clauses: [GM-TOP-195], code: F-LIC-RIDER-ELSEWHERE, never: true,
+     statement: a required rider is not satisfied by printing it outside the licensed sentence}
+  - {id: LIC-016.constant-as-physical, test: T-LIC-016, clauses: [GM-TOP-197], code: F-LIC-CONSTANT-AS-PHYSICAL, never: true,
+     statement: a certified constant about a compiled reference parameter is not reported as a bound on elapsed time, energy or storage}
+  - {id: LIC-017.adjudicated-rejection, test: T-LIC-017, clauses: [GM-TOP-198], code: F-LIC-OVERCLAIM, never: true,
+     statement: none of the four adjudicated rejections is asserted}
+  - {id: LIC-018.capability-as-theorem, test: T-LIC-018, clauses: [GM-TOP-199], code: F-LIC-CAPABILITY-AS-THEOREM, never: true,
+     statement: a capability claim about the kernel is not presented at theorem grade on the strength of an underlying algebraic result}
+  - {id: LIC-019.positioning, test: T-LIC-019, clauses: [GM-TOP-200], code: F-LIC-POSITIONING-UNGATED,
+     requires: [supported-signed-endpoint, parity-gate, cost-gate, transformation-gate, safety-gate],
+     statement: a positioning statement against a named alternative carries a supported signed endpoint and passing parity, cost, transformation and safety gates}
+  - {id: LIC-020.literature-priority, test: T-LIC-020, clauses: [GM-TOP-201], code: F-LIC-PRIORITY-UNSIGNED,
+     requires: [signed-priority-search-record],
+     statement: priority in the literature is asserted only with a signed priority-search record}
+  - {id: LIC-021.code-e, test: T-LIC-021, clauses: [GM-TOP-202], code: F-LIC-CODE-MISASSIGNED,
+     requires: [carrier-hypotheses-checked],
+     statement: code E is assigned to a source claim only where its carrier hypotheses have been checked}
+  - {id: LIC-022.graded-as-established, test: T-LIC-022, clauses: [GM-TOP-203], code: F-LIC-CODE-MISASSIGNED, never: true,
+     statement: a graded proposition of the topos-native work is not cited as established mathematics beyond its grade}
+  - {id: LIC-023.conjunctive-gate, test: T-LIC-023, clauses: [GM-TOP-204], code: F-LIC-OVERCLAIM,
+     requires: [printed-condition-1, printed-condition-2, printed-condition-3],
+     statement: a printed conjunctive gate passes only with every one of its conditions met}
+  - {id: LIC-024.overclaim, test: T-LIC-024, clauses: [GM-TOP-213], code: F-LIC-OVERCLAIM, never: true,
+     statement: none of the twelve overclaims of §37.9 is asserted}
+  - {id: LIC-025.family-overread, test: T-LIC-025, clauses: [GM-TOP-214], code: F-LIC-FAMILY-OVERREAD, never: true,
+     statement: the remaining part of a retained claim family is not reported as established}

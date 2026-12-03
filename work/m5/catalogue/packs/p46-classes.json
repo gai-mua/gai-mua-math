@@ -1,0 +1,205 @@
+{
+ "id": "p46-classes",
+ "version": "3",
+ "source": "P4.6: the scalar criterion for B in degree 2 (G2), GM fourfolds, quintic and Fermat fourfolds, higher hyper-Kähler types (session D48; engine computations gaimua.discover.schubert, fermat)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.ScalarB"
+ ],
+ "entries": [
+  {
+   "id": "B2",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ScalarB.scalar_B2",
+   "logic": "exists",
+   "goal_template": "∃ u ∈ Alg, ∀ v, u (L2 v) = v"
+  },
+  {
+   "id": "ScalarCorr",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ScalarB.scalar_B2",
+   "logic": "exists",
+   "goal_template": "D ∈ Alg ∧ μ ≠ 0 ∧ ∀ n t, D (L2 (n, t)) = (A n, μ • t)"
+  },
+  {
+   "id": "NSCorr",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ScalarB.scalar_B2",
+   "logic": "exists",
+   "goal_template": "∀ M : N →ₗ[K] N, ∃ e ∈ Alg, ∀ n t, e (L2 (n, t)) = (M n, 0)"
+  },
+  {
+   "id": "fourfold-C",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective complex fourfold (geometric summit G2)",
+   "lifecycle": "active"
+  },
+  {
+   "id": "fourfold-C-h20",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a fourfold with h^{2,0} > 0 in a family whose monodromy on T(X) is irreducible with scalar commutant",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-C"
+   ]
+  },
+  {
+   "id": "fourfold-C-fibS",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a fourfold f : X → S fibred over a surface with T(X) = f^*T(S), in such a family",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-C-h20"
+   ]
+  },
+  {
+   "id": "gm4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a Gushel–Mukai fourfold over F̄_p whose conic scheme is smooth (general member)",
+   "lifecycle": "active",
+   "is_a": [
+    "hyp4-level2-Fp"
+   ]
+  },
+  {
+   "id": "quintic4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth quintic fourfold over F̄_p with smooth surface of lines",
+   "lifecycle": "active",
+   "is_a": [
+    "hyp4-level2-Fp"
+   ]
+  },
+  {
+   "id": "fermat4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a Fermat fourfold x₀^m + … + x₅^m = 0 over F̄_p, m ≥ 6",
+   "lifecycle": "active",
+   "is_a": [
+    "hyp4-level4-Fp"
+   ]
+  },
+  {
+   "id": "scalarB2",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ScalarB.scalar_B2",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "exists"
+   ],
+   "target_types": [
+    "fourfold-C"
+   ],
+   "conclusion": "B2",
+   "premises": [
+    {
+     "prop": "ScalarCorr",
+     "world": "self"
+    },
+    {
+     "prop": "NSCorr",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ScalarB.scalar_B2 L2 Alg D ({0}).1 A μ ({0}).2.1 ({0}).2.2 ({1})",
+   "binders": [
+    "(K : Type)",
+    "[Field K]",
+    "(N T H6 : Type)",
+    "[AddCommGroup N]",
+    "[Module K N]",
+    "[AddCommGroup T]",
+    "[Module K T]",
+    "[AddCommGroup H6]",
+    "[Module K H6]",
+    "(L2 : (N × T) →ₗ[K] H6)",
+    "(Alg : Submodule K (H6 →ₗ[K] (N × T)))",
+    "(D : H6 →ₗ[K] (N × T))",
+    "(A : N →ₗ[K] N)",
+    "(μ : K)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ScalarB.scalarB_nonvacuous",
+   "provenance": "ScalarB.lean"
+  },
+  {
+   "id": "divisor-products",
+   "kind": "literature",
+   "conclusion": "NSCorr",
+   "world_types": [
+    "fourfold-C"
+   ],
+   "hyp": "hNS",
+   "binder": "(hNS : ∀ M : N →ₗ[K] N, ∃ e ∈ Alg, ∀ n t, e (L2 (n, t)) = (M n, 0))",
+   "status_of_inputs": "E",
+   "source": "the cycles D_i × D_j act H⁶ → H² by x ↦ (∫ D_i x) D_j, kill L²T (T = NS^⊥ for ∫ a b L²) and realize every endomorphism of NS on L²NS (nondegeneracy of ∫ a b L² on NS)"
+  },
+  {
+   "id": "fibration-surface",
+   "kind": "literature",
+   "conclusion": "ScalarCorr",
+   "world_types": [
+    "fourfold-C-fibS"
+   ],
+   "hyp": "hSC",
+   "binder": "(hSC : D ∈ Alg ∧ μ ≠ 0 ∧ ∀ n t, D (L2 (n, t)) = (A n, μ • t))",
+   "status_of_inputs": "E-conditional",
+   "source": "D = f^* f_* (the cycle X ×_S X); D ∘ L² commutes with monodromy, is a scalar μ on T by Schur and μ ≠ 0 since T = f^*T(S) and f_* L² f^* is nonzero on T(S) (projection formula, ∫_X f^*α f^*β L² = (∫_F L²) ∫_S α β); session argument, the monodromy hypothesis is part of the type"
+  },
+  {
+   "id": "C-SCALAR-G",
+   "kind": "literature",
+   "conclusion": "ScalarCorr",
+   "world_types": [
+    "fourfold-C-h20"
+   ],
+   "hyp": "hSC",
+   "binder": "(hSC : D ∈ Alg ∧ μ ≠ 0 ∧ ∀ n t, D (L2 (n, t)) = (A n, μ • t))",
+   "status_of_inputs": "conjecture",
+   "source": "engine conjecture C-SCALAR-G (refines C-BRIDGE-G): every fourfold in a family with big monodromy on T carries one algebraic codimension-2 cycle on X × X acting nonzero H⁶ → H² on L²T"
+  },
+  {
+   "id": "scalar-quintic",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "quintic4-Fp"
+   ],
+   "hyp": "hK",
+   "binder": "(V : Type)‖[AddCommGroup V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "E-conditional",
+   "source": "scalar bridge for the quintic fourfold (general member, F smooth surface of lines): α^t∘α = λ·id on H⁴_van by monodromy (Deligne, Weil II 4.4); λ = −120 by the Lefschetz trace of I ×_F I (excess intersection formula, Fulton Thm 6.3; Schubert calculus on G(2,6)), the numbers kernel-checked (CylinderScalar.cylinder_scalar); F smooth of dimension 2 for the general quintic (Debarre–Manivel / Beheshti, char 0; lift Y_W with F(Y_W) flat); specialization of the identity of correspondences (Fulton Ch. 20); Hodge index on F; ScalarBridge.scalar_bridge. Replaces the engine conjecture C-CYL-5, which the kernel computation settles (λ ≠ 0)",
+   "id_previous": "C-CYL-5"
+  },
+  {
+   "id": "C-CM-Fermat",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "fermat4-Fp"
+   ],
+   "hyp": "hK",
+   "binder": "(V : Type)‖[AddCommGroup V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "conjecture",
+   "source": "weight-4 bridge (DivisorialBridge.weight4_bridge) of H⁴_prim of the Fermat fourfold, character by character (engine: every character comes from H²⊗H² of Fermat surfaces or H¹⊗H¹ of Fermat curves, Shioda–Katsura), to products of four Fermat curves, of CM abelian type; positivity there needs the Hodge standard conjecture for CM abelian varieties of dimension 4g (Milne: follows from the Hodge conjecture for CM abelian varieties — claimed 2026, unrefereed): status conjecture"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P4.7: C-CYL-5 settled by the kernel computation λ = −120 (CylinderScalar.cylinder_scalar); the node becomes scalar-quintic, E-conditional"
+  },
+  {
+   "version": "3",
+   "reason": "P4.9: the coarse literature node GM-scalar is removed; GM fourfolds route through the scalar bridge with λ = −6 computed in the kernel (pack fano-ci v2, GMScalar.gm_scalar)"
+  }
+ ]
+}

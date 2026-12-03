@@ -1,0 +1,300 @@
+{
+ "id": "skeletons",
+ "version": "1",
+ "source": "method library (method.library export, Core/Method)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Core.Method.Library"
+ ],
+ "entries": [
+  {
+   "id": "aux-function.linear",
+   "kind": "edge",
+   "lean": "GaiMua.Method.AuxFunction.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "AuxFunction",
+   "roles": [
+    "auxiliary",
+    "vanishing",
+    "size-bound"
+   ],
+   "conclusion_text": "N ≤ c; and in the existence mode (Siegel), if c < N some nonzero object satisfies every condition",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "amplify.tensor-power",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Amplify.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Amplify",
+   "roles": [
+    "multiplicative-quantity",
+    "multiplicative-comparison",
+    "single-bound"
+   ],
+   "conclusion_text": "a ≤ b: the constant is removed in the limit",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "positivity.binary-form",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Positivity.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Positivity",
+   "roles": [
+    "positive-form",
+    "measured-quantity"
+   ],
+   "conclusion_text": "measured² ≤ 4 α γ (the forcing inequality)",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "bootstrap.continuity",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Bootstrap.continuity_sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Bootstrap",
+   "roles": [
+    "continuity",
+    "start",
+    "improvement"
+   ],
+   "conclusion_text": "f(t) ≤ K′ for every t ∈ [0, 1]",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "bootstrap.discrete",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Bootstrap.discrete_sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Bootstrap",
+   "roles": [
+    "monotone",
+    "start",
+    "ceiling",
+    "continuity"
+   ],
+   "conclusion_text": "the iterates of T from x₀ converge to a fixed point L of T with x₀ ≤ L ≤ U",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "local-global.descent",
+   "kind": "edge",
+   "lean": "GaiMua.Method.LocalGlobal.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "LocalGlobal",
+   "roles": [
+    "cover",
+    "local-solutions",
+    "overlap-compatibility",
+    "gluing"
+   ],
+   "conclusion_text": "a global solution restricting to the local ones",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "density.increment",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Density.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Density",
+   "roles": [
+    "dichotomy",
+    "counting",
+    "increment",
+    "termination"
+   ],
+   "conclusion_text": "after boundedly many increments the configuration is found",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "pigeonhole.siegel",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Pigeonhole.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Pigeonhole",
+   "roles": [
+    "unknowns",
+    "equations",
+    "height-bound"
+   ],
+   "conclusion_text": "a nonzero solution of bounded height",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "compactness.transfer",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Compactness.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Compactness",
+   "roles": [
+    "finite-levels",
+    "limit",
+    "transfer"
+   ],
+   "conclusion_text": "the statement for the limit, or a uniform finite bound",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "amplify.effective-module",
+   "kind": "edge",
+   "lean": "GaiMua.Method.EffectiveModule.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "EffectiveModule",
+   "roles": [
+    "effective-module",
+    "power-bound",
+    "sublinear-loss"
+   ],
+   "conclusion_text": "every eigenvalue α of V satisfies |α| ≤ qᵃ",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "positivity.involution",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Involution.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Involution",
+   "roles": [
+    "positive-form",
+    "adjoint",
+    "multiplier"
+   ],
+   "conclusion_text": "every eigenvalue μ of F satisfies |μ|² = c",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "positivity.landau",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Landau.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Landau",
+   "roles": [
+    "nonnegative-coefficients",
+    "one-sided-growth"
+   ],
+   "conclusion_text": "the series converges absolutely at every complex z with |z| ≤ r",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "multiplicity.chain",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Chain.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Chain",
+   "roles": [
+    "chain",
+    "size"
+   ],
+   "conclusion_text": "m · |T| ≤ D",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "size.integrality",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Integrality.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Integrality",
+   "roles": [
+    "integrality",
+    "nonvanishing"
+   ],
+   "conclusion_text": "|x| ≥ 1",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "motivic.domination",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Domination.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Domination",
+   "roles": [
+    "composition",
+    "invertibility",
+    "intertwining",
+    "dominating-B"
+   ],
+   "conclusion_text": "B holds for X",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "polarization.lift",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Lift.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Lift",
+   "roles": [
+    "embedding",
+    "scaling",
+    "positive-target"
+   ],
+   "conclusion_text": "b_X is positive definite",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  },
+  {
+   "id": "local.window",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Window.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "family": "Window",
+   "roles": [
+    "known-positive",
+    "small-block",
+    "mod-four"
+   ],
+   "conclusion_text": "the block u is positive",
+   "routable": false,
+   "status_of_inputs": "E",
+   "note": "retrievable; routing needs a Skeleton.apply template (§10.7)"
+  }
+ ]
+}

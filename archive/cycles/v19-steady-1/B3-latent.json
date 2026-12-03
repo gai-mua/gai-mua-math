@@ -1,0 +1,43 @@
+{
+ "id": "B3-latent",
+ "fn": "latent_v3",
+ "success": true,
+ "seconds": 13.3,
+ "criterion": "explicit, learned and latent rankings on held-out files (prediction: latent fewer calls, no fewer solved)",
+ "record": {
+  "labelled_states": 697,
+  "new_states": 0,
+  "label_seconds": 0.0,
+  "theorems": 226,
+  "evaluation": {
+   "train_states": 391,
+   "held_states": 85,
+   "heads": 18,
+   "width": 8,
+   "explicit": {
+    "calls": 203,
+    "solved": 76
+   },
+   "learned": {
+    "calls": 155,
+    "solved": 83,
+    "listwise_loss": 0.5249,
+    "states": 391
+   },
+   "latent": {
+    "calls": 150,
+    "solved": 83,
+    "listwise_loss": 0.5177,
+    "states": 391
+   },
+   "lower_bound": {
+    "calls": 85,
+    "solved": 85
+   },
+   "latent_beats_explicit": true,
+   "latent_beats_learned": true
+  },
+  "kept": true,
+  "held_out": "files with sha256 ≡ 0 mod 4"
+ }
+}

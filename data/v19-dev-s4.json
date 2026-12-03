@@ -1,0 +1,11 @@
+{
+ "cycle": "v19-dev-s4",
+ "library": "m5_v19",
+ "plan": "work/m5/T3-PLAN-v19.1-DRAFT.md (approved 2026-11-26, D82); development run of proof synthesis v4 (not an acceptance run)",
+ "stages": [
+  {"id": "B1-s4v4", "fn": "s4_v4", "state_key": "s4",
+   "args": {"file": "RSLTheory", "targets": ["wall_m1p2", "bit_by_hasse", "bit_nonvacuous", "leg_neg_one", "ogus_hasse", "binary_nonvacuous"],
+            "rounds": 2, "n_plan": 2, "n_direct": 2, "corrections": 3},
+   "success": "six masked theorems regenerated, reported as found"}
+ ]
+}

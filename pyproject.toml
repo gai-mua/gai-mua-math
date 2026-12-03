@@ -1,0 +1,168 @@
+# SPDX-FileCopyrightText: 2026 Vincent Liu
+# SPDX-License-Identifier: Apache-2.0
+[project]
+name = "gaimua"
+version = "1.0.0"
+description = "GAI-MUA Engine: the orchestration system around the Lean 4 reasoning kernel."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Vincent Liu", email = "vincent.liu@wisemotif.ai" }]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "cryptography>=44",
+    "psutil>=6",
+]
+
+[project.scripts]
+gaimua = "gaimua.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv]
+# the campaign group (python-flint: LGPL/GPL components) is installed for development and the research campaigns only;
+# it is not a runtime dependency of the package and the core never imports it (DECISIONS D36)
+default-groups = ["dev", "campaigns"]
+
+[dependency-groups]
+campaigns = [
+    "python-flint>=0.7",
+]
+# the hosted proposer (M3.5-2, D40): the official Anthropic SDK (Apache-2.0), installed only where a campaign manifest
+# enables a hosted model; not a runtime dependency, not in the default groups, imported only when a hosted run is on
+hosted = [
+    "anthropic>=2.12",
+]
+dev = [
+  "coverage[toml]>=7.6",
+  "hypothesis>=6.112",
+  "import-linter>=2.1",
+  "pyright>=1.1.389",
+  "pytest>=8.3",
+  "ruff>=0.8",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["src", "tests"]
+extend-exclude = ["src/gaimua/records/_generated", "src/gaimua/canon/_unicode_data.py", "src/gaimua/_failure_registry.py"]
+
+[tool.ruff.lint]
+select = ["A", "ARG", "B", "C4", "D", "DTZ", "E", "F", "FBT", "I", "N", "PERF", "PIE", "PL", "PT", "PTH", "RET",
+          "RUF", "S", "SIM", "T20", "TRY", "UP", "W"]
+ignore = ["D100", "D104", "D105", "D107", "PLR0911", "PLR0912", "PLR2004", "TRY003", "S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S311", "D", "PLR2004", "S603", "RUF001", "RUF002", "RUF003"]
+# the demonstration campaigns write Lean source (ℤ, ℚ, ∨, the minus sign of mathematics), which is not confusable there
+"src/gaimua/attack/demos.py" = ["RUF001", "RUF002"]
+"src/gaimua/attack/lefschetz.py" = ["RUF001", "RUF002"]
+"src/gaimua/attack/localinv.py" = ["RUF001", "RUF002"]
+# the discovery engine writes and renders mathematics (×, ∪, −, ℚ) and Lean source. Its research modules (M5) follow
+# mathematical notation (A, M, L_q, F as Fraction), carry their documentation in the module docstrings, and take many
+# parameters by design; the style rules below do not apply to them (D93, E2). Rules that can point to a defect (B, F,
+# PLE, PLW, S other than S311, TRY, DTZ) stay in force here as everywhere.
+"src/gaimua/discover/*.py" = ["RUF001", "RUF002", "RUF003", "N8", "D1", "D2", "D3", "D4", "E501", "E741", "PLR09",
+                              "PLR1714", "PLR5501", "PLC0207", "FBT", "ARG", "S311", "RUF005", "RUF007", "RUF022",
+                              "RUF034", "RUF046", "RUF059", "PERF", "C4", "SIM", "UP", "RET504", "PIE808"]
+"src/gaimua/attack/pratt.py" = ["RUF001", "RUF002", "D103"]
+# the examples are scripts for the reader: they print, and they write Lean (ℕ)
+"examples/**" = ["T201", "D103", "RUF001"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+# strict everywhere but the M5 research modules of discover/, which are checked in standard mode (D93, E2);
+# the discover/ modules that were strict-clean stay strict, listed one by one
+strict = ["src/gaimua/api", "src/gaimua/attack", "src/gaimua/authority", "src/gaimua/campaigns", "src/gaimua/canon",
+          "src/gaimua/contracts", "src/gaimua/eval", "src/gaimua/kernel_client", "src/gaimua/method",
+          "src/gaimua/proposers", "src/gaimua/records", "src/gaimua/store", "src/gaimua/trace",
+          "src/gaimua/__init__.py", "src/gaimua/cli.py", "src/gaimua/failures.py", "src/gaimua/identity.py",
+          "src/gaimua/outcome.py", "src/gaimua/receipts.py", "src/gaimua/discover/__init__.py",
+          "src/gaimua/discover/adjoin.py", "src/gaimua/discover/aha.py", "src/gaimua/discover/channels.py",
+          "src/gaimua/discover/conjecture.py", "src/gaimua/discover/corr.py", "src/gaimua/discover/forge.py",
+          "src/gaimua/discover/frobgal.py", "src/gaimua/discover/gmls.py", "src/gaimua/discover/invent.py",
+          "src/gaimua/discover/ladder.py", "src/gaimua/discover/logic.py", "src/gaimua/discover/monodromy.py",
+          "src/gaimua/discover/novelty.py", "src/gaimua/discover/places.py", "src/gaimua/discover/promote.py",
+          "src/gaimua/discover/recurrence.py", "src/gaimua/discover/round3.py", "src/gaimua/discover/schubert.py",
+          "src/gaimua/discover/skeletons.py", "src/gaimua/discover/tower.py", "src/gaimua/discover/trigger.py",
+          "src/gaimua/discover/worlds.py"]
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+
+[tool.pytest.ini_options]
+minversion = "8.3"
+addopts = "-ra --strict-config --strict-markers --import-mode=importlib -p gaimua.trace.pytest_plugin"
+testpaths = ["tests"]
+pythonpath = ["tests/kernel"]
+markers = [
+  "requirement(*ids): requirement identifiers of the frozen specification that the test checks (Chapter 98)",
+  "lean: the test drives the Lean kernel or a Lean executable",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["gaimua"]
+
+[tool.importlinter]
+root_packages = ["gaimua"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "canonical bytes are a leaf: no I/O layer, no kernel client"
+type = "forbidden"
+source_modules = ["gaimua.canon"]
+forbidden_modules = ["gaimua.kernel_client", "gaimua.cli", "gaimua.records"]
+
+[[tool.importlinter.contracts]]
+name = "generated records depend only on canonical bytes"
+type = "forbidden"
+source_modules = ["gaimua.records"]
+forbidden_modules = ["gaimua.kernel_client", "gaimua.cli"]
+
+[[tool.importlinter.contracts]]
+name = "the method calculus holds no store writer and no signing key (M2.6)"
+type = "forbidden"
+source_modules = ["gaimua.method"]
+forbidden_modules = ["gaimua.store", "gaimua.authority", "gaimua.cli"]
+
+[[tool.importlinter.contracts]]
+name = "only the K4-T campaign uses python-flint (optional group; LGPL/GPL components, D36)"
+type = "forbidden"
+source_modules = ["gaimua.canon", "gaimua.records", "gaimua.kernel_client", "gaimua.store", "gaimua.authority",
+  "gaimua.method", "gaimua.outcome", "gaimua.receipts", "gaimua.trace", "gaimua.cli"]
+forbidden_modules = ["flint"]
+
+[[tool.importlinter.contracts]]
+name = "proposers hold no kernel client, no store writer, no signing key and no CLI (M3.5, [GM-FML-003])"
+type = "forbidden"
+source_modules = ["gaimua.proposers"]
+forbidden_modules = ["gaimua.kernel_client", "gaimua.store", "gaimua.authority", "gaimua.cli", "gaimua.attack",
+  "gaimua.discover"]
+
+[[tool.importlinter.contracts]]
+name = "only the hosted proposer may load the Anthropic SDK (optional group `hosted`, M3.5)"
+type = "forbidden"
+source_modules = ["gaimua.canon", "gaimua.records", "gaimua.kernel_client", "gaimua.store", "gaimua.authority",
+  "gaimua.method", "gaimua.attack", "gaimua.api", "gaimua.outcome", "gaimua.receipts", "gaimua.trace", "gaimua.cli"]
+forbidden_modules = ["anthropic"]
+
+[[tool.importlinter.contracts]]
+name = "the kernel client does not reach the CLI"
+type = "forbidden"
+source_modules = ["gaimua.kernel_client"]
+forbidden_modules = ["gaimua.cli"]

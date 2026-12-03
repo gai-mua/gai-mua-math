@@ -1,0 +1,226 @@
+{
+ "id": "cm-layer2",
+ "version": "2",
+ "source": "plan v5 stage 2 (D60): the CM abelian world — the Hodge conjecture for CM abelian varieties (OpenAI 2026, L-ext) + Milne 2002 Thm 3.3 (Lit) + totally positive transfer (Lean)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.CMTransfer"
+ ],
+ "entries": [
+  {
+   "id": "CMHodge",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PCMHC"
+  },
+  {
+   "id": "AbHT",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PAb"
+  },
+  {
+   "id": "SKmotive",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PSK"
+  },
+  {
+   "id": "CMpolTP",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PPol"
+  },
+  {
+   "id": "TransferData",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.CMTransfer.cm_transfer",
+   "logic": "exists",
+   "goal_template": "(∀ v, 0 < δ v) ∧ (∀ x ∈ S, QX x = ∑ v, δ v * z x v) ∧ (∀ x ∈ S, x ≠ 0 → (∀ v, 0 ≤ z x v) ∧ ∃ v, 0 < z x v)"
+  },
+  {
+   "id": "HT2T",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.CMTransfer.cm_transfer",
+   "logic": "forall",
+   "goal_template": "∀ x ∈ S, x ≠ 0 → 0 < QX x"
+  },
+  {
+   "id": "abelian-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "an abelian variety of any dimension over F̄_p",
+   "lifecycle": "active"
+  },
+  {
+   "id": "cmab4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a fourfold over F̄_p whose primitive motive is, by a correspondence over W, a direct summand of the motive of a CM abelian variety",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "fermat4-all-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a Fermat fourfold of any degree m over F̄_p, p ∤ m",
+   "lifecycle": "active",
+   "is_a": [
+    "cmab4-Fp"
+   ]
+  },
+  {
+   "id": "milne-thm3.3",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "abelian-Fp",
+    "cmab4-Fp"
+   ],
+   "conclusion": "AbHT",
+   "premises": [
+    {
+     "prop": "CMHodge",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hMilne ({0})",
+   "binders": [
+    "(PCMHC : Prop)",
+    "(PAb : Prop)",
+    "(hMilne : PCMHC → PAb)"
+   ],
+   "status_of_inputs": "E-conditional",
+   "provenance": "Milne, Polarizations and Grothendieck's standard conjectures, Ann. of Math. 155 (2002), Thm 3.3: the Hodge conjecture for complex CM abelian varieties implies the Hodge standard conjecture for abelian varieties over fields of characteristic p (Lit, D60)"
+  },
+  {
+   "id": "CMHC-OpenAI",
+   "kind": "literature",
+   "conclusion": "CMHodge",
+   "world_types": [
+    "abelian-Fp",
+    "cmab4-Fp"
+   ],
+   "hyp": "hCM",
+   "binder": "(hCM : PCMHC)",
+   "status_of_inputs": "L-ext",
+   "source": "OpenAI, 'The rational Hodge conjecture for CM abelian varieties' (30 Sep 2026), Lean formalization github.com/openai/math, lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties (added 26 Oct 2026, namespace fix 29 Oct 2026): every rational Hodge class on a complex CM abelian variety is a rational combination of algebraic cycle classes. Input source by D60; cited as such"
+  },
+  {
+   "id": "Shioda-Katsura",
+   "kind": "literature",
+   "conclusion": "SKmotive",
+   "world_types": [
+    "fermat4-all-Fp"
+   ],
+   "hyp": "hSK",
+   "binder": "(hSK : PSK)",
+   "status_of_inputs": "E-conditional",
+   "source": "Shioda–Katsura, Tôhoku Math. J. 31 (1979): the inductive structure makes h⁴_prim of the Fermat fourfold a direct summand, by algebraic correspondences defined over ℤ[1/m], of the motive of a product of Fermat curves, whose Jacobians are CM abelian varieties (engine: every character is covered, gaimua.discover.fermat.decompose)"
+  },
+  {
+   "id": "CM-polarizations",
+   "kind": "literature",
+   "conclusion": "CMpolTP",
+   "world_types": [
+    "cmab4-Fp"
+   ],
+   "hyp": "hPol",
+   "binder": "(hPol : PPol)",
+   "status_of_inputs": "E-conditional",
+   "source": "on a rank-one CM Hodge structure over E, Γ^tΓ (Γ a morphism of polarized Hodge structures, Γ^t its adjoint) is an element of E₀, totally positive (Hodge–Riemann on each real place; Shimura, Abelian varieties with complex multiplication; Milne, CM notes)"
+  },
+  {
+   "id": "cm-transfer-analysis",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "cmab4-Fp"
+   ],
+   "conclusion": "TransferData",
+   "premises": [
+    {
+     "prop": "AbHT",
+     "world": "self"
+    },
+    {
+     "prop": "SKmotive",
+     "world": "self"
+    },
+    {
+     "prop": "CMpolTP",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hTD ({0}) ({1}) ({2})",
+   "binders": [
+    "(PAb : Prop)",
+    "(PSK : Prop)",
+    "(PPol : Prop)",
+    "(hTD : PAb → PSK → PPol → (∀ v, 0 < δ v) ∧ (∀ x ∈ S, QX x = ∑ v, δ v * z x v) ∧ (∀ x ∈ S, x ≠ 0 → (∀ v, 0 ≤ z x v) ∧ ∃ v, 0 < z x v))"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis (to be written for the paper): split h⁴_prim(X) into rank-one E-motives; on an E-line of algebraic classes, Q_X(ax, ax) = Tr_{E₀/ℚ}(aā c) and Q_A(Γ(ax), Γ(ax)) = Tr(aā δ c), δ = Γ^tΓ totally positive; positivity on A for all a (AbHT) and weak approximation give δ_v c_v ≥ 0 place by place, hence the data of CMTransfer.cm_transfer"
+  },
+  {
+   "id": "cm-transfer",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.CMTransfer.cm_transfer",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "cmab4-Fp"
+   ],
+   "conclusion": "HT2T",
+   "premises": [
+    {
+     "prop": "TransferData",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.CMTransfer.cm_transfer QX S r δ z ({0}).1 ({0}).2.1 ({0}).2.2",
+   "binders": [
+    "(V : Type)",
+    "[Zero V]",
+    "(QX : V → ℝ)",
+    "(S : Set V)",
+    "(r : ℕ)",
+    "(δ : Fin r → ℝ)",
+    "(z : V → Fin r → ℝ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.CMTransfer.transfer_nonvacuous",
+   "provenance": "CMTransfer.lean"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P54 run 1: the analysis edge used PAb before its binder (the assembled statement bound it after hTD); (PAb : Prop) is now declared first"
+  }
+ ]
+}

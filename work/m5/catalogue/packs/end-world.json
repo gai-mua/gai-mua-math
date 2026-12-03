@@ -1,0 +1,344 @@
+{
+ "id": "end-world",
+ "version": "1",
+ "source": "P5.2 (plan v5 stage 3.3): the End-type world — Deligne purity as the archimedean positivity source in corank ≥ 4 (the unknown signs of T enter T ⊗ T^∨ squared)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.PurityToeplitz",
+  "GaiMua.Research.StandardConjectures.FermatRankTwo"
+ ],
+ "entries": [
+  {
+   "id": "Purity",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PPur"
+  },
+  {
+   "id": "KatzMessing",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PKM"
+  },
+  {
+   "id": "FrobGeneric",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PGen"
+  },
+  {
+   "id": "NSTensor",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PNS"
+  },
+  {
+   "id": "WeilPiece",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PW"
+  },
+  {
+   "id": "LefPiece",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PZ0"
+  },
+  {
+   "id": "PieceOrth",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "POrth"
+  },
+  {
+   "id": "FrobGram",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "logic": "exists",
+   "goal_template": "0 < d ∧ (∀ k, ‖lam k‖ = 1) ∧ (∀ i j, q (e i) (e j) = G i j) ∧ (∀ i j, (G i j : ℂ) = (d : ℂ) * ∑ k, lam k ^ (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ))) ∧ (∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → ∃ j, q y (e j) ≠ 0)"
+  },
+  {
+   "id": "TTpos",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "logic": "forall",
+   "goal_template": "∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → 0 < q y y"
+  },
+  {
+   "id": "PieceData",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "exists",
+   "goal_template": "(∀ i j, i ≠ j → q (x i) (x j) = 0) ∧ (∀ i, x i ≠ 0 → 0 < q (x i) (x i))"
+  },
+  {
+   "id": "HT2E",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "forall",
+   "goal_template": "∑ i, x i ≠ 0 → 0 < q (∑ i, x i) (∑ i, x i)"
+  },
+  {
+   "id": "selfprod4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "S × S for a smooth projective surface S over F_q (any p_g, any Kodaira dimension) satisfying the Tate conjecture for divisors over F̄_p, whose Frobenius on the transcendental part T (normalized) is generic: squarefree, no root of unity, no two roots with a root of unity as ratio; h^{4,0} = p_g² and the Tate corank of T ⊗ T over the liftable classes is rank T − 1, unbounded",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "deligne-purity",
+   "kind": "literature",
+   "conclusion": "Purity",
+   "world_types": [
+    "selfprod4-Fp"
+   ],
+   "hyp": "hPur",
+   "binder": "(hPur : PPur)",
+   "status_of_inputs": "E-conditional",
+   "source": "Deligne, La conjecture de Weil I, Publ. Math. IHÉS 43 (1974), Thm 1.6: the eigenvalues of the Frobenius on H²(S̄, ℚ_ℓ) are algebraic integers all of whose complex conjugates have absolute value q; after the twist (1), absolute value 1 under every complex embedding"
+  },
+  {
+   "id": "katz-messing",
+   "kind": "literature",
+   "conclusion": "KatzMessing",
+   "world_types": [
+    "selfprod4-Fp"
+   ],
+   "hyp": "hKM",
+   "binder": "(hKM : PKM)",
+   "status_of_inputs": "E-conditional",
+   "source": "Katz–Messing, Invent. Math. 23 (1974): over a finite field the Künneth projectors are algebraic (polynomials in the Frobenius graph); with the Lefschetz decomposition for surfaces (Grothendieck, Kleiman) and the Néron–Severi projector, the transcendental projector of h²(S) is algebraic, so the classes e_i of π^i cut to T ⊗ T are algebraic and Q(e_i, e_j) = tr(π^{j−i} | T), the power sums of the roots of the characteristic polynomial of π on T (Grothendieck–Lefschetz)"
+  },
+  {
+   "id": "frob-generic-hyp",
+   "kind": "literature",
+   "conclusion": "FrobGeneric",
+   "world_types": [
+    "selfprod4-Fp"
+   ],
+   "hyp": "hGen",
+   "binder": "(hGen : PGen)",
+   "status_of_inputs": "E-conditional",
+   "source": "the hypothesis of the type (checked exactly by gaimua.discover.endworld.generic); with it, over every finite extension the Frobenius on T is cyclic, its commutant is ℚ_ℓ[π] (Jacobson, Basic Algebra I, §3.10), and an algebraic class of T ⊗ T is a rational combination of the e_i (the Gram matrix of the e_i is rational and nondegenerate)"
+  },
+  {
+   "id": "hodge-index-tensor",
+   "kind": "literature",
+   "conclusion": "NSTensor",
+   "world_types": [
+    "selfprod4-Fp"
+   ],
+   "hyp": "hNS",
+   "binder": "(hNS : PNS)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem for surfaces in every characteristic (Grothendieck 1958; Kleiman 1968): the form is negative definite on primitive Néron–Severi classes; the tensor product of two negative definite forms is positive definite (MotiveBlocks.kron_sign_posDef); classes of NS ⊗ T and T ⊗ NS are not algebraic (push-pull of an algebraic class is algebraic, and T ∩ NS_ℓ = 0)"
+  },
+  {
+   "id": "weil-positivity",
+   "kind": "literature",
+   "conclusion": "WeilPiece",
+   "world_types": [
+    "selfprod4-Fp"
+   ],
+   "hyp": "hW",
+   "binder": "(hW : PW)",
+   "status_of_inputs": "E-conditional",
+   "source": "the primitive classes of h¹ ⊗ h³ ⊕ h³ ⊗ h¹ correspond, through the Lefschetz isomorphism, to endomorphisms of the Albanese variety; positivity of the Rosati involution (Weil 1948; Mumford, Abelian Varieties, §21, Thm 1) gives the sign"
+  },
+  {
+   "id": "lefschetz-class",
+   "kind": "literature",
+   "conclusion": "LefPiece",
+   "world_types": [
+    "selfprod4-Fp"
+   ],
+   "hyp": "hZ0",
+   "binder": "(hZ0 : PZ0)",
+   "status_of_inputs": "E-conditional",
+   "source": "the primitive class of (h⁰ ⊕ h² ⊕ h⁴)^{Lef} ⊗ (h⁰ ⊕ h² ⊕ h⁴)^{Lef}: z = h ⊗ h − d (pt ⊗ 1 + 1 ⊗ pt), d = h², with z² = 3d² > 0 (direct computation)"
+  },
+  {
+   "id": "piece-orth",
+   "kind": "literature",
+   "conclusion": "PieceOrth",
+   "world_types": [
+    "selfprod4-Fp"
+   ],
+   "hyp": "hOr",
+   "binder": "(hOr : POrth)",
+   "status_of_inputs": "E-conditional",
+   "source": "the sl₂-decomposition of h(S) ⊗ h(S) (Clebsch–Gordan): the primitive part of degree 4 is the sum of the four pieces above, mutually orthogonal (different Künneth components or orthogonal summands of P² ⊗ P²); the projectors are algebraic (Katz–Messing, Lefschetz for surfaces)"
+  },
+  {
+   "id": "frob-gram-analysis",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "selfprod4-Fp"
+   ],
+   "conclusion": "FrobGram",
+   "premises": [
+    {
+     "prop": "Purity",
+     "world": "self"
+    },
+    {
+     "prop": "KatzMessing",
+     "world": "self"
+    },
+    {
+     "prop": "FrobGeneric",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hFG ({0}) ({1}) ({2})",
+   "binders": [
+    "(PPur : Prop)",
+    "(PKM : Prop)",
+    "(PGen : Prop)",
+    "(hFG : PPur → PKM → PGen → 0 < d ∧ (∀ k, ‖lam k‖ = 1) ∧ (∀ i j, q (e i) (e j) = G i j) ∧ (∀ i j, (G i j : ℂ) = (d : ℂ) * ∑ k, lam k ^ (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ))) ∧ (∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → ∃ j, q y (e j) ≠ 0))"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis (to be written for the paper): V = numerical classes of T ⊗ T, e_i = π^i, d = 1, λ = the roots of the characteristic polynomial of π on T; nondegeneracy of the numerical classes on the piece (orthogonal summand of a nondegenerate space)"
+  },
+  {
+   "id": "purity-toeplitz",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "selfprod4-Fp"
+   ],
+   "conclusion": "TTpos",
+   "premises": [
+    {
+     "prop": "FrobGram",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge q e G d ({0}).1 lam ({0}).2.1 ({0}).2.2.1 ({0}).2.2.2.1 ({0}).2.2.2.2",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(n r : ℕ)",
+    "(e : Fin n → V)",
+    "(G : Fin n → Fin n → ℚ)",
+    "(d : ℚ)",
+    "(lam : Fin r → ℂ)",
+    "(x : Fin 4 → V)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_nonvacuous",
+   "provenance": "PurityToeplitz.lean (no semisimplicity of Frobenius; nogo_impure: purity is essential)"
+  },
+  {
+   "id": "selfprod-pieces",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "selfprod4-Fp"
+   ],
+   "conclusion": "PieceData",
+   "premises": [
+    {
+     "prop": "TTpos",
+     "world": "self"
+    },
+    {
+     "prop": "NSTensor",
+     "world": "self"
+    },
+    {
+     "prop": "WeilPiece",
+     "world": "self"
+    },
+    {
+     "prop": "LefPiece",
+     "world": "self"
+    },
+    {
+     "prop": "PieceOrth",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hPD ({0}) ({1}) ({2}) ({3}) ({4})",
+   "binders": [
+    "(PNS : Prop)",
+    "(PW : Prop)",
+    "(PZ0 : Prop)",
+    "(POrth : Prop)",
+    "(hPD : (∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → 0 < q y y) → PNS → PW → PZ0 → POrth → (∀ i j, i ≠ j → q (x i) (x j) = 0) ∧ (∀ i, x i ≠ 0 → 0 < q (x i) (x i)))"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis: x = the components of a primitive algebraic class of S × S in the four pieces (Lefschetz class, Weil piece, NS ⊗ NS, T ⊗ T); each nonzero component is positive"
+  },
+  {
+   "id": "selfprod-hodge",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "selfprod4-Fp"
+   ],
+   "conclusion": "HT2E",
+   "premises": [
+    {
+     "prop": "PieceData",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "fun h0 => GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos q x ({0}).1 ({0}).2 h0",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(n r : ℕ)",
+    "(e : Fin n → V)",
+    "(G : Fin n → Fin n → ℚ)",
+    "(d : ℚ)",
+    "(lam : Fin r → ℂ)",
+    "(x : Fin 4 → V)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.FermatRankTwo.pieces_nonvacuous",
+   "provenance": "FermatRankTwo.lean"
+  }
+ ]
+}

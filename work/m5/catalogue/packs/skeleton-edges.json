@@ -1,0 +1,86 @@
+{
+ "id": "skeleton-edges",
+ "version": "1",
+ "source": "method library skeletons as routable edges (§10.7, R-S1)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Core.Method.Families.Involution"
+ ],
+ "entries": [
+  {
+   "id": "Inv.positive-form",
+   "kind": "property",
+   "lean": "GaiMua.Method.Involution.c0",
+   "logic": "forall",
+   "goal_template": "GaiMua.Method.Involution.c0 {W}",
+   "solvable": true
+  },
+  {
+   "id": "Inv.adjoint",
+   "kind": "property",
+   "lean": "GaiMua.Method.Involution.c1",
+   "logic": "forall",
+   "goal_template": "GaiMua.Method.Involution.c1 {W}",
+   "solvable": true
+  },
+  {
+   "id": "Inv.multiplier",
+   "kind": "property",
+   "lean": "GaiMua.Method.Involution.c2",
+   "logic": "forall",
+   "goal_template": "GaiMua.Method.Involution.c2 {W}",
+   "solvable": true
+  },
+  {
+   "id": "Inv.eigen",
+   "kind": "property",
+   "lean": "GaiMua.Method.Involution.sound",
+   "logic": "forall",
+   "goal_template": "∀ (μ : ℂ) v, v ≠ 0 → ({W}).F v = μ • v → ‖μ‖ ^ 2 = ({W}).c"
+  },
+  {
+   "id": "Inv-inst",
+   "kind": "world-type",
+   "definition": "GaiMua.Method.Involution.Inst",
+   "note": "an instance of the positive-involution skeleton on a complex vector space",
+   "lifecycle": "active"
+  },
+  {
+   "id": "positivity.involution",
+   "kind": "edge",
+   "lean": "GaiMua.Method.Involution.sound",
+   "edge_kind": "skeleton",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "Inv-inst"
+   ],
+   "conclusion": "Inv.eigen",
+   "premises": [
+    {
+     "prop": "Inv.positive-form",
+     "world": "self"
+    },
+    {
+     "prop": "Inv.adjoint",
+     "world": "self"
+    },
+    {
+     "prop": "Inv.multiplier",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Method.Involution.sound {W} (GaiMua.Method.certified3.2 ⟨{0}, {1}, {2}⟩)",
+   "binders": [],
+   "status_of_inputs": "E",
+   "side_cost": 0,
+   "nonvacuous": "GaiMua.Method.Involution.nonvacuous",
+   "provenance": "Core/Method/Families/Involution.lean (Skeleton.apply through sound)",
+   "instance_example": "(⟨GaiMua.Method.Involution.std, LinearMap.id, LinearMap.id, 1⟩ : GaiMua.Method.Involution.Inst (Fin 2 → ℂ))"
+  }
+ ]
+}

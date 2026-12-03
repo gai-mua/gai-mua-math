@@ -1,0 +1,942 @@
+{
+ "id": "end-formal",
+ "version": "1",
+ "source": "P5.6: the End-type world formalized — every reasoning step is a Lean theorem (EndTypeAlg, ProductPieces, SigCriterion, SignedPerm, EndWorldFormal); the inputs are published results and the cycle-class/Künneth identifications",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.EndWorldFormal",
+  "GaiMua.Research.StandardConjectures.HodgeIndexSig"
+ ],
+ "entries": [
+  {
+   "id": "KunDec",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "(∀ x ∈ Prim, x = p0 x + p2 x) ∧ (∀ x ∈ Prim, q (p0 x) (p2 x) = 0) ∧ (∀ x ∈ Prim, q (p2 x) (p0 x) = 0)"
+  },
+  {
+   "id": "HodgeIdx",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "Matrix.transpose A₁ = A₁ ∧ Matrix.transpose A₂ = A₂ ∧ 0 < dotProduct h₁ (Matrix.mulVec A₁ h₁) ∧ 0 < dotProduct h₂ (Matrix.mulVec A₂ h₂) ∧ (∀ w, dotProduct w (Matrix.mulVec A₁ h₁) = 0 → w ≠ 0 → dotProduct w (Matrix.mulVec A₁ w) < 0) ∧ (∀ w, dotProduct w (Matrix.mulVec A₂ h₂) = 0 → w ≠ 0 → dotProduct w (Matrix.mulVec A₂ w) < 0)"
+  },
+  {
+   "id": "LefCoord",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "(∀ x ∈ Prim, ((q (p0 x) (p0 x) : ℚ) : ℝ) = 2 * ca x * cb x + Matrix.trace (Matrix.transpose (cM x) * A₁ * cM x * A₂)) ∧ (∀ x ∈ Prim, ca x • h₁ + Matrix.mulVec (cM x) (Matrix.mulVec A₂ h₂) = 0) ∧ (∀ x ∈ Prim, cb x • h₂ + Matrix.mulVec (Matrix.transpose (cM x)) (Matrix.mulVec A₁ h₁) = 0) ∧ (∀ x ∈ Prim, p0 x ≠ 0 → ca x ≠ 0 ∨ cb x ≠ 0 ∨ cM x ≠ 0)"
+  },
+  {
+   "id": "CupFrob",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "Qi * Q = 1 ∧ Q * Qi = 1 ∧ Matrix.transpose π * Q * π = Q"
+  },
+  {
+   "id": "EndReal",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "(∀ x ∈ Prim, ((q (p2 x) (p2 x) : ℚ) : K) = GaiMua.Research.StandardConjectures.EndTypeAlg.B Q Qi (ι (p2 x)) (ι (p2 x))) ∧ (∀ x ∈ Prim, ι (p2 x) ∈ Z) ∧ (∀ x ∈ Prim, ι (p2 x) = 0 → p2 x = 0)"
+  },
+  {
+   "id": "CycleFacts",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "(∀ φ ∈ Z, φ * π ^ n = π ^ n * φ) ∧ (∀ i : Fin r, π ^ (n * (i : ℕ)) ∈ Z) ∧ (∀ φ ∈ Z, ∀ ψ ∈ Z, ∃ t : ℚ, GaiMua.Research.StandardConjectures.EndTypeAlg.B Q Qi φ ψ = (t : K))"
+  },
+  {
+   "id": "Cyclic",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "Submodule.span K (Set.range fun i : Fin r => Matrix.mulVec ((π ^ n) ^ (i : ℕ)) v) = ⊤"
+  },
+  {
+   "id": "PurityD",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "(∀ k, Matrix.trace (π ^ k) = (s k : K)) ∧ (∀ k, norm (lam k) = 1) ∧ (∀ k, (s k : ℂ) = ∑ j, lam j ^ k)"
+  },
+  {
+   "id": "Generic",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "exists",
+   "goal_template": "Function.Injective fun j => lam j ^ n"
+  },
+  {
+   "id": "HS2S",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "logic": "forall",
+   "goal_template": "∀ x ∈ Prim, x ≠ 0 → 0 < q x x"
+  },
+  {
+   "id": "BaseModel",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.posDef_of_prim",
+   "logic": "exists",
+   "goal_template": "(∀ x, QP x = q x x) ∧ Prim = Set.univ"
+  },
+  {
+   "id": "BaseQF",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.posDef_of_prim",
+   "logic": "forall",
+   "goal_template": "QP.PosDef"
+  },
+  {
+   "id": "BlowData",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.blowup_HS",
+   "logic": "exists",
+   "goal_template": "sigNeg QN = k ∧ sigNeg QE = δ ∧ sigNeg QN' = k + δ ∧ QP.radical = ⊥ ∧ QP'.radical = ⊥ ∧ Nonempty (QuadraticMap.IsometryEquiv ((QN.prod QP).prod QE) (QN'.prod QP'))"
+  },
+  {
+   "id": "HSBl",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.blowup_HS",
+   "logic": "forall",
+   "goal_template": "QP'.PosDef"
+  },
+  {
+   "id": "QuotData",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.quotient_HS",
+   "logic": "exists",
+   "goal_template": "0 < dg ∧ (∀ x, QP' (f x) = dg * QX x) ∧ Function.Injective f"
+  },
+  {
+   "id": "HSQ",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.quotient_HS",
+   "logic": "forall",
+   "goal_template": "QX.PosDef"
+  },
+  {
+   "id": "DownData",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.blowdown_HS",
+   "logic": "exists",
+   "goal_template": "sigNeg QNf = k₂ ∧ sigNeg QEf = δ₂ ∧ sigNeg QNt = k₂ + δ₂ ∧ QPf.radical = ⊥ ∧ QX.radical = ⊥ ∧ Nonempty (QuadraticMap.IsometryEquiv ((QNf.prod QPf).prod QEf) (QNt.prod QX))"
+  },
+  {
+   "id": "HSXf",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.blowdown_HS",
+   "logic": "forall",
+   "goal_template": "QPf.PosDef"
+  },
+  {
+   "id": "surf2-b1-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "S × S for a smooth projective surface S over F_q with b₁ = 0 (no genericity assumed)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "surf2-gen-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "S × S, S with b₁ = 0 whose Frobenius on T(S) is generic over every F_{q^n} (distinct eigenvalues of π^n; type hypothesis)",
+   "lifecycle": "active",
+   "is_a": [
+    "surf2-b1-Fp"
+   ]
+  },
+  {
+   "id": "costa-quintic-sq",
+   "kind": "world-type",
+   "definition": "",
+   "note": "Z × Z, Z ⊂ P³_{F_4099} the quintic surface of Costa (thesis, NYU 2015, Example 1.24); h^{4,0}(Z × Z) = 16",
+   "lifecycle": "active",
+   "is_a": [
+    "surf2-b1-Fp"
+   ]
+  },
+  {
+   "id": "zywina-sq-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "S × S, S ⊂ P³_{F_q} a smooth surface of degree d ≥ 4 whose Frobenius polynomial on H²_prim has the maximal Galois group of Zywina's Theorem 1.1, and, for d odd, the sign ε = +1 (no forced root; for d even one forced root ±1); a proportion → 1 (d even), → 1/2 (d odd, Remark 1.3) of all smooth surfaces of degree d as q → ∞",
+   "lifecycle": "active",
+   "is_a": [
+    "surf2-b1-Fp"
+   ]
+  },
+  {
+   "id": "hilb2-gen-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "S^[2] for S as in surf2-gen-Fp",
+   "lifecycle": "active",
+   "is_a": [
+    "surf2-gen-Fp"
+   ]
+  },
+  {
+   "id": "hilb2-costa",
+   "kind": "world-type",
+   "definition": "",
+   "note": "Z^[2] for Costa's quintic surface Z; h^{4,0} = 10",
+   "lifecycle": "active",
+   "is_a": [
+    "costa-quintic-sq"
+   ]
+  },
+  {
+   "id": "hilb2-zywina",
+   "kind": "world-type",
+   "definition": "",
+   "note": "S^[2] for S as in zywina-sq-Fp",
+   "lifecycle": "active",
+   "is_a": [
+    "zywina-sq-Fp"
+   ]
+  },
+  {
+   "id": "join-gen-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "X_f = {f(x₀,x₁,x₂) = f(x₃,x₄,x₅)} ⊂ P⁵, f a smooth plane curve of degree m ≥ 3, q ≡ 1 mod 2m, with S_f = {f + x₃^m = 0} as in surf2-gen-Fp (Shioda–Katsura, Thm 1.7, Remark 1.10)",
+   "lifecycle": "active",
+   "is_a": [
+    "surf2-gen-Fp"
+   ]
+  },
+  {
+   "id": "kunneth-murre",
+   "kind": "literature",
+   "conclusion": "KunDec",
+   "world_types": [
+    "surf2-b1-Fp"
+   ],
+   "hyp": "hKD",
+   "binder": "(hKD : (∀ x ∈ Prim, x = p0 x + p2 x) ∧ (∀ x ∈ Prim, q (p0 x) (p2 x) = 0) ∧ (∀ x ∈ Prim, q (p2 x) (p0 x) = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Künneth decomposition of the primitive algebraic classes of S × S (b₁ = 0): H⁴ = H⁰⊗H⁴ ⊕ H²⊗H² ⊕ H⁴⊗H⁰ with H² = NS_ℓ ⊕ T; the Künneth projectors of a surface are algebraic (Murre, J. reine angew. Math. 409 (1990); Katz–Messing, Invent. Math. 23 (1974)), and so is the projector onto NS (nondegenerate intersection form), hence onto T; p0 = the part in H⁰⊗H⁴ ⊕ H⁴⊗H⁰ ⊕ NS⊗NS, p2 = the part in T⊗T; the NS⊗T and T⊗NS parts of an algebraic class vanish (y_*(D^∨) is an algebraic class of H² lying in T, and T ∩ NS_ℓ = 0); L·x = 0 splits since h·T = 0; the pieces are orthogonal (Künneth, T ⊥ NS)"
+  },
+  {
+   "id": "hodge-index-S",
+   "kind": "literature",
+   "conclusion": "HodgeIdx",
+   "world_types": [
+    "surf2-b1-Fp"
+   ],
+   "hyp": "hHI",
+   "binder": "(hHI : Matrix.transpose A₁ = A₁ ∧ Matrix.transpose A₂ = A₂ ∧ 0 < dotProduct h₁ (Matrix.mulVec A₁ h₁) ∧ 0 < dotProduct h₂ (Matrix.mulVec A₂ h₂) ∧ (∀ w, dotProduct w (Matrix.mulVec A₁ h₁) = 0 → w ≠ 0 → dotProduct w (Matrix.mulVec A₁ w) < 0) ∧ (∀ w, dotProduct w (Matrix.mulVec A₂ h₂) = 0 → w ≠ 0 → dotProduct w (Matrix.mulVec A₂ w) < 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem for surfaces in every characteristic (Grothendieck, Sur une note de Mattuck–Tate, 1958): on NS(S) ⊗ ℝ, h² > 0 for h ample and the form is negative definite on h^⊥"
+  },
+  {
+   "id": "kunneth-coords",
+   "kind": "literature",
+   "conclusion": "LefCoord",
+   "world_types": [
+    "surf2-b1-Fp"
+   ],
+   "hyp": "hLC",
+   "binder": "(hLC : (∀ x ∈ Prim, ((q (p0 x) (p0 x) : ℚ) : ℝ) = 2 * ca x * cb x + Matrix.trace (Matrix.transpose (cM x) * A₁ * cM x * A₂)) ∧ (∀ x ∈ Prim, ca x • h₁ + Matrix.mulVec (cM x) (Matrix.mulVec A₂ h₂) = 0) ∧ (∀ x ∈ Prim, cb x • h₂ + Matrix.mulVec (Matrix.transpose (cM x)) (Matrix.mulVec A₁ h₁) = 0) ∧ (∀ x ∈ Prim, p0 x ≠ 0 → ca x ≠ 0 ∨ cb x ≠ 0 ∨ cM x ≠ 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "Künneth for the cup product on S × S: x = a(1⊗pt) + b(pt⊗1) + M (M ∈ NS⊗NS), x² = 2ab + tr(MᵀA₁MA₂), and L·x = 0 for L = h₁⊗1 + 1⊗h₂ (every ample class of S × S with b₁ = 0) iff a h₁ + M A₂ h₂ = 0 and b h₂ + Mᵀ A₁ h₁ = 0"
+  },
+  {
+   "id": "poincare-frobenius",
+   "kind": "literature",
+   "conclusion": "CupFrob",
+   "world_types": [
+    "surf2-b1-Fp"
+   ],
+   "hyp": "hCF",
+   "binder": "(hCF : Qi * Q = 1 ∧ Q * Qi = 1 ∧ Matrix.transpose π * Q * π = Q)",
+   "status_of_inputs": "E-conditional",
+   "source": "Poincaré duality on T ⊂ H²(S̄, ℚ_ℓ(1)) (nondegenerate cup product Q, invertible) and compatibility of the Frobenius with the cup product: π is an isometry of Q (SGA 4½, Cycle; Milne, Étale cohomology VI)"
+  },
+  {
+   "id": "cycle-class-end",
+   "kind": "literature",
+   "conclusion": "EndReal",
+   "world_types": [
+    "surf2-b1-Fp"
+   ],
+   "hyp": "hER",
+   "binder": "(hER : (∀ x ∈ Prim, ((q (p2 x) (p2 x) : ℚ) : K) = GaiMua.Research.StandardConjectures.EndTypeAlg.B Q Qi (ι (p2 x)) (ι (p2 x))) ∧ (∀ x ∈ Prim, ι (p2 x) ∈ Z) ∧ (∀ x ∈ Prim, ι (p2 x) = 0 → p2 x = 0))",
+   "status_of_inputs": "E-conditional",
+   "source": "the cycle class map on homological classes of T⊗T, composed with Künneth and Poincaré duality, T⊗T ≅ End(T), y ↦ φ_y, takes the cup product to tr(φ_y Q⁻¹φ_{y'}ᵀQ) (direct computation: ⟨a⊗b, c⊗d⟩ = Q(a,c)Q(b,d)); Z = the image of the algebraic classes; injective by definition of homological equivalence"
+  },
+  {
+   "id": "tate-graph-integrality",
+   "kind": "literature",
+   "conclusion": "CycleFacts",
+   "world_types": [
+    "surf2-b1-Fp"
+   ],
+   "hyp": "hCY",
+   "binder": "(hCY : (∀ φ ∈ Z, φ * π ^ n = π ^ n * φ) ∧ (∀ i : Fin r, π ^ (n * (i : ℕ)) ∈ Z) ∧ (∀ φ ∈ Z, ∀ ψ ∈ Z, ∃ t : ℚ, GaiMua.Research.StandardConjectures.EndTypeAlg.B Q Qi φ ψ = (t : K)))",
+   "status_of_inputs": "E-conditional",
+   "source": "an algebraic class defined over F_{q^n} is fixed by the Frobenius π^n ⊗ π^n, i.e. φ commutes with π^n; the graphs of the powers of the Frobenius morphism are algebraic and their T⊗T parts are algebraic (algebraic projectors), with φ = π^{ni}; intersection numbers of cycles are integers (Fulton, Intersection theory, §16)"
+  },
+  {
+   "id": "jacobson-cyclic",
+   "kind": "literature",
+   "conclusion": "Cyclic",
+   "world_types": [
+    "surf2-gen-Fp",
+    "costa-quintic-sq",
+    "zywina-sq-Fp"
+   ],
+   "hyp": "hCyc",
+   "binder": "(hCyc : Submodule.span K (Set.range fun i : Fin r => Matrix.mulVec ((π ^ n) ^ (i : ℕ)) v) = ⊤)",
+   "status_of_inputs": "E-conditional",
+   "source": "a matrix with distinct eigenvalues has a cyclic vector (Jacobson, Basic Algebra I, §3.10); π^n has distinct eigenvalues on T by the genericity of the type"
+  },
+  {
+   "id": "deligne-gl",
+   "kind": "literature",
+   "conclusion": "PurityD",
+   "world_types": [
+    "surf2-b1-Fp"
+   ],
+   "hyp": "hPu",
+   "binder": "(hPu : (∀ k, Matrix.trace (π ^ k) = (s k : K)) ∧ (∀ k, norm (lam k) = 1) ∧ (∀ k, (s k : ℂ) = ∑ j, lam j ^ k))",
+   "status_of_inputs": "E-conditional",
+   "source": "Grothendieck–Lefschetz trace formula: tr(π^k | T) is rational (the characteristic polynomial of the Frobenius on H² and on NS is rational); Deligne, La conjecture de Weil I (1974), Thm 1.6: the eigenvalues λ_j have absolute value 1 after the twist (1), under every complex embedding"
+  },
+  {
+   "id": "generic-type",
+   "kind": "literature",
+   "conclusion": "Generic",
+   "world_types": [
+    "surf2-gen-Fp"
+   ],
+   "hyp": "hGe",
+   "binder": "(hGe : Function.Injective fun j => lam j ^ n)",
+   "status_of_inputs": "E-conditional",
+   "source": "the hypothesis of the type (no two eigenvalues of π on T with a root of unity as ratio, none a root of unity; decided exactly by gaimua.discover.endworld.generic)"
+  },
+  {
+   "id": "costa-galois",
+   "kind": "literature",
+   "conclusion": "Generic",
+   "world_types": [
+    "costa-quintic-sq"
+   ],
+   "hyp": "hGe",
+   "binder": "(hGe : Function.Injective fun j => lam j ^ n)",
+   "status_of_inputs": "E-conditional",
+   "source": "the zeta function of Z (Costa, PhD thesis NYU 2015, Example 1.24, controlled reduction): R(t) of degree 52 on H²_prim, reciprocal, pure and Hodge–Newton consistent (engine checks, exact); Gal(R) = W₅₂ certified by Dedekind's theorem on the factorization patterns mod ℓ = 167 ([52], a negative 26-cycle), 37 ([1,1,50], a 25-cycle), 43 (a 19-cycle after the 5th power), 13 (an odd-weight sign element) and Jordan's theorem (gaimua.discover.frobgal.certify_wn); the relation module of the roots is Gal-stable, hence 0 (SignedPerm.no_relation; Kowalski, IMRN 2008): no root of unity, no root-of-unity ratio; R is irreducible, so ρ = 1 and T = H²_prim"
+  },
+  {
+   "id": "zywina-generic",
+   "kind": "literature",
+   "conclusion": "Generic",
+   "world_types": [
+    "zywina-sq-Fp"
+   ],
+   "hyp": "hGe",
+   "binder": "(hGe : Function.Injective fun j => lam j ^ n)",
+   "status_of_inputs": "E-conditional",
+   "source": "Gal(P_S) maximal (type hypothesis; Zywina, Galois groups arising from families with big orthogonal monodromy, arXiv:2001.07273, Thm 1.1, Remark 1.3): on the n ≥ 10 non-forced pairs of roots the group contains all permutations and all even sign changes, so their relation module is 0 (SignedPerm.no_relation): none is a root of unity and no ratio of two of them is one; the at most one forced root ±1 (d even) is not a root-of-unity multiple of another root; hence the eigenvalues of every π^n on T are distinct (whether or not the forced class is algebraic); ρ ≤ 2"
+  },
+  {
+   "id": "selfprod-HS",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "surf2-b1-Fp"
+   ],
+   "conclusion": "HS2S",
+   "premises": [
+    {
+     "prop": "KunDec",
+     "world": "self"
+    },
+    {
+     "prop": "HodgeIdx",
+     "world": "self"
+    },
+    {
+     "prop": "LefCoord",
+     "world": "self"
+    },
+    {
+     "prop": "CupFrob",
+     "world": "self"
+    },
+    {
+     "prop": "EndReal",
+     "world": "self"
+    },
+    {
+     "prop": "CycleFacts",
+     "world": "self"
+    },
+    {
+     "prop": "Cyclic",
+     "world": "self"
+    },
+    {
+     "prop": "PurityD",
+     "world": "self"
+    },
+    {
+     "prop": "Generic",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.EndWorldFormal.selfprod_HS q Prim p0 p2 ({0}).1 ({0}).2.1 ({0}).2.2 A₁ A₂ h₁ h₂ ({1}).1 ({1}).2.1 ({1}).2.2.1 ({1}).2.2.2.1 ({1}).2.2.2.2.1 ({1}).2.2.2.2.2 ca cb cM ({2}).1 ({2}).2.1 ({2}).2.2.1 ({2}).2.2.2 Q Qi π ({3}).1 ({3}).2.1 ({3}).2.2 Z ι ({4}).1 ({4}).2.1 ({4}).2.2 n ({5}).1 ({5}).2.1 ({5}).2.2 v ({6}) s ({7}).1 lam ({7}).2.1 ({7}).2.2 ({8})",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(Prim : Set V)",
+    "(p0 p2 : V → V)",
+    "(ρ₁ ρ₂ : ℕ)",
+    "(A₁ : Matrix (Fin ρ₁) (Fin ρ₁) ℝ)",
+    "(A₂ : Matrix (Fin ρ₂) (Fin ρ₂) ℝ)",
+    "(h₁ : Fin ρ₁ → ℝ)",
+    "(h₂ : Fin ρ₂ → ℝ)",
+    "(ca cb : V → ℝ)",
+    "(cM : V → Matrix (Fin ρ₁) (Fin ρ₂) ℝ)",
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(r : ℕ)",
+    "(Q Qi π : Matrix (Fin r) (Fin r) K)",
+    "(Z : Set (Matrix (Fin r) (Fin r) K))",
+    "(ι : V → Matrix (Fin r) (Fin r) K)",
+    "(n : ℕ)",
+    "(v : Fin r → K)",
+    "(s : ℕ → ℚ)",
+    "(lam : Fin r → ℂ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.EndWorldFormal.endtype_nonvacuous",
+   "provenance": "EndWorldFormal.lean (ProductPieces.lefns_pos, EndTypeAlg.endtype_alg_pos)"
+  },
+  {
+   "id": "base-model",
+   "kind": "literature",
+   "conclusion": "BaseModel",
+   "world_types": [
+    "hilb2-gen-Fp",
+    "hilb2-costa",
+    "hilb2-zywina",
+    "join-gen-Fp"
+   ],
+   "hyp": "hBM",
+   "binder": "(hBM : (∀ x, QP x = q x x) ∧ Prim = Set.univ)",
+   "status_of_inputs": "E-conditional",
+   "source": "V = the homological primitive classes of codimension 2 of S × S; by the positivity just proved they coincide with the numerical ones (Ancona, Standard conjectures for abelian fourfolds, Prop 3.11, Cor 3.12; Lieberman), and QP is the intersection form on Z²_prim,num(S × S)"
+  },
+  {
+   "id": "qf-bridge",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.posDef_of_prim",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "hilb2-gen-Fp",
+    "hilb2-costa",
+    "hilb2-zywina",
+    "join-gen-Fp"
+   ],
+   "conclusion": "BaseQF",
+   "premises": [
+    {
+     "prop": "HS2S",
+     "world": "self"
+    },
+    {
+     "prop": "BaseModel",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.EndWorldFormal.posDef_of_prim q QP Prim ({1}).1 ({1}).2 ({0})",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(Prim : Set V)",
+    "(p0 p2 : V → V)",
+    "(ρ₁ ρ₂ : ℕ)",
+    "(A₁ : Matrix (Fin ρ₁) (Fin ρ₁) ℝ)",
+    "(A₂ : Matrix (Fin ρ₂) (Fin ρ₂) ℝ)",
+    "(h₁ : Fin ρ₁ → ℝ)",
+    "(h₂ : Fin ρ₂ → ℝ)",
+    "(ca cb : V → ℝ)",
+    "(cM : V → Matrix (Fin ρ₁) (Fin ρ₂) ℝ)",
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(r : ℕ)",
+    "(Q Qi π : Matrix (Fin r) (Fin r) K)",
+    "(Z : Set (Matrix (Fin r) (Fin r) K))",
+    "(ι : V → Matrix (Fin r) (Fin r) K)",
+    "(n : ℕ)",
+    "(v : Fin r → K)",
+    "(s : ℕ → ℚ)",
+    "(lam : Fin r → ℂ)",
+    "[FiniteDimensional ℚ V]",
+    "(M₁ M₃ M₄ M₅ M₆ : Type)",
+    "[AddCommGroup M₁]",
+    "[Module ℚ M₁]",
+    "[FiniteDimensional ℚ M₁]",
+    "[AddCommGroup M₃]",
+    "[Module ℚ M₃]",
+    "[FiniteDimensional ℚ M₃]",
+    "[AddCommGroup M₄]",
+    "[Module ℚ M₄]",
+    "[FiniteDimensional ℚ M₄]",
+    "[AddCommGroup M₅]",
+    "[Module ℚ M₅]",
+    "[FiniteDimensional ℚ M₅]",
+    "[AddCommGroup M₆]",
+    "[Module ℚ M₆]",
+    "[FiniteDimensional ℚ M₆]",
+    "(QN : QuadraticForm ℚ M₁)",
+    "(QP : QuadraticForm ℚ V)",
+    "(QE : QuadraticForm ℚ M₃)",
+    "(QN' : QuadraticForm ℚ M₄)",
+    "(QP' : QuadraticForm ℚ M₅)",
+    "(QX : QuadraticForm ℚ M₆)",
+    "(k δ : ℕ)",
+    "(f : M₆ →ₗ[ℚ] M₅)",
+    "(dg : ℚ)",
+    "(N₁ N₃ N₄ N₅ : Type)",
+    "[AddCommGroup N₁]",
+    "[Module ℚ N₁]",
+    "[FiniteDimensional ℚ N₁]",
+    "[AddCommGroup N₃]",
+    "[Module ℚ N₃]",
+    "[FiniteDimensional ℚ N₃]",
+    "[AddCommGroup N₄]",
+    "[Module ℚ N₄]",
+    "[FiniteDimensional ℚ N₄]",
+    "[AddCommGroup N₅]",
+    "[Module ℚ N₅]",
+    "[FiniteDimensional ℚ N₅]",
+    "(QNf : QuadraticForm ℚ N₁)",
+    "(QPf : QuadraticForm ℚ N₅)",
+    "(QEf : QuadraticForm ℚ N₃)",
+    "(QNt : QuadraticForm ℚ N₄)",
+    "(k₂ δ₂ : ℕ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.EndWorldFormal.endtype_nonvacuous",
+   "provenance": "EndWorldFormal.lean"
+  },
+  {
+   "id": "blowup-diag",
+   "kind": "literature",
+   "conclusion": "BlowData",
+   "world_types": [
+    "hilb2-gen-Fp",
+    "hilb2-costa",
+    "hilb2-zywina"
+   ],
+   "hyp": "hBD",
+   "binder": "(hBD : sigNeg QN = k ∧ sigNeg QE = δ ∧ sigNeg QN' = k + δ ∧ QP.radical = ⊥ ∧ QP'.radical = ⊥ ∧ Nonempty (QuadraticMap.IsometryEquiv ((QN.prod QP).prod QE) (QN'.prod QP')))",
+   "status_of_inputs": "E-conditional",
+   "source": "Y = Bl_Δ(S × S): Z²_num(Y) ≅ Z²_num(S × S) ⊕ NS(Δ) isometrically, the second summand with the form −Q_S (blow-up formula for Chow motives, Manin, Mat. Sb. 77 (1968); Fulton, Intersection theory, Prop 6.7; self-intersection E|_E = O(−1)); sigNeg(−Q_S) = 1 (Hodge index on Δ ≅ S, read as HodgeIndexSig.sigNeg_neg_eq_one), δ = 1; Z² = L·Z¹ ⊕ Z²_prim on S × S and on Y (EndWorldFormal.numerical_lefschetz2, Hodge index for divisors), sigNeg(L·Z¹) = ρ₁ − 1 (HodgeIndexSig.sigNeg_eq_pred, Hodge index for D ↦ D²L², Kleiman, Dix exposés 1968) with ρ₁(Y) = ρ₁(S × S) + 1; the primitive parts are nondegenerate (numerical classes)"
+  },
+  {
+   "id": "blowup-HS",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.blowup_HS",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "hilb2-gen-Fp",
+    "hilb2-costa",
+    "hilb2-zywina",
+    "join-gen-Fp"
+   ],
+   "conclusion": "HSBl",
+   "premises": [
+    {
+     "prop": "BaseQF",
+     "world": "self"
+    },
+    {
+     "prop": "BlowData",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.EndWorldFormal.blowup_HS QN QP QE QN' QP' k δ ({1}).1 ({1}).2.1 ({1}).2.2.1 (Classical.choice ({1}).2.2.2.2.2) ({1}).2.2.2.1 ({1}).2.2.2.2.1 ({0})",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(Prim : Set V)",
+    "(p0 p2 : V → V)",
+    "(ρ₁ ρ₂ : ℕ)",
+    "(A₁ : Matrix (Fin ρ₁) (Fin ρ₁) ℝ)",
+    "(A₂ : Matrix (Fin ρ₂) (Fin ρ₂) ℝ)",
+    "(h₁ : Fin ρ₁ → ℝ)",
+    "(h₂ : Fin ρ₂ → ℝ)",
+    "(ca cb : V → ℝ)",
+    "(cM : V → Matrix (Fin ρ₁) (Fin ρ₂) ℝ)",
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(r : ℕ)",
+    "(Q Qi π : Matrix (Fin r) (Fin r) K)",
+    "(Z : Set (Matrix (Fin r) (Fin r) K))",
+    "(ι : V → Matrix (Fin r) (Fin r) K)",
+    "(n : ℕ)",
+    "(v : Fin r → K)",
+    "(s : ℕ → ℚ)",
+    "(lam : Fin r → ℂ)",
+    "[FiniteDimensional ℚ V]",
+    "(M₁ M₃ M₄ M₅ M₆ : Type)",
+    "[AddCommGroup M₁]",
+    "[Module ℚ M₁]",
+    "[FiniteDimensional ℚ M₁]",
+    "[AddCommGroup M₃]",
+    "[Module ℚ M₃]",
+    "[FiniteDimensional ℚ M₃]",
+    "[AddCommGroup M₄]",
+    "[Module ℚ M₄]",
+    "[FiniteDimensional ℚ M₄]",
+    "[AddCommGroup M₅]",
+    "[Module ℚ M₅]",
+    "[FiniteDimensional ℚ M₅]",
+    "[AddCommGroup M₆]",
+    "[Module ℚ M₆]",
+    "[FiniteDimensional ℚ M₆]",
+    "(QN : QuadraticForm ℚ M₁)",
+    "(QP : QuadraticForm ℚ V)",
+    "(QE : QuadraticForm ℚ M₃)",
+    "(QN' : QuadraticForm ℚ M₄)",
+    "(QP' : QuadraticForm ℚ M₅)",
+    "(QX : QuadraticForm ℚ M₆)",
+    "(k δ : ℕ)",
+    "(f : M₆ →ₗ[ℚ] M₅)",
+    "(dg : ℚ)",
+    "(N₁ N₃ N₄ N₅ : Type)",
+    "[AddCommGroup N₁]",
+    "[Module ℚ N₁]",
+    "[FiniteDimensional ℚ N₁]",
+    "[AddCommGroup N₃]",
+    "[Module ℚ N₃]",
+    "[FiniteDimensional ℚ N₃]",
+    "[AddCommGroup N₄]",
+    "[Module ℚ N₄]",
+    "[FiniteDimensional ℚ N₄]",
+    "[AddCommGroup N₅]",
+    "[Module ℚ N₅]",
+    "[FiniteDimensional ℚ N₅]",
+    "(QNf : QuadraticForm ℚ N₁)",
+    "(QPf : QuadraticForm ℚ N₅)",
+    "(QEf : QuadraticForm ℚ N₃)",
+    "(QNt : QuadraticForm ℚ N₄)",
+    "(k₂ δ₂ : ℕ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.EndWorldFormal.endtype_nonvacuous",
+   "provenance": "EndWorldFormal.lean (SigCriterion)"
+  },
+  {
+   "id": "hilb-quotient",
+   "kind": "literature",
+   "conclusion": "QuotData",
+   "world_types": [
+    "hilb2-gen-Fp",
+    "hilb2-costa",
+    "hilb2-zywina"
+   ],
+   "hyp": "hQD",
+   "binder": "(hQD : 0 < dg ∧ (∀ x, QP' (f x) = dg * QX x) ∧ Function.Injective f)",
+   "status_of_inputs": "E-conditional",
+   "source": "S^[2] ≅ Bl_Δ(S × S)/S₂ (Fogarty, Amer. J. Math. 90 (1968); Beauville 1983, §6): the pull-back f : Z²_prim,num(S^[2]) → Z²_prim,num(Bl_Δ) (Fulton, Example 1.7.6) is injective, maps primitive to primitive for the pulled-back ample class, and multiplies the form by 2"
+  },
+  {
+   "id": "quotient-HS",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.quotient_HS",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "hilb2-gen-Fp",
+    "hilb2-costa",
+    "hilb2-zywina",
+    "join-gen-Fp"
+   ],
+   "conclusion": "HSQ",
+   "premises": [
+    {
+     "prop": "HSBl",
+     "world": "self"
+    },
+    {
+     "prop": "QuotData",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.EndWorldFormal.quotient_HS QX QP' f dg ({1}).1 ({1}).2.1 ({1}).2.2 ({0})",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(Prim : Set V)",
+    "(p0 p2 : V → V)",
+    "(ρ₁ ρ₂ : ℕ)",
+    "(A₁ : Matrix (Fin ρ₁) (Fin ρ₁) ℝ)",
+    "(A₂ : Matrix (Fin ρ₂) (Fin ρ₂) ℝ)",
+    "(h₁ : Fin ρ₁ → ℝ)",
+    "(h₂ : Fin ρ₂ → ℝ)",
+    "(ca cb : V → ℝ)",
+    "(cM : V → Matrix (Fin ρ₁) (Fin ρ₂) ℝ)",
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(r : ℕ)",
+    "(Q Qi π : Matrix (Fin r) (Fin r) K)",
+    "(Z : Set (Matrix (Fin r) (Fin r) K))",
+    "(ι : V → Matrix (Fin r) (Fin r) K)",
+    "(n : ℕ)",
+    "(v : Fin r → K)",
+    "(s : ℕ → ℚ)",
+    "(lam : Fin r → ℂ)",
+    "[FiniteDimensional ℚ V]",
+    "(M₁ M₃ M₄ M₅ M₆ : Type)",
+    "[AddCommGroup M₁]",
+    "[Module ℚ M₁]",
+    "[FiniteDimensional ℚ M₁]",
+    "[AddCommGroup M₃]",
+    "[Module ℚ M₃]",
+    "[FiniteDimensional ℚ M₃]",
+    "[AddCommGroup M₄]",
+    "[Module ℚ M₄]",
+    "[FiniteDimensional ℚ M₄]",
+    "[AddCommGroup M₅]",
+    "[Module ℚ M₅]",
+    "[FiniteDimensional ℚ M₅]",
+    "[AddCommGroup M₆]",
+    "[Module ℚ M₆]",
+    "[FiniteDimensional ℚ M₆]",
+    "(QN : QuadraticForm ℚ M₁)",
+    "(QP : QuadraticForm ℚ V)",
+    "(QE : QuadraticForm ℚ M₃)",
+    "(QN' : QuadraticForm ℚ M₄)",
+    "(QP' : QuadraticForm ℚ M₅)",
+    "(QX : QuadraticForm ℚ M₆)",
+    "(k δ : ℕ)",
+    "(f : M₆ →ₗ[ℚ] M₅)",
+    "(dg : ℚ)",
+    "(N₁ N₃ N₄ N₅ : Type)",
+    "[AddCommGroup N₁]",
+    "[Module ℚ N₁]",
+    "[FiniteDimensional ℚ N₁]",
+    "[AddCommGroup N₃]",
+    "[Module ℚ N₃]",
+    "[FiniteDimensional ℚ N₃]",
+    "[AddCommGroup N₄]",
+    "[Module ℚ N₄]",
+    "[FiniteDimensional ℚ N₄]",
+    "[AddCommGroup N₅]",
+    "[Module ℚ N₅]",
+    "[FiniteDimensional ℚ N₅]",
+    "(QNf : QuadraticForm ℚ N₁)",
+    "(QPf : QuadraticForm ℚ N₅)",
+    "(QEf : QuadraticForm ℚ N₃)",
+    "(QNt : QuadraticForm ℚ N₄)",
+    "(k₂ δ₂ : ℕ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.EndWorldFormal.endtype_nonvacuous",
+   "provenance": "EndWorldFormal.lean"
+  },
+  {
+   "id": "sk-blowup",
+   "kind": "literature",
+   "conclusion": "BlowData",
+   "world_types": [
+    "join-gen-Fp"
+   ],
+   "hyp": "hBD",
+   "binder": "(hBD : sigNeg QN = k ∧ sigNeg QE = δ ∧ sigNeg QN' = k + δ ∧ QP.radical = ⊥ ∧ QP'.radical = ⊥ ∧ Nonempty (QuadraticMap.IsometryEquiv ((QN.prod QP).prod QE) (QN'.prod QP')))",
+   "status_of_inputs": "E-conditional",
+   "source": "Shioda–Katsura, On Fermat varieties, Tôhoku Math. J. 31 (1979), Thm 1.7 and Remark 1.10 (for f(x) + g(y), g = −f): Y = Bl_{C×C}(S_f × S_g), C = C_f the plane curve, a surface center; blow-up formula as in blowup-diag with E = NS(C × C), form −Q, sigNeg = 1 (Hodge index on C × C, HodgeIndexSig.sigNeg_neg_eq_one), δ = 1"
+  },
+  {
+   "id": "sk-quotient",
+   "kind": "literature",
+   "conclusion": "QuotData",
+   "world_types": [
+    "join-gen-Fp"
+   ],
+   "hyp": "hQD",
+   "binder": "(hQD : 0 < dg ∧ (∀ x, QP' (f x) = dg * QX x) ∧ Function.Injective f)",
+   "status_of_inputs": "E-conditional",
+   "source": "Shioda–Katsura Lemma 1.4: Y/μ_m is nonsingular; the pull-back along Y → Y/μ_m is injective on numerical classes, primitive to primitive, and multiplies the form by m (Fulton, Example 1.7.6)"
+  },
+  {
+   "id": "sk-blowdown",
+   "kind": "literature",
+   "conclusion": "DownData",
+   "world_types": [
+    "join-gen-Fp"
+   ],
+   "hyp": "hDD",
+   "binder": "(hDD : sigNeg QNf = k₂ ∧ sigNeg QEf = δ₂ ∧ sigNeg QNt = k₂ + δ₂ ∧ QPf.radical = ⊥ ∧ QX.radical = ⊥ ∧ Nonempty (QuadraticMap.IsometryEquiv ((QNf.prod QPf).prod QEf) (QNt.prod QX)))",
+   "status_of_inputs": "E-conditional",
+   "source": "Shioda–Katsura Lemma 1.6, Thm 1.7, Prop 2.4 (2.8): Y/μ_m ≅ Bl_{C_x ⊔ C_y}(X_f), two disjoint smooth curves; Z²_num(Y/μ_m) ≅ Z²_num(X_f) ⊕ E₁ ⊕ E₂, each E_i the plane of the fibre class and j_*ξ with the form −2xy + g y² (sigNeg 1, EndWorldFormal.sigNeg_curve_block), δ₂ = 2 (SigCriterion.sigNeg_prod); ρ₁ rises by 2; X_f is a smooth hypersurface"
+  },
+  {
+   "id": "blowdown-HS",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.EndWorldFormal.blowdown_HS",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "join-gen-Fp"
+   ],
+   "conclusion": "HSXf",
+   "premises": [
+    {
+     "prop": "HSQ",
+     "world": "self"
+    },
+    {
+     "prop": "DownData",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.EndWorldFormal.blowdown_HS QNf QPf QEf QNt QX k₂ δ₂ ({1}).1 ({1}).2.1 ({1}).2.2.1 (Classical.choice ({1}).2.2.2.2.2) ({1}).2.2.2.1 ({1}).2.2.2.2.1 ({0})",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(Prim : Set V)",
+    "(p0 p2 : V → V)",
+    "(ρ₁ ρ₂ : ℕ)",
+    "(A₁ : Matrix (Fin ρ₁) (Fin ρ₁) ℝ)",
+    "(A₂ : Matrix (Fin ρ₂) (Fin ρ₂) ℝ)",
+    "(h₁ : Fin ρ₁ → ℝ)",
+    "(h₂ : Fin ρ₂ → ℝ)",
+    "(ca cb : V → ℝ)",
+    "(cM : V → Matrix (Fin ρ₁) (Fin ρ₂) ℝ)",
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(r : ℕ)",
+    "(Q Qi π : Matrix (Fin r) (Fin r) K)",
+    "(Z : Set (Matrix (Fin r) (Fin r) K))",
+    "(ι : V → Matrix (Fin r) (Fin r) K)",
+    "(n : ℕ)",
+    "(v : Fin r → K)",
+    "(s : ℕ → ℚ)",
+    "(lam : Fin r → ℂ)",
+    "[FiniteDimensional ℚ V]",
+    "(M₁ M₃ M₄ M₅ M₆ : Type)",
+    "[AddCommGroup M₁]",
+    "[Module ℚ M₁]",
+    "[FiniteDimensional ℚ M₁]",
+    "[AddCommGroup M₃]",
+    "[Module ℚ M₃]",
+    "[FiniteDimensional ℚ M₃]",
+    "[AddCommGroup M₄]",
+    "[Module ℚ M₄]",
+    "[FiniteDimensional ℚ M₄]",
+    "[AddCommGroup M₅]",
+    "[Module ℚ M₅]",
+    "[FiniteDimensional ℚ M₅]",
+    "[AddCommGroup M₆]",
+    "[Module ℚ M₆]",
+    "[FiniteDimensional ℚ M₆]",
+    "(QN : QuadraticForm ℚ M₁)",
+    "(QP : QuadraticForm ℚ V)",
+    "(QE : QuadraticForm ℚ M₃)",
+    "(QN' : QuadraticForm ℚ M₄)",
+    "(QP' : QuadraticForm ℚ M₅)",
+    "(QX : QuadraticForm ℚ M₆)",
+    "(k δ : ℕ)",
+    "(f : M₆ →ₗ[ℚ] M₅)",
+    "(dg : ℚ)",
+    "(N₁ N₃ N₄ N₅ : Type)",
+    "[AddCommGroup N₁]",
+    "[Module ℚ N₁]",
+    "[FiniteDimensional ℚ N₁]",
+    "[AddCommGroup N₃]",
+    "[Module ℚ N₃]",
+    "[FiniteDimensional ℚ N₃]",
+    "[AddCommGroup N₄]",
+    "[Module ℚ N₄]",
+    "[FiniteDimensional ℚ N₄]",
+    "[AddCommGroup N₅]",
+    "[Module ℚ N₅]",
+    "[FiniteDimensional ℚ N₅]",
+    "(QNf : QuadraticForm ℚ N₁)",
+    "(QPf : QuadraticForm ℚ N₅)",
+    "(QEf : QuadraticForm ℚ N₃)",
+    "(QNt : QuadraticForm ℚ N₄)",
+    "(k₂ δ₂ : ℕ)",
+    "(N₁ N₃ N₄ N₅ : Type)",
+    "[AddCommGroup N₁]",
+    "[Module ℚ N₁]",
+    "[FiniteDimensional ℚ N₁]",
+    "[AddCommGroup N₃]",
+    "[Module ℚ N₃]",
+    "[FiniteDimensional ℚ N₃]",
+    "[AddCommGroup N₄]",
+    "[Module ℚ N₄]",
+    "[FiniteDimensional ℚ N₄]",
+    "[AddCommGroup N₅]",
+    "[Module ℚ N₅]",
+    "[FiniteDimensional ℚ N₅]",
+    "(QNf : QuadraticForm ℚ N₁)",
+    "(QPf : QuadraticForm ℚ N₅)",
+    "(QEf : QuadraticForm ℚ N₃)",
+    "(QNt : QuadraticForm ℚ N₄)",
+    "(k₂ δ₂ : ℕ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.EndWorldFormal.endtype_nonvacuous",
+   "provenance": "EndWorldFormal.lean (SigCriterion)"
+  }
+ ]
+}

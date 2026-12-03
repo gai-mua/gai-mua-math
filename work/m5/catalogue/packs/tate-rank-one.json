@@ -1,0 +1,148 @@
+{
+ "id": "tate-rank-one",
+ "version": "1",
+ "source": "P4.12: the rank-one Tate law — liftable fourfolds over F_q whose Frobenius on H⁴_prim has root-of-unity eigenvalues of total multiplicity ≤ 1 (beyond the bridge walls, CM or not)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.RankOneTate"
+ ],
+ "entries": [
+  {
+   "id": "HT2R",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.RankOneTate.ht_of_square_class",
+   "logic": "forall",
+   "goal_template": "∀ x ∈ S, x ≠ 0 → 0 < Q x x"
+  },
+  {
+   "id": "SquareClass",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.RankOneTate.ht_of_square_class",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ S, x ≠ 0 → ∃ s : ℚ, s ≠ 0 ∧ Q x x = s ^ 2 * (detB * pp)"
+  },
+  {
+   "id": "DetBPos",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.RankOneTate.ht_of_square_class",
+   "logic": "exists",
+   "goal_template": "0 < detB"
+  },
+  {
+   "id": "MilnorPos",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.RankOneTate.pos_of_no_real_root",
+   "logic": "exists",
+   "goal_template": "0 < pp"
+  },
+  {
+   "id": "fourfold-Fp-tate1",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold over F_q lifting to W(F_q), whose normalized Frobenius on H⁴_prim has root-of-unity eigenvalues of total multiplicity ≤ 1 (for almost all members of a family with big orthogonal monodromy as q → ∞: Deligne, Katz–Sarnak; odd b_van forces multiplicity ≥ 1, RankOneTate.orthogonal_odd_pm1)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "fourfold-Fp-tate2",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a liftable fourfold over F_q with Tate rank ≥ 2 on H⁴_prim and no CM or bridge structure (the residual of the general summit)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "rank-one",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.RankOneTate.ht_of_square_class",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fourfold-Fp-tate1"
+   ],
+   "conclusion": "HT2R",
+   "premises": [
+    {
+     "prop": "DetBPos",
+     "world": "self"
+    },
+    {
+     "prop": "MilnorPos",
+     "world": "self"
+    },
+    {
+     "prop": "SquareClass",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.RankOneTate.ht_of_square_class Q S detB pp ({0}) ({1}) ({2})",
+   "binders": [
+    "(V : Type)",
+    "[Zero V]",
+    "(Q : V → V → ℚ)",
+    "(S : Set V)",
+    "(detB pp : ℚ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.RankOneTate.rank_one_nonvacuous",
+   "provenance": "RankOneTate.lean"
+  },
+  {
+   "id": "HR-det",
+   "kind": "literature",
+   "conclusion": "DetBPos",
+   "world_types": [
+    "fourfold-Fp-tate1"
+   ],
+   "hyp": "hdet",
+   "binder": "(hdet : 0 < detB)",
+   "status_of_inputs": "E-conditional",
+   "source": "det_B = det of the Betti form on H⁴_prim of the complex lift: its negative index is 2h^{3,1} (Hodge–Riemann), so det_B > 0"
+  },
+  {
+   "id": "Milnor-Deligne",
+   "kind": "literature",
+   "conclusion": "MilnorPos",
+   "world_types": [
+    "fourfold-Fp-tate1"
+   ],
+   "hyp": "hpp",
+   "binder": "(hpp : 0 < pp)",
+   "status_of_inputs": "E-conditional",
+   "source": "pp = P(1)P(−1) for the characteristic polynomial P of g = F/q² on L^⊥ (rational coefficients); its roots have absolute value 1 (Deligne, Weil I) and none is ±1, so P has no real root and is positive (RankOneTate.pos_of_no_real_root)"
+  },
+  {
+   "id": "square-class",
+   "kind": "literature",
+   "conclusion": "SquareClass",
+   "world_types": [
+    "fourfold-Fp-tate1"
+   ],
+   "hyp": "hsq",
+   "binder": "(hsq : ∀ x ∈ S, x ≠ 0 → ∃ s : ℚ, s ≠ 0 ∧ Q x x = s ^ 2 * (detB * pp))",
+   "status_of_inputs": "E-conditional",
+   "source": "for a nonzero primitive algebraic x (numerical class), cl(x) spans the Tate line L ⊗ Q_ℓ, so ⟨x, x⟩ ≡ det(V)·det(L^⊥)⁻¹ in Q_ℓ^×/Q_ℓ^{×2}; det(V ⊗ Q_ℓ) = det_B (Artin comparison with the lift); det(L^⊥) ≡ P(1)P(−1) (Milnor, Invent. Math. 8 (1969), isometries without eigenvalue ±1; engine check on 54 random worlds, P4.12); a rational that is a square in Q_ℓ for all ℓ ≠ p is a square (Ireland–Rosen, Thm 3 §5.2)"
+  },
+  {
+   "id": "C-TATE2",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "fourfold-Fp-tate2"
+   ],
+   "hyp": "hK",
+   "binder": "(V : Type)‖[AddCommGroup V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "conjecture",
+   "source": "the residual of the general arithmetic summit: Tate rank ≥ 2 on H⁴_prim without CM, bridge or rank-2 motive; local data fix the discriminant but not the Hilbert symbol at p of the algebraic part (Ancona–Marmora §4), and without a Chow motive cutting out the Tate part no p-adic Hodge input applies"
+  }
+ ]
+}

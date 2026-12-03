@@ -1,0 +1,105 @@
+{
+ "id": "fermat-cm",
+ "version": "1",
+ "source": "P4.10: Fermat fourfolds of degree 3, 4, 6 — Galois-orbit motives of rank ≤ 2 (φ(m) ≤ 2), Ancona's rank-two theorem piece by piece; the sextic is beyond the wall h^{4,0} > 0",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.FermatRankTwo"
+ ],
+ "entries": [
+  {
+   "id": "HT2P",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "forall",
+   "goal_template": "∑ i, x i ≠ 0 → 0 < q (∑ i, x i) (∑ i, x i)"
+  },
+  {
+   "id": "OrthPieces",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "exists",
+   "goal_template": "∀ i j, i ≠ j → q (x i) (x j) = 0"
+  },
+  {
+   "id": "PiecePos",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "exists",
+   "goal_template": "∀ i, x i ≠ 0 → 0 < q (x i) (x i)"
+  },
+  {
+   "id": "fermat4-cm-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the Fermat fourfold of degree m ∈ {3, 4, 6} over F̄_p, p ∤ m",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "rank-two-pieces",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fermat4-cm-Fp"
+   ],
+   "conclusion": "HT2P",
+   "premises": [
+    {
+     "prop": "OrthPieces",
+     "world": "self"
+    },
+    {
+     "prop": "PiecePos",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos q x ({0}) ({1})",
+   "binders": [
+    "(ι V : Type)",
+    "[Fintype ι]",
+    "[DecidableEq ι]",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(x : ι → V)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.FermatRankTwo.pieces_nonvacuous",
+   "provenance": "FermatRankTwo.lean"
+  },
+  {
+   "id": "character-orthogonality",
+   "kind": "literature",
+   "conclusion": "OrthPieces",
+   "world_types": [
+    "fermat4-cm-Fp"
+   ],
+   "hyp": "hO",
+   "binder": "(hO : ∀ i j, i ≠ j → q (x i) (x j) = 0)",
+   "status_of_inputs": "E",
+   "source": "the projectors of μ_m⁶/μ_m onto the Galois orbits of characters are algebraic and rational (Shioda); V(a) pairs only with V(−a), so distinct orbit motives are orthogonal and the primitive algebraic classes split as the sum of their components x_i"
+  },
+  {
+   "id": "Ancona-Thm8.1-pieces",
+   "kind": "literature",
+   "conclusion": "PiecePos",
+   "world_types": [
+    "fermat4-cm-Fp"
+   ],
+   "hyp": "hP",
+   "binder": "(hP : ∀ i, x i ≠ 0 → 0 < q (x i) (x i))",
+   "status_of_inputs": "E-conditional",
+   "source": "each orbit motive M_a has rank ≤ 2 since φ(m) ≤ 2 (FermatRankTwo.totient_le_two; engine: m = 6 has 1302 orbits of size 2 and one of size 1, the piece H^{4,0} ⊕ H^{0,4} of size 2); rank 2: the algebraic classes have dimension 0 or 2 (Galois conjugation exchanges V(a) and V(−a)) and Ancona, Invent. Math. 223 (2021), Thm 8.1 (Chow motive over W(k) from the group action, Betti form a polarization by Hodge–Riemann on the Fermat lift) gives a positive definite form; rank 1 (a = (3,…,3), type (2,2)): square_class_pos with the ℓ-adic comparison and [IR82, Thm 3 §5.2]"
+  }
+ ]
+}

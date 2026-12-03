@@ -1,0 +1,20 @@
+{
+ "cycle": "v19-steady-1-r100",
+ "digest": "ef932bbd5665d0a35718f606773a63be4fc39e1d57bb78d374073958d7e78ca5",
+ "stages": [
+  "B5-u5",
+  "B6-s4",
+  "B7-gcode",
+  "B1-u1",
+  "B2-u4",
+  "B8-m3",
+  "B9-k1",
+  "B3-latent",
+  "B4-u2",
+  "B10-map",
+  "B11-accept",
+  "B12-meta",
+  "B13-gates"
+ ],
+ "preregistered_at": "2026-11-28T15:34:37Z"
+}

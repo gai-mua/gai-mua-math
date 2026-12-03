@@ -1,0 +1,166 @@
+{
+ "campaign": "K4-L",
+ "characters": [
+  {
+   "character": "trivial",
+   "weight": "1"
+  },
+  {
+   "character": "chi_{-4}",
+   "weight": "1/4"
+  },
+  {
+   "character": "chi_{-3}",
+   "weight": "1/4"
+  },
+  {
+   "character": "chi_5 (quartic, chi(2) = i)",
+   "weight": "1/4"
+  },
+  {
+   "character": "conj chi_5",
+   "weight": "1/4"
+  }
+ ],
+ "object": "G(y) = sum_{n <= y} Lambda(n) c(n) (y/n - 1), c(n) = 1 + chi_{-4}(n)/4 + chi_{-3}(n)/4 + (chi_5(n) + conj chi_5(n))/4 >= 0 (status S: a reading of RH/ANALYSIS.md 1.1)",
+ "range": [
+  10,
+  20,
+  50,
+  100,
+  200,
+  300,
+  500
+ ],
+ "status": {
+  "Landau's theorem": "literature input Landau; finite truncation E",
+  "intervals": "E (kernel-certified)",
+  "reading as the external construction": "S"
+ },
+ "theorems": {
+  "interval": "GaiMua.Campaigns.K4L.G_mem",
+  "log": "GaiMua.Campaigns.K4L.log_nat_mem",
+  "nonnegative coefficients": "GaiMua.Campaigns.K4L.coeff_nonneg"
+ },
+ "values": [
+  {
+   "direct_float": 7.446719150276009,
+   "direct_in_interval": true,
+   "lower": [
+    372335957,
+    50000000
+   ],
+   "lower_decimal": "7.44671914",
+   "theorem": "GaiMua.Campaigns.K4LInstances.G_10",
+   "upper": [
+    186167979,
+    25000000
+   ],
+   "upper_decimal": "7.44671916",
+   "width": "2.00e-08",
+   "y": 10
+  },
+  {
+   "direct_float": 26.57060608426376,
+   "direct_in_interval": true,
+   "lower": [
+    2657060607,
+    100000000
+   ],
+   "lower_decimal": "26.57060607",
+   "theorem": "GaiMua.Campaigns.K4LInstances.G_20",
+   "upper": [
+    265706061,
+    10000000
+   ],
+   "upper_decimal": "26.57060610",
+   "width": "3.00e-08",
+   "y": 20
+  },
+  {
+   "direct_float": 107.74223137932259,
+   "direct_in_interval": true,
+   "lower": [
+    5387111567,
+    50000000
+   ],
+   "lower_decimal": "107.74223134",
+   "theorem": "GaiMua.Campaigns.K4LInstances.G_50",
+   "upper": [
+    5387111571,
+    50000000
+   ],
+   "upper_decimal": "107.74223142",
+   "width": "8.00e-08",
+   "y": 50
+  },
+  {
+   "direct_float": 282.02637238430975,
+   "direct_in_interval": true,
+   "lower": [
+    7050659307,
+    25000000
+   ],
+   "lower_decimal": "282.02637228",
+   "theorem": "GaiMua.Campaigns.K4LInstances.G_100",
+   "upper": [
+    440666207,
+    1562500
+   ],
+   "upper_decimal": "282.02637248",
+   "width": "2.00e-07",
+   "y": 100
+  },
+  {
+   "direct_float": 700.25223868506,
+   "direct_in_interval": true,
+   "lower": [
+    70025223843,
+    100000000
+   ],
+   "lower_decimal": "700.25223843",
+   "theorem": "GaiMua.Campaigns.K4LInstances.G_200",
+   "upper": [
+    17506305973,
+    25000000
+   ],
+   "upper_decimal": "700.25223892",
+   "width": "4.90e-07",
+   "y": 200
+  },
+  {
+   "direct_float": 1170.3912251920106,
+   "direct_in_interval": true,
+   "lower": [
+    117039122477,
+    100000000
+   ],
+   "lower_decimal": "1170.39122477",
+   "theorem": "GaiMua.Campaigns.K4LInstances.G_300",
+   "upper": [
+    58519561279,
+    50000000
+   ],
+   "upper_decimal": "1170.39122558",
+   "width": "8.10e-07",
+   "y": 300
+  },
+  {
+   "direct_float": 2206.7056159803865,
+   "direct_in_interval": true,
+   "lower": [
+    220670561519,
+    100000000
+   ],
+   "lower_decimal": "2206.70561519",
+   "theorem": "GaiMua.Campaigns.K4LInstances.G_500",
+   "upper": [
+    220670561671,
+    100000000
+   ],
+   "upper_decimal": "2206.70561671",
+   "width": "1.52e-06",
+   "y": 500
+  }
+ ]
+}

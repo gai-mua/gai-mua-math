@@ -1,0 +1,152 @@
+{
+ "id": "motive-torus",
+ "version": "3",
+ "source": "P3.8: the motive h²_tr with Frobenius, Kisin's torus and the Weil operator of a lifting (research library, session D48)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.MotiveTorus"
+ ],
+ "entries": [
+  {
+   "id": "TorusHodge",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.MotiveTorus.edge_torus",
+   "logic": "exists",
+   "goal_template": "liftings preserving the torus of ℚ[π, φ], classwise"
+  },
+  {
+   "id": "NoT",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.MotiveTorus.tblock_of_noT",
+   "logic": "exists",
+   "goal_template": "∀ a, W.isT a = false"
+  },
+  {
+   "id": "K3n-Fp-fh",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.FujikiWorld",
+   "note": "K3^[2]-type over F_q of finite height, F_q large enough that Frobenius has no eigenvalue ±q on T(X)",
+   "lifecycle": "active",
+   "is_a": [
+    "K3n-Fp"
+   ],
+   "excludes": [
+    "NoT"
+   ],
+   "excludes_reason": "finite height: H²_cris has slopes < 1 (the formal Brauer group), so T(X) ≠ 0"
+  },
+  {
+   "id": "K3n-Fp-ss",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.FujikiWorld",
+   "note": "supersingular K3^[2]-type over F̄_p, p > 3",
+   "lifecycle": "active",
+   "is_a": [
+    "K3n-Fp"
+   ]
+  },
+  {
+   "id": "K3n-Fp",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.FujikiWorld",
+   "note": "cover of the K3^[2]-type fourfolds over F̄_p by height",
+   "covered_by": [
+    "K3n-Fp-fh",
+    "K3n-Fp-ss"
+   ],
+   "cover_status": "E-conditional",
+   "cover_source": "the height of the formal Brauer group of H² is finite or the variety is supersingular; the Hodge-type form does not change under a finite extension of F_q (eigenvalues ζq on T become q and fall into NS by the Tate conjecture for divisors, Z. Yang)"
+  },
+  {
+   "id": "torus",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.MotiveTorus.edge_torus",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp"
+   ],
+   "conclusion": "TBlockPos",
+   "premises": [
+    {
+     "prop": "TorusHodge",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.MotiveTorus.edge_torus W ({0})",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.MotiveTorus.torus_nonvacuous",
+   "provenance": "MotiveTorus.lean"
+  },
+  {
+   "id": "noT",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.MotiveTorus.tblock_of_noT",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp"
+   ],
+   "conclusion": "TBlockPos",
+   "premises": [
+    {
+     "prop": "NoT",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.MotiveTorus.tblock_of_noT W ({0})",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "MotiveTorus.lean"
+  },
+  {
+   "id": "Yang-ss",
+   "kind": "literature",
+   "conclusion": "NoT",
+   "world_types": [
+    "K3n-Fp-ss"
+   ],
+   "hyp": "hN",
+   "binder": "(hN : ∀ a, W.isT a = false)",
+   "status_of_inputs": "E-conditional",
+   "source": "Z. Yang (Adv. Math. 2023, arXiv:1911.05653): Tate conjecture for divisors on supersingular K3^[n]-type varieties (p > n + 1), so ρ = b₂ and T(X) = 0"
+  },
+  {
+   "id": "C-TORUS-K3n",
+   "kind": "literature",
+   "conclusion": "TorusHodge",
+   "world_types": [
+    "K3n-Fp-fh"
+   ],
+   "hyp": "hT",
+   "binder": "(hT : ∀ S, GaiMua.Research.StandardConjectures.Atlas.AlgClass W S → GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S ≠ 0 → ∃ (P : GaiMua.Research.StandardConjectures.CMEdge.PosOp (Matrix.diagonal W.d)) (w wi si M : Matrix (Fin (W.k + 1)) (Fin (W.k + 1)) ℝ), w * wi = 1 ∧ wi * w = 1 ∧ w * P.C = P.C * w ∧ (w - wi) * si = 1 ∧ si * (w - wi) = 1 ∧ M * (1 - GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * (w - wi)) = 1 ∧ (1 - GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * (w - wi)) * M = 1 ∧ (1 + GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * (w - wi)) * M * P.C = P.C * ((1 + GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * (w - wi)) * M))",
+   "status_of_inputs": "conjecture",
+   "source": "the analogue of Ito–Ito–Koshikawa Thm 1.7 (= Thm 9.7, Forum Math. Sigma 2021) for K3^[n] type: for each maximal torus of Kisin's group of X there is a characteristic 0 lifting on which the torus acts by Hodge isometries (ingredients: Z. Yang's étale Kuga–Satake period morphism, Thm 3.3.9(a); Kisin; decomposed into links by the pack iik-chain). The unitary group of ℚ[π, φ] lies in a maximal torus; the Weil operator of the lifting gives P (Hodge–Riemann); the Cayley side conditions hold after scaling φ"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "2026-11-24 correction: Yang App. A is not a CM lifting result; the ingredients are named after reading the sources"
+  },
+  {
+   "version": "3",
+   "reason": "P39 M1 run 1: the cheapest wish on the finite-height piece was NoT (T(X) = 0), false there; the type now excludes it (engine upgrade U7)"
+  }
+ ]
+}

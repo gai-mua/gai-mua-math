@@ -1,0 +1,164 @@
+{
+ "id": "semireg-chain",
+ "version": "2",
+ "source": "U6: the literature chain behind C-SEMIREG-Fermat (Bloch 1972; Buchweitz–Flenner 2003; Pridham 2012; Shioda 1979; Kleiman 1968; Cattani–Deligne–Kaplan 1995), read 2026-11-24",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.EdgesP37"
+ ],
+ "entries": [
+  {
+   "id": "FermatB",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PFB"
+  },
+  {
+   "id": "SemiRegLambda",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PSR"
+  },
+  {
+   "id": "BFdeform",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PBF"
+  },
+  {
+   "id": "PridhamObs",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PPr"
+  },
+  {
+   "id": "CDKglobal",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PCDK"
+  },
+  {
+   "id": "semireg-transport",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L7",
+   "carries": [
+    "exists"
+   ],
+   "target_types": [
+    "LWorld-hyp4"
+   ],
+   "conclusion": "DefAlg",
+   "premises": [
+    {
+     "prop": "FermatB",
+     "world": "self"
+    },
+    {
+     "prop": "SemiRegLambda",
+     "world": "self"
+    },
+    {
+     "prop": "BFdeform",
+     "world": "self"
+    },
+    {
+     "prop": "PridhamObs",
+     "world": "self"
+    },
+    {
+     "prop": "CDKglobal",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hImpS ({0}) ({1}) ({2}) ({3}) ({4})",
+   "binders": [
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(X Y : GaiMua.Research.StandardConjectures.LWorld.{0, 0} K)",
+    "(τ : X.H ≃ₗ[K] Y.H)",
+    "(PFB : Prop)",
+    "(PSR : Prop)",
+    "(PBF : Prop)",
+    "(PPr : Prop)",
+    "(PCDK : Prop)",
+    "(hImpS : PFB → PSR → PBF → PPr → PCDK → (τ : X.H →ₗ[K] Y.H) ∘ₗ X.Λ ∘ₗ (τ.symm : Y.H →ₗ[K] X.H) ∈ Y.Alg)"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis: Λ_t is a flat Hodge class of X_t × X_t (Kleiman); a semiregular object E on X₀ × X₀ with ch(E) realizing Λ₀ deforms over the Hodge locus of ch(E) (Buchweitz–Flenner §5, with Pridham's proof that the semiregularity map kills every obstruction); the Hodge locus is algebraic (Cattani–Deligne–Kaplan) and contains the whole family, so Λ_t stays algebraic"
+  },
+  {
+   "id": "Fermat-B",
+   "kind": "literature",
+   "conclusion": "FermatB",
+   "world_types": [
+    "LWorld-hyp4"
+   ],
+   "hyp": "hFB",
+   "binder": "(hFB : PFB)",
+   "status_of_inputs": "E-conditional",
+   "source": "B for the Fermat fourfold: dominated by a product of Fermat curves (Shioda–Katsura inductive structure), Kleiman's domination (Kleiman 1968; Leman/Arapura); Hodge conjecture for Fermat varieties of these degrees (Shioda 1979)"
+  },
+  {
+   "id": "C-SEMIREG-LAMBDA",
+   "kind": "literature",
+   "conclusion": "SemiRegLambda",
+   "world_types": [
+    "LWorld-hyp4"
+   ],
+   "hyp": "hSR",
+   "binder": "(hSR : PSR)",
+   "status_of_inputs": "conjecture",
+   "source": "the missing link: Λ of the Fermat fourfold X₀ of degree d is the codimension-4 part of ch(E)·√td for a semiregular object E on X₀ × X₀ (or a rational combination of such) — not in the literature; the analogue of Markman's secant sheaves (arXiv:2502.03415) for the Lefschetz operator; Villaflor Loyola notes that the linear cycles of Fermat varieties are not known to be semiregular"
+  },
+  {
+   "id": "BF-2003",
+   "kind": "literature",
+   "conclusion": "BFdeform",
+   "world_types": [
+    "LWorld-hyp4"
+   ],
+   "hyp": "hBF",
+   "binder": "(hBF : PBF)",
+   "status_of_inputs": "E-conditional",
+   "source": "Buchweitz–Flenner, Compositio 137 (2003): a semiregular perfect complex deforms in a sublocus of the Hodge locus of its Chern character (Section 5)"
+  },
+  {
+   "id": "Pridham",
+   "kind": "literature",
+   "conclusion": "PridhamObs",
+   "world_types": [
+    "LWorld-hyp4"
+   ],
+   "hyp": "hPr",
+   "binder": "(hPr : PPr)",
+   "status_of_inputs": "E-conditional",
+   "source": "Pridham, arXiv:1112.6001 and arXiv:1208.3111: Bloch's semiregularity conjecture (the semiregularity map annihilates every obstruction)"
+  },
+  {
+   "id": "CDK",
+   "kind": "literature",
+   "conclusion": "CDKglobal",
+   "world_types": [
+    "LWorld-hyp4"
+   ],
+   "hyp": "hCDK",
+   "binder": "(hCDK : PCDK)",
+   "status_of_inputs": "E-conditional",
+   "source": "Cattani–Deligne–Kaplan (J. AMS 1995): the Hodge locus is a countable union of algebraic subvarieties; a flat Hodge class over the whole parameter space"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P41 run 1: grouped Prop binders of two packs re-bound the same names (PShim, PBr, PEt) and the kernel rejected the chain (type mismatch PShim vs PShim✝); binders are now one per proposition, so the assembler shares them"
+  }
+ ]
+}

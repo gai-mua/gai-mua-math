@@ -1,0 +1,375 @@
+{
+ "id": "level-two",
+ "version": "1",
+ "source": "plan v7: the level ≤ 2 classification of the hypersurface fourfolds in products of projective spaces — blow-ups, full specialization (u3), pullback pencils (u8); with the existing mechanisms (u6, u8, u9, cylinder) every member with h^{4,0} = 0 is closed",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.LevelTwo"
+ ],
+ "entries": [
+  {
+   "id": "BlSig",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.blowup_surface_A4",
+   "logic": "exists",
+   "goal_template": "sigNeg QN = k ∧ sigNeg QN' = k + 1"
+  },
+  {
+   "id": "HIdx",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.blowup_surface_A4",
+   "logic": "exists",
+   "goal_template": "0 < QS h ∧ ∀ w, QuadraticMap.polar QS h w = 0 → w ≠ 0 → QS w < 0"
+  },
+  {
+   "id": "BlIso",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.blowup_surface_A4",
+   "logic": "exists",
+   "goal_template": "Nonempty (((QN.prod QP).prod (-QS)).IsometryEquiv (QN'.prod QP')) ∧ QP.radical = ⊥ ∧ QP'.radical = ⊥"
+  },
+  {
+   "id": "BaseA4",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.blowup_surface_A4",
+   "logic": "exists",
+   "goal_template": "QP.PosDef"
+  },
+  {
+   "id": "HT4B",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.blowup_surface_A4",
+   "logic": "forall",
+   "goal_template": "QP'.PosDef"
+  },
+  {
+   "id": "SpFull",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.specialization_full_A4",
+   "logic": "exists",
+   "goal_template": "Function.Surjective sp ∧ ∀ x, Qp (sp x) = Qη x"
+  },
+  {
+   "id": "HRLift",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.specialization_full_A4",
+   "logic": "exists",
+   "goal_template": "Qη.PosDef"
+  },
+  {
+   "id": "HT4S",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.specialization_full_A4",
+   "logic": "forall",
+   "goal_template": "Qp.PosDef"
+  },
+  {
+   "id": "TotA4",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.pullback_pencil_A4",
+   "logic": "exists",
+   "goal_template": "QP'.PosDef"
+  },
+  {
+   "id": "HT4PP",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.pullback_pencil_A4",
+   "logic": "forall",
+   "goal_template": "QP.PosDef"
+  },
+  {
+   "id": "blowup4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a general smooth hypersurface X of multidegree (1, D') in P¹ × M, M a product of projective spaces of dimension 4: X = Bl_S M, S = {f₀ = f₁ = 0} a smooth complete-intersection surface",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "u3full4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth hypersurface fourfold X in a product of projective spaces over F̄_p, uniruled, with h^{4,0} = h^{3,1} = 0 (computed by χ_y, gaimua.discover.intersect.hodge4)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "pullpencil4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a general smooth hypersurface X of multidegree (d, e) in P^n × P^m, m ∈ {2, 3}, d ≤ n (Fano fibres of π : X → P^m), p ≠ 2, with the pullback pencil π⁻¹(H_t) satisfying the conditions of uniruled4-Fp (ρ(π⁻¹H) = 2 by Lefschetz, dim 3)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "blowup-formula-S",
+   "kind": "literature",
+   "conclusion": "BlIso",
+   "world_types": [
+    "blowup4-Fp"
+   ],
+   "hyp": "hBI",
+   "binder": "(hBI : Nonempty (((QN.prod QP).prod (-QS)).IsometryEquiv (QN'.prod QP')) ∧ QP.radical = ⊥ ∧ QP'.radical = ⊥)",
+   "status_of_inputs": "E-conditional",
+   "source": "Z²(Bl_S M) ≅ Z²(M) ⊕ NS(S) with the form −Q_S on the second summand (Manin 1968; Fulton Prop 6.7); primitive parts nondegenerate (numerical classes)"
+  },
+  {
+   "id": "blowup-signs",
+   "kind": "literature",
+   "conclusion": "BlSig",
+   "world_types": [
+    "blowup4-Fp",
+    "pullpencil4-Fp"
+   ],
+   "hyp": "hBS",
+   "binder": "(hBS : sigNeg QN = k ∧ sigNeg QN' = k + 1)",
+   "status_of_inputs": "E-conditional",
+   "source": "sigNeg(L·Z¹) = ρ₁ − 1 on both sides (Hodge index for divisors, HodgeIndexSig.sigNeg_eq_pred); ρ₁ rises by 1"
+  },
+  {
+   "id": "hodge-index-center",
+   "kind": "literature",
+   "conclusion": "HIdx",
+   "world_types": [
+    "blowup4-Fp",
+    "pullpencil4-Fp"
+   ],
+   "hyp": "hHI",
+   "binder": "(hHI : 0 < QS h ∧ ∀ w, QuadraticMap.polar QS h w = 0 → w ≠ 0 → QS w < 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem on the smooth projective surface center (Grothendieck 1958, any characteristic)"
+  },
+  {
+   "id": "product-level0",
+   "kind": "literature",
+   "conclusion": "BaseA4",
+   "world_types": [
+    "blowup4-Fp"
+   ],
+   "hyp": "hBA",
+   "binder": "(hBA : QP.PosDef)",
+   "status_of_inputs": "E-conditional",
+   "source": "A4 for a product of projective spaces: Z²_prim = H⁴_prim of the cellular variety, spanned by products of divisors, positive by Hodge index for products (ProductPieces.lefns_pos for P^a × P^b; cellular classes lift to characteristic 0 and Hodge–Riemann, Specialization.hodge_of_specialization)"
+  },
+  {
+   "id": "conte-murre-lift",
+   "kind": "literature",
+   "conclusion": "SpFull",
+   "world_types": [
+    "u3full4-Fp"
+   ],
+   "hyp": "hSp",
+   "binder": "(hSp : Function.Surjective sp ∧ ∀ x, Qp (sp x) = Qη x)",
+   "status_of_inputs": "E-conditional",
+   "source": "X lifts to X_W (a hypersurface); over ℂ, h^{4,0} = h^{3,1} = 0 makes H⁴ entirely of type (2, 2), and the Hodge conjecture for uniruled fourfolds (Conte–Murre, Math. Ann. 238 (1978)) makes it spanned by algebraic classes; they specialize (Fulton Ch. 20; compatibility with the ℓ-adic cycle class, SGA 4½), so sp : Z²_prim(X_ℂ) → Z²_prim(X_p) is surjective (its image already spans H⁴_prim(X_p)) and preserves intersection numbers"
+  },
+  {
+   "id": "hodge-riemann-22",
+   "kind": "literature",
+   "conclusion": "HRLift",
+   "world_types": [
+    "u3full4-Fp"
+   ],
+   "hyp": "hHR",
+   "binder": "(hHR : Qη.PosDef)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge–Riemann bilinear relations: on H^{2,2}_prim(X_ℂ, ℝ) the form ∫ x² is positive definite"
+  },
+  {
+   "id": "uniruled-total",
+   "kind": "literature",
+   "conclusion": "TotA4",
+   "world_types": [
+    "pullpencil4-Fp"
+   ],
+   "hyp": "hTot",
+   "binder": "(hTot : QP'.PosDef)",
+   "status_of_inputs": "E-conditional",
+   "source": "A4 for X̃ = Bl_Z X → P¹ by coniveau/uniruled-A4 (kernel-checked chain, P64 Q1), the fibres π⁻¹(H_t) uniruled threefolds"
+  },
+  {
+   "id": "blowup-formula-Z",
+   "kind": "literature",
+   "conclusion": "BlIso",
+   "world_types": [
+    "pullpencil4-Fp"
+   ],
+   "hyp": "hBI",
+   "binder": "(hBI : Nonempty (((QN.prod QP).prod (-QS)).IsometryEquiv (QN'.prod QP')) ∧ QP.radical = ⊥ ∧ QP'.radical = ⊥)",
+   "status_of_inputs": "E-conditional",
+   "source": "Z²(Bl_Z X) ≅ Z²(X) ⊕ NS(Z) with −Q_Z (Manin; Fulton Prop 6.7), Z = π⁻¹(base locus) a smooth surface"
+  },
+  {
+   "id": "blowup-A4",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.blowup_surface_A4",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "blowup4-Fp"
+   ],
+   "conclusion": "HT4B",
+   "premises": [
+    {
+     "prop": "BlSig",
+     "world": "self"
+    },
+    {
+     "prop": "HIdx",
+     "world": "self"
+    },
+    {
+     "prop": "BlIso",
+     "world": "self"
+    },
+    {
+     "prop": "BaseA4",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.LevelTwo.blowup_surface_A4 QN QP QS QN' QP' k ({0}).1 ({0}).2 h ({1}).1 ({1}).2 (Classical.choice ({2}).1) ({2}).2.1 ({2}).2.2 ({3})",
+   "binders": [
+    "(N P E N' P' : Type)",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup E]",
+    "[Module ℚ E]",
+    "[FiniteDimensional ℚ E]",
+    "[AddCommGroup N']",
+    "[Module ℚ N']",
+    "[FiniteDimensional ℚ N']",
+    "[AddCommGroup P']",
+    "[Module ℚ P']",
+    "[FiniteDimensional ℚ P']",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(QS : QuadraticForm ℚ E)",
+    "(QN' : QuadraticForm ℚ N')",
+    "(QP' : QuadraticForm ℚ P')",
+    "(k : ℕ)",
+    "(h : E)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.LevelTwo.level_nonvacuous",
+   "provenance": "LevelTwo.blowup_surface_A4"
+  },
+  {
+   "id": "u3-full",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.specialization_full_A4",
+   "edge_kind": "spec",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "u3full4-Fp"
+   ],
+   "conclusion": "HT4S",
+   "premises": [
+    {
+     "prop": "SpFull",
+     "world": "self"
+    },
+    {
+     "prop": "HRLift",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.LevelTwo.specialization_full_A4 Qη Qp sp ({0}).1 ({0}).2 ({1})",
+   "binders": [
+    "(Wη Wp : Type)",
+    "[AddCommGroup Wη]",
+    "[Module ℚ Wη]",
+    "[AddCommGroup Wp]",
+    "[Module ℚ Wp]",
+    "(Qη : QuadraticForm ℚ Wη)",
+    "(Qp : QuadraticForm ℚ Wp)",
+    "(sp : Wη →ₗ[ℚ] Wp)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.LevelTwo.level_nonvacuous",
+   "provenance": "LevelTwo.specialization_full_A4"
+  },
+  {
+   "id": "pullback-pencil",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.LevelTwo.pullback_pencil_A4",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "pullpencil4-Fp"
+   ],
+   "conclusion": "HT4PP",
+   "premises": [
+    {
+     "prop": "BlSig",
+     "world": "self"
+    },
+    {
+     "prop": "HIdx",
+     "world": "self"
+    },
+    {
+     "prop": "BlIso",
+     "world": "self"
+    },
+    {
+     "prop": "TotA4",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.LevelTwo.pullback_pencil_A4 QN QP QS QN' QP' k ({0}).1 ({0}).2 h ({1}).1 ({1}).2 (Classical.choice ({2}).1) ({2}).2.1 ({2}).2.2 ({3})",
+   "binders": [
+    "(N P E N' P' : Type)",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup E]",
+    "[Module ℚ E]",
+    "[FiniteDimensional ℚ E]",
+    "[AddCommGroup N']",
+    "[Module ℚ N']",
+    "[FiniteDimensional ℚ N']",
+    "[AddCommGroup P']",
+    "[Module ℚ P']",
+    "[FiniteDimensional ℚ P']",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(QS : QuadraticForm ℚ E)",
+    "(QN' : QuadraticForm ℚ N')",
+    "(QP' : QuadraticForm ℚ P')",
+    "(k : ℕ)",
+    "(h : E)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.LevelTwo.level_nonvacuous",
+   "provenance": "LevelTwo.pullback_pencil_A4"
+  }
+ ]
+}

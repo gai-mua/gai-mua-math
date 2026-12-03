@@ -1,0 +1,97 @@
+{
+ "id": "B7-gcode",
+ "fn": "gcode_replay",
+ "success": true,
+ "seconds": 71.4,
+ "criterion": "G-code repairs admitted through the code gate",
+ "record": {
+  "admitted": 2,
+  "of": 3,
+  "a_opens": {
+   "admitted": true,
+   "attempts": [
+    {
+     "round": 0,
+     "outcome": "test pass",
+     "result": {
+      "accepted": 16,
+      "of": 16,
+      "kept_names": 32,
+      "kept_by_reference": 32
+     }
+    }
+   ],
+   "source": "import re\n\ndef valid_opens(opens, kcheck):\n    valid_names = []\n    seen_names = set()\n    \n    for name in opens:\n        result = kcheck('True', 'trivial', [name])\n        if result['tag'] == 'Success':\n            if name not in seen_names:\n                valid_names.append(name)\n                seen_names.add(name)\n    \n    return valid_names\n"
+  },
+  "b_binders": {
+   "admitted": false,
+   "attempts": [
+    {
+     "round": 0,
+     "outcome": "test fail",
+     "result": {
+      "elaborated": 0,
+      "of": 3
+     }
+    },
+    {
+     "round": 0,
+     "outcome": "test fail",
+     "result": {
+      "elaborated": 0,
+      "of": 3
+     }
+    },
+    {
+     "round": 0,
+     "outcome": "test fail",
+     "result": {
+      "elaborated": 0,
+      "of": 3
+     }
+    },
+    {
+     "round": 0,
+     "outcome": "test fail",
+     "result": {
+      "elaborated": 0,
+      "of": 3
+     }
+    },
+    {
+     "round": 1,
+     "outcome": "test fail",
+     "result": {
+      "elaborated": 0,
+      "of": 3
+     }
+    },
+    {
+     "round": 1,
+     "outcome": "test fail",
+     "result": {
+      "elaborated": 0,
+      "of": 3
+     }
+    }
+   ],
+   "source": null
+  },
+  "c_latency": {
+   "admitted": true,
+   "attempts": [
+    {
+     "round": 0,
+     "outcome": "test pass",
+     "result": {
+      "kept": [
+       "bit_nonvacuous"
+      ]
+     }
+    }
+   ],
+   "source": "import re\n\ndef sibling_filter(have_text):\n    # Extract the name from the have_text\n    name_match = re.match(r'have (\\w+)', have_text)\n    if name_match:\n        name = name_match.group(1)\n        # Check if the name is the one causing the latency\n        if name == \"binary_pd_of_det_pos\":\n            return False\n    return True\n"
+  },
+  "seconds": 32.8
+ }
+}

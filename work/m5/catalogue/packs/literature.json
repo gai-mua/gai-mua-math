@@ -1,0 +1,82 @@
+{
+ "id": "literature",
+ "version": "1",
+ "source": "external theorems and the engine's conjectures (E10; Chapters 75–79)",
+ "status": "proposed",
+ "lean_modules": [],
+ "entries": [
+  {
+   "id": "IIK",
+   "kind": "literature",
+   "conclusion": "TTPos",
+   "world_types": [
+    "K3sq"
+   ],
+   "hyp": "hIIK",
+   "binder": "(hIIK : GaiMua.Research.StandardConjectures.Atlas.TTPos B.qS B.AlgS)",
+   "status_of_inputs": "E-conditional",
+   "source": "Ito–Ito–Koshikawa, J. Algebraic Geom. 34 (2025), Thm 1.2"
+  },
+  {
+   "id": "Markman",
+   "kind": "literature",
+   "conclusion": "AlgBridge",
+   "world_types": [
+    "K3n-char0"
+   ],
+   "hyp": "hB",
+   "binder": "(hB : χ ∘ₗ φ = LinearMap.id ∧ κ ∘ₗ ψ = LinearMap.id ∧ M.alg χ ∧ M.alg κ)",
+   "status_of_inputs": "E-conditional",
+   "source": "Markman 2022: rational Hodge isometries of K3^[n] type are algebraic; the inverse is one"
+  },
+  {
+   "id": "HR-char0",
+   "kind": "literature",
+   "conclusion": "HT2",
+   "world_types": [
+    "NRing-lift"
+   ],
+   "hyp": "hHR",
+   "binder": "(hHR : Rt.HodgeType 2)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge–Riemann bilinear relations in characteristic 0 (Hodge theory)"
+  },
+  {
+   "id": "C-LIFT-K3n",
+   "kind": "literature",
+   "conclusion": "TBlockPos",
+   "world_types": [
+    "K3n-Fp",
+    "K3n-Fp-bridged"
+   ],
+   "hyp": "hC",
+   "binder": "(hC : GaiMua.Research.StandardConjectures.Atlas.TBlockPos W)",
+   "status_of_inputs": "conjecture",
+   "source": "engine conjecture C-LIFT-K3n (R-A4; out/m5/atlas/R-A4.json), open"
+  },
+  {
+   "id": "C-LIFT-classes",
+   "kind": "literature",
+   "conclusion": "SurjLift",
+   "world_types": [
+    "NRing-charp"
+   ],
+   "hyp": "hsurj",
+   "binder": "(hsurj : ∀ a ∈ R.gr 2, ∃ at' ∈ Rt.gr 2, s.sp at' = a)",
+   "status_of_inputs": "conjecture",
+   "source": "every codimension-2 class lifts to one lifting (open; false in general: the A4 frontier)"
+  },
+  {
+   "id": "C-BRIDGE-G",
+   "kind": "literature",
+   "conclusion": "AlgBridge",
+   "world_types": [
+    "geo-fourfold"
+   ],
+   "hyp": "hB",
+   "binder": "(hB : χ ∘ₗ φ = LinearMap.id ∧ κ ∘ₗ ψ = LinearMap.id ∧ M.alg χ ∧ M.alg κ)",
+   "status_of_inputs": "conjecture",
+   "source": "engine conjecture C-BRIDGE-G (R-G2), open"
+  }
+ ]
+}

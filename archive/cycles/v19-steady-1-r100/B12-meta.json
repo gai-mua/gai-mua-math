@@ -1,0 +1,23 @@
+{
+ "id": "B12-meta",
+ "fn": "meta_spec",
+ "success": true,
+ "seconds": 0.0,
+ "criterion": "the meta layer writes the spec of v19-steady-1",
+ "record": {
+  "written": "v19-steady-2.json",
+  "changes": [
+   "B3-latent: seed → 5 (the ranker is retrained, not reused)",
+   "B11-accept: cycle → v19-steady-2; R3 units → the review of this spec"
+  ],
+  "measured_seconds": {
+   "B5-u5": 2458.4,
+   "B1-u1": 292.2,
+   "B2-u4": 71.2,
+   "B8-m3": 69.9,
+   "B9-k1": 0.2,
+   "B3-latent": 13.3
+  },
+  "total_seconds": 2905.2
+ }
+}

@@ -1,0 +1,2053 @@
+{
+ "bindings": [
+  {
+   "instance_term": "GaiMua.Method.Instances.dvirToy",
+   "skeleton": "aux-function.linear",
+   "skeleton_term": "GaiMua.Method.AuxFunction.skeleton (ZMod 3) (Fin 6 → ZMod 3) (Fin 7 → ZMod 3)",
+   "source": "[Ext:Dvir2009]",
+   "world": "finite-field-plane-F3"
+  },
+  {
+   "instance_term": "GaiMua.Method.Instances.csInst ![1, 2, 3] ![4, 5, 6]",
+   "skeleton": "positivity.binary-form",
+   "skeleton_term": "GaiMua.Method.Positivity.skeleton ℝ",
+   "source": "[Ext:Steele2004]",
+   "world": "real-finite-sums"
+  },
+  {
+   "instance_term": "GaiMua.Method.Instances.csInst ![1, 2, 3] ![4, 5, 7]",
+   "skeleton": "positivity.binary-form",
+   "skeleton_term": "GaiMua.Method.Positivity.skeleton ℝ",
+   "source": "[Ext:Steele2004]",
+   "world": "real-finite-sums-next"
+  },
+  {
+   "instance_term": "GaiMua.Method.Instances.eigenInst GaiMua.Method.Instances.swap ![1, -1] (-1) 0 1",
+   "skeleton": "amplify.tensor-power",
+   "skeleton_term": "GaiMua.Method.Amplify.skeleton",
+   "source": "[Ext:Tao2008]",
+   "world": "real-matrices"
+  },
+  {
+   "instance_term": "GaiMua.Method.Instances.radicalInst",
+   "skeleton": "bootstrap.discrete",
+   "skeleton_term": "GaiMua.Method.Bootstrap.discrete",
+   "source": "[Ext:Picard1890]",
+   "world": "real-line"
+  },
+  {
+   "instance_term": "GaiMua.Method.Instances.halfInst",
+   "skeleton": "bootstrap.continuity",
+   "skeleton_term": "GaiMua.Method.Bootstrap.continuity",
+   "source": "[Ext:Tao2006]",
+   "world": "real-line"
+  },
+  {
+   "instance_term": "GaiMua.Method.Round4.r10 5",
+   "skeleton": "amplify.effective-module",
+   "skeleton_term": "GaiMua.Method.EffectiveModule.skeleton",
+   "source": "[Ext:Deligne1974]",
+   "world": "frobenius-module-weight-2"
+  },
+  {
+   "instance_term": "GaiMua.Method.Round4.r11",
+   "skeleton": "positivity.involution",
+   "skeleton_term": "GaiMua.Method.Involution.skeleton (Fin 2 → ℂ)",
+   "source": "[Ext:Weil1948]",
+   "world": "curve-over-F5"
+  },
+  {
+   "instance_term": "GaiMua.Method.Round4.r14 GaiMua.Method.Round4.toy {0, 1} 2",
+   "skeleton": "multiplicity.chain",
+   "skeleton_term": "GaiMua.Method.Chain.skeleton",
+   "source": "[Ext:Stepanov1969]",
+   "world": "polynomials-over-Q"
+  },
+  {
+   "instance_term": "(⟨GaiMua.Method.Domination.Ytop, GaiMua.Method.Domination.Ytop, inferInstanceAs (FiniteDimensional ℚ (Fin 2 → ℚ)), GaiMua.Method.Domination.I2, GaiMua.Method.Domination.I2⟩ : GaiMua.Method.Domination.Inst)",
+   "skeleton": "motivic.domination",
+   "skeleton_term": "GaiMua.Method.Domination.skeleton",
+   "source": "[Ext:Kleiman1994]",
+   "world": "weil-structures-Q2"
+  },
+  {
+   "instance_term": "(⟨fun x y => x * y, fun x y => x * y, LinearMap.id, 1⟩ : GaiMua.Method.Lift.Inst)",
+   "skeleton": "polarization.lift",
+   "skeleton_term": "GaiMua.Method.Lift.skeleton",
+   "source": "[Ext:Milne2002]",
+   "world": "real-line"
+  },
+  {
+   "instance_term": "(⟨[1], [2, 3, 5]⟩ : GaiMua.Method.Window.Inst)",
+   "skeleton": "local.window",
+   "skeleton_term": "GaiMua.Method.Window.skeleton",
+   "source": "[Ext:Serre1973]",
+   "world": "integer-diagonal-forms"
+  }
+ ],
+ "catalogue": [
+  {
+   "capability": "E4",
+   "description": "a binary form nonnegative on the integer points of a span forces the discriminant",
+   "id": "castelnuovo-forcing",
+   "remedies": [],
+   "serves": "positivity.binary-form / forcing inequality",
+   "source": "[Ext:Weil1948]; [Ext:Hartshorne1977]",
+   "statement": "∀ g q N : ℤ, (∀ r s : ℤ, 0 ≤ g * q * r * r + (q + 1 - N) * r * s + g * s * s) → (q + 1 - N) ^ 2 ≤ 4 * g ^ 2 * q",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Converters.castelnuovo_toy"
+  },
+  {
+   "capability": "E4",
+   "description": "the Gram form of two vectors is nonnegative: Cauchy–Schwarz",
+   "id": "gram",
+   "remedies": [],
+   "serves": "positivity.binary-form / forcing inequality",
+   "source": "[Ext:Steele2004]",
+   "statement": "∀ x y : EuclideanSpace ℝ (Fin 3), (inner ℝ x y) ^ 2 ≤ ‖x‖ ^ 2 * ‖y‖ ^ 2",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Converters.gram_inner"
+  },
+  {
+   "capability": "E4",
+   "description": "Cauchy–Schwarz for finite sums",
+   "id": "cauchy-schwarz-sums",
+   "remedies": [],
+   "serves": "positivity.binary-form / forcing inequality",
+   "source": "[Ext:Steele2004]",
+   "statement": "∀ f g : Fin 4 → ℝ, (∑ i, f i * g i) ^ 2 ≤ (∑ i, f i ^ 2) * ∑ i, g i ^ 2",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Instances.cauchy_schwarz"
+  },
+  {
+   "capability": "E4",
+   "description": "nonnegative coefficients: the modulus is largest on the positive axis (finite core)",
+   "id": "pringsheim-finite",
+   "remedies": [],
+   "serves": "amplify / single bound",
+   "source": "[Ext:Titchmarsh1939]",
+   "statement": "∀ (a : ℕ → ℝ) (n : ℕ), (∀ k, 0 ≤ a k) → ∀ z : ℂ, ‖∑ k ∈ Finset.range n, (a k : ℂ) * z ^ k‖ ≤ ∑ k ∈ Finset.range n, a k * ‖z‖ ^ k",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Converters.nonneg_coeff_modulus"
+  },
+  {
+   "capability": "E4",
+   "description": "a power series with nonnegative coefficients is singular at the positive point of its circle of convergence",
+   "id": "pringsheim",
+   "remedies": [],
+   "serves": "positivity / singularity on the positive axis",
+   "source": "[Ext:Titchmarsh1939]",
+   "statement": "Pringsheim's theorem",
+   "status": "literature",
+   "theorem": ""
+  },
+  {
+   "capability": "E4",
+   "description": "a Dirichlet polynomial with nonnegative coefficients is largest on the real axis (finite Landau)",
+   "id": "landau-finite",
+   "remedies": [],
+   "serves": "positivity / zero-free region by sign",
+   "source": "[Ext:Landau1905]",
+   "statement": "∀ (a : ℕ → ℝ) (n : ℕ), (∀ k, 0 ≤ a k) → ∀ s : ℂ, ‖∑ k ∈ Finset.range n, (a (k + 1) : ℂ) * ((k + 1 : ℕ) : ℂ) ^ (-s)‖ ≤ ∑ k ∈ Finset.range n, a (k + 1) * ((k + 1 : ℕ) : ℝ) ^ (-s.re)",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Converters.dirichlet_poly_modulus"
+  },
+  {
+   "capability": "E4",
+   "description": "a Dirichlet series with nonnegative coefficients is singular at the real point of its abscissa",
+   "id": "landau",
+   "remedies": [],
+   "serves": "positivity / zero-free region by sign",
+   "source": "[Ext:Landau1905]",
+   "statement": "Landau's theorem",
+   "status": "literature",
+   "theorem": ""
+  },
+  {
+   "capability": "E4",
+   "description": "the Rankin–Selberg square of an L-function has nonnegative coefficients",
+   "id": "rankin-selberg",
+   "remedies": [],
+   "serves": "K4-M / positivity in the automorphic world",
+   "source": "[Ext:Rankin1939]; [Ext:Selberg1940]",
+   "statement": "the Rankin–Selberg method",
+   "status": "literature",
+   "theorem": ""
+  },
+  {
+   "capability": "E4",
+   "description": "the Petersson norm of a theta lift is a positive multiple of a special L-value",
+   "id": "rallis-petersson",
+   "remedies": [],
+   "serves": "K4-M / positivity in the automorphic world",
+   "source": "[Ext:Rallis1987]",
+   "statement": "the Rallis inner product formula",
+   "status": "literature",
+   "theorem": ""
+  },
+  {
+   "capability": "E4",
+   "description": "the Riemann hypothesis is equivalent to the positivity of Weil's distribution",
+   "id": "weil-explicit-positivity",
+   "remedies": [],
+   "serves": "K4 / positivity of the explicit formula",
+   "source": "[Ext:Weil1952]",
+   "statement": "Weil's positivity criterion",
+   "status": "literature",
+   "theorem": ""
+  },
+  {
+   "capability": "E5",
+   "description": "the cancellation of a Gauss-type sum replaced by an identity of squares of transforms",
+   "id": "parseval-for-cancellation",
+   "remedies": [],
+   "serves": "measured quantity: a sum with phases → its ℓ² size",
+   "source": "[Ext:Katz1988]",
+   "statement": "∀ Φ : ZMod 7 → ℂ, ∑ k, ‖ZMod.dft Φ k‖ ^ 2 = ((7 : ℕ) : ℝ) * ∑ j, ‖Φ j‖ ^ 2",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Transfer.parseval"
+  },
+  {
+   "capability": "E5",
+   "description": "Parseval after a change of variable by a unit (the step of the iterated Parseval of K4-S)",
+   "id": "parseval-dilated",
+   "remedies": [],
+   "serves": "measured quantity: a sum with phases → its ℓ² size",
+   "source": "[Ext:Katz1988]",
+   "statement": "∀ (Φ : ZMod 7 → ℂ) (u : (ZMod 7)ˣ), ∑ y, ‖ZMod.dft Φ (u * y)‖ ^ 2 = ((7 : ℕ) : ℝ) * ∑ j, ‖Φ j‖ ^ 2",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Transfer.parseval_dilate"
+  },
+  {
+   "capability": "E5",
+   "description": "no zeros to the right of θ from a one-sided bound of a nonnegative combination",
+   "id": "landau-zero-free",
+   "remedies": [],
+   "serves": "measured quantity: zeros → one-sided growth",
+   "source": "[Ext:Landau1905]",
+   "statement": "Landau's theorem, zero-free form",
+   "status": "literature",
+   "theorem": ""
+  },
+  {
+   "capability": "E5",
+   "description": "zeros of an L-function ↔ sums over primes weighted by a test function",
+   "id": "explicit-formula",
+   "remedies": [],
+   "serves": "measured quantity: zeros → prime sums",
+   "source": "[Ext:Weil1952]",
+   "statement": "the explicit formula",
+   "status": "literature",
+   "theorem": ""
+  },
+  {
+   "capability": "E5",
+   "description": "point counts of a curve over the extensions of 𝔽_q ↔ the zeros of its zeta function",
+   "id": "point-count-zeros",
+   "remedies": [],
+   "serves": "measured quantity: point counts → Frobenius eigenvalues",
+   "source": "[Ext:Weil1948]",
+   "statement": "rationality of the zeta function of a curve",
+   "status": "literature",
+   "theorem": ""
+  },
+  {
+   "capability": "E6",
+   "description": "more applications of the amplifier: a longer chain of lifts, a higher tensor power",
+   "id": "amplifier-longer-chain",
+   "remedies": [
+    "lengthen the chain of lifts"
+   ],
+   "serves": "remedy",
+   "source": "[Ext:Tao2008]",
+   "statement": "∀ i : GaiMua.Method.Amplify.Inst, GaiMua.Method.Amplify.skeleton.Certified i → i.a ≤ i.b",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Amplify.sound"
+  },
+  {
+   "capability": "E6",
+   "description": "a bound uniform along a tower passes to the limit",
+   "id": "tower-limit",
+   "remedies": [],
+   "serves": "remedy",
+   "source": "[Ext:Weil1948]",
+   "statement": "∀ (a : ℕ → ℝ) (L B : ℝ), (∀ n, a n ≤ B) → Filter.Tendsto a Filter.atTop (nhds L) → L ≤ B",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Tower.tower_limit_bound"
+  },
+  {
+   "capability": "E6",
+   "description": "a degree d with d + 1 divisible by every prime up to Y exists",
+   "id": "smooth-degree",
+   "remedies": [],
+   "serves": "remedy",
+   "source": "[Ext:Iwasawa1959]",
+   "statement": "∀ Y : ℕ, ∃ d, ∀ p ≤ Y, Nat.Prime p → p ∣ d + 1",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Tower.exists_smooth"
+  },
+  {
+   "capability": "E6",
+   "description": "a lower bound for the average over a family gives a good member",
+   "id": "averaging-family",
+   "remedies": [
+    "average over a family of Hecke characters (E6)"
+   ],
+   "serves": "remedy",
+   "source": "[Ext:IwaniecKowalski2004]",
+   "statement": "∀ (s : Finset ℕ), s.Nonempty → ∀ (g : ℕ → ℝ) (c : ℝ), (s.card : ℝ) * c ≤ ∑ i ∈ s, g i → ∃ i ∈ s, c ≤ g i",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Tower.exists_ge_average"
+  },
+  {
+   "capability": "E6",
+   "description": "the two sums of a finite double sum exchange",
+   "id": "seesaw",
+   "remedies": [],
+   "serves": "remedy",
+   "source": "[Ext:Kudla1984]",
+   "statement": "∀ (s t : Finset ℕ) (f : ℕ → ℕ → ℤ), ∑ i ∈ s, ∑ j ∈ t, f i j = ∑ j ∈ t, ∑ i ∈ s, f i j",
+   "status": "proof",
+   "theorem": "GaiMua.Method.Tower.seesaw"
+  }
+ ],
+ "entries": [
+  {
+   "certificate": "GaiMua.Method.Instances.dvirToy_aux",
+   "kind": "proof",
+   "profile": [
+    "degree",
+    "dimension"
+   ],
+   "role": "auxiliary",
+   "skeleton": "aux-function.linear",
+   "source": "[Ext:Dvir2009]",
+   "stand_in": "polynomials of degree ≤ 2 in two variables (6 monomials)",
+   "world": "finite-field-plane-F3"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.dvirToy_cond",
+   "kind": "proof",
+   "profile": [
+    "vanishing"
+   ],
+   "role": "vanishing",
+   "skeleton": "aux-function.linear",
+   "source": "[Ext:Dvir2009]",
+   "stand_in": "evaluation at the 7 points of a Kakeya set",
+   "world": "finite-field-plane-F3"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.dvirToy_size",
+   "kind": "certificate",
+   "profile": [
+    "injectivity"
+   ],
+   "role": "size-bound",
+   "skeleton": "aux-function.linear",
+   "source": "[Ext:Dvir2009]",
+   "stand_in": "a left inverse of the evaluation over 𝔽₃",
+   "world": "finite-field-plane-F3"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.cs_form_nonneg ![1, 2, 3] ![4, 5, 6]",
+   "kind": "proof",
+   "profile": [
+    "nonnegativity"
+   ],
+   "role": "positive-form",
+   "skeleton": "positivity.binary-form",
+   "source": "[Ext:Steele2004]",
+   "stand_in": "the form Σ (r fᵢ + s gᵢ)²",
+   "world": "real-finite-sums"
+  },
+  {
+   "certificate": "rfl",
+   "kind": "proof",
+   "profile": [
+    "identity"
+   ],
+   "role": "measured-quantity",
+   "skeleton": "positivity.binary-form",
+   "source": "[Ext:Steele2004]",
+   "stand_in": "twice the inner product of f and g",
+   "world": "real-finite-sums"
+  },
+  {
+   "certificate": "rfl",
+   "kind": "proof",
+   "profile": [
+    "identity"
+   ],
+   "role": "measured-quantity",
+   "skeleton": "positivity.binary-form",
+   "source": "[Ext:Steele2004]",
+   "stand_in": "twice the inner product of f and g",
+   "world": "real-finite-sums-next"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.eigenInst_c0 GaiMua.Method.Instances.swap ![1, -1] (-1) 0 1",
+   "kind": "proof",
+   "profile": [
+    "multiplicativity"
+   ],
+   "role": "multiplicative-quantity",
+   "skeleton": "amplify.tensor-power",
+   "source": "[Ext:Tao2008]",
+   "stand_in": "|λ|ᵏ, the modulus of the eigenvalue of Aᵏ",
+   "world": "real-matrices"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.eigenInst_c1 GaiMua.Method.Instances.swap ![1, -1] (-1) 0 1",
+   "kind": "proof",
+   "profile": [
+    "multiplicativity"
+   ],
+   "role": "multiplicative-comparison",
+   "skeleton": "amplify.tensor-power",
+   "source": "[Ext:Tao2008]",
+   "stand_in": "the constant sequence 1",
+   "world": "real-matrices"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.eigenInst_c2 GaiMua.Method.Instances.swap ![1, -1] (-1) 0 1 GaiMua.Method.Instances.swap_eigen (by norm_num) GaiMua.Method.Instances.swap_orbit",
+   "kind": "proof",
+   "profile": [
+    "uniform bound"
+   ],
+   "role": "single-bound",
+   "skeleton": "amplify.tensor-power",
+   "source": "[Ext:Tao2008]",
+   "stand_in": "the bounded orbit of one coordinate of the eigenvector",
+   "world": "real-matrices"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.radical_mono",
+   "kind": "proof",
+   "profile": [
+    "order"
+   ],
+   "role": "monotone",
+   "skeleton": "bootstrap.discrete",
+   "source": "[Ext:Picard1890]",
+   "stand_in": "x ↦ √(2 + x)",
+   "world": "real-line"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.radical_start",
+   "kind": "proof",
+   "profile": [
+    "order"
+   ],
+   "role": "start",
+   "skeleton": "bootstrap.discrete",
+   "source": "[Ext:Picard1890]",
+   "stand_in": "x₀ = 0",
+   "world": "real-line"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.radical_ceiling",
+   "kind": "proof",
+   "profile": [
+    "order"
+   ],
+   "role": "ceiling",
+   "skeleton": "bootstrap.discrete",
+   "source": "[Ext:Picard1890]",
+   "stand_in": "the level 2",
+   "world": "real-line"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.radical_continuous",
+   "kind": "proof",
+   "profile": [
+    "continuity"
+   ],
+   "role": "continuity",
+   "skeleton": "bootstrap.discrete",
+   "source": "[Ext:Picard1890]",
+   "stand_in": "continuity of the square root",
+   "world": "real-line"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.half_k0",
+   "kind": "proof",
+   "profile": [
+    "continuity"
+   ],
+   "role": "continuity",
+   "skeleton": "bootstrap.continuity",
+   "source": "[Ext:Tao2006]",
+   "stand_in": "t ↦ t / 2 on [0, 1]",
+   "world": "real-line"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.half_k1",
+   "kind": "proof",
+   "profile": [
+    "order"
+   ],
+   "role": "start",
+   "skeleton": "bootstrap.continuity",
+   "source": "[Ext:Tao2006]",
+   "stand_in": "the value 0 at t = 0",
+   "world": "real-line"
+  },
+  {
+   "certificate": "GaiMua.Method.Instances.half_k2",
+   "kind": "proof",
+   "profile": [
+    "order"
+   ],
+   "role": "improvement",
+   "skeleton": "bootstrap.continuity",
+   "source": "[Ext:Tao2006]",
+   "stand_in": "t / 2 ≤ 2 implies t / 2 ≤ 1 on [0, 1]",
+   "world": "real-line"
+  },
+  {
+   "certificate": "CastelnuovoSeveri",
+   "kind": "literature",
+   "profile": [
+    "nonnegativity"
+   ],
+   "role": "positive-form",
+   "skeleton": "positivity.binary-form",
+   "source": "[Ext:Weil1948]",
+   "stand_in": "Castelnuovo–Severi on the span of the diagonal and the graph of Frobenius",
+   "world": "curve-over-F5"
+  },
+  {
+   "certificate": "rfl",
+   "kind": "proof",
+   "profile": [
+    "identity"
+   ],
+   "role": "measured-quantity",
+   "skeleton": "positivity.binary-form",
+   "source": "[Ext:Weil1948]",
+   "stand_in": "q + 1 − N, the trace of Frobenius",
+   "world": "curve-over-F5"
+  },
+  {
+   "certificate": "GaiMua.Method.Round4.r10_c0 5",
+   "kind": "proof",
+   "profile": [
+    "trace"
+   ],
+   "role": "effective-module",
+   "skeleton": "amplify.effective-module",
+   "source": "[Ext:Deligne1974]",
+   "stand_in": "V = {5} with remainder −5ⁿᵏ: the trace of V^⊗k up to the sign −1",
+   "world": "frobenius-module-weight-2"
+  },
+  {
+   "certificate": "GaiMua.Method.Round4.r10_c1 5 (by norm_num)",
+   "kind": "proof",
+   "profile": [
+    "growth"
+   ],
+   "role": "power-bound",
+   "skeleton": "amplify.effective-module",
+   "source": "[Ext:Deligne1974]",
+   "stand_in": "|R(k, n)| ≤ (5^k)ⁿ",
+   "world": "frobenius-module-weight-2"
+  },
+  {
+   "certificate": "GaiMua.Method.Round4.r10_c2 5 (by norm_num)",
+   "kind": "proof",
+   "profile": [
+    "growth"
+   ],
+   "role": "sublinear-loss",
+   "skeleton": "amplify.effective-module",
+   "source": "[Ext:Deligne1974]",
+   "stand_in": "no loss (c_k = 0)",
+   "world": "frobenius-module-weight-2"
+  },
+  {
+   "certificate": "GaiMua.Method.Round4.r11_c0",
+   "kind": "proof",
+   "profile": [
+    "positivity"
+   ],
+   "role": "positive-form",
+   "skeleton": "positivity.involution",
+   "source": "[Ext:Weil1948]",
+   "stand_in": "the standard Hermitian form on H¹ ⊗ ℂ",
+   "world": "curve-over-F5"
+  },
+  {
+   "certificate": "GaiMua.Method.Round4.r11_c1",
+   "kind": "proof",
+   "profile": [
+    "adjunction"
+   ],
+   "role": "adjoint",
+   "skeleton": "positivity.involution",
+   "source": "[Ext:Weil1948]",
+   "stand_in": "the Rosati adjoint diag(1 − 2i, 1 + 2i) of Frobenius",
+   "world": "curve-over-F5"
+  },
+  {
+   "certificate": "GaiMua.Method.Round4.r11_c2",
+   "kind": "proof",
+   "profile": [
+    "identity"
+   ],
+   "role": "multiplier",
+   "skeleton": "positivity.involution",
+   "source": "[Ext:Weil1948]",
+   "stand_in": "F† F = 5 = q",
+   "world": "curve-over-F5"
+  },
+  {
+   "certificate": "GaiMua.Method.Round4.r14_c0 GaiMua.Method.Round4.toy {0, 1} 2",
+   "kind": "proof",
+   "profile": [
+    "order"
+   ],
+   "role": "chain",
+   "skeleton": "multiplicity.chain",
+   "source": "[Ext:Stepanov1969]",
+   "stand_in": "the orders j ↦ j of the derivatives of X²(X − 1)² read from the top",
+   "world": "polynomials-over-Q"
+  },
+  {
+   "certificate": "GaiMua.Method.Round4.toy_c1",
+   "kind": "proof",
+   "profile": [
+    "degree"
+   ],
+   "role": "size",
+   "skeleton": "multiplicity.chain",
+   "source": "[Ext:Stepanov1969]",
+   "stand_in": "a polynomial has at most deg roots with multiplicity",
+   "world": "polynomials-over-Q"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified4.1 GaiMua.Method.Domination.nonvacuous).1",
+   "kind": "proof",
+   "profile": [
+    "algebraicity"
+   ],
+   "role": "composition",
+   "skeleton": "motivic.domination",
+   "source": "[Ext:Kleiman1994]",
+   "stand_in": "every operator of ℚ² is algebraic",
+   "world": "weil-structures-Q2"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified4.1 GaiMua.Method.Domination.nonvacuous).2.1",
+   "kind": "proof",
+   "profile": [
+    "invertibility"
+   ],
+   "role": "invertibility",
+   "skeleton": "motivic.domination",
+   "source": "[Ext:Kleiman1994]",
+   "stand_in": "Γᵗ Γ = 1",
+   "world": "weil-structures-Q2"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified4.1 GaiMua.Method.Domination.nonvacuous).2.2.1",
+   "kind": "proof",
+   "profile": [
+    "Lefschetz"
+   ],
+   "role": "intertwining",
+   "skeleton": "motivic.domination",
+   "source": "[Ext:Kleiman1994]",
+   "stand_in": "Γ = 1 commutes with Λ",
+   "world": "weil-structures-Q2"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified4.1 GaiMua.Method.Domination.nonvacuous).2.2.2",
+   "kind": "proof",
+   "profile": [
+    "algebraicity"
+   ],
+   "role": "dominating-B",
+   "skeleton": "motivic.domination",
+   "source": "[Ext:Kleiman1994]",
+   "stand_in": "B on ℚ² with every operator algebraic",
+   "world": "weil-structures-Q2"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified3.1 GaiMua.Method.Lift.nonvacuous).1",
+   "kind": "proof",
+   "profile": [
+    "injectivity"
+   ],
+   "role": "embedding",
+   "skeleton": "polarization.lift",
+   "source": "[Ext:Milne2002]",
+   "stand_in": "the identity of ℝ",
+   "world": "real-line"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified3.1 GaiMua.Method.Lift.nonvacuous).2.1",
+   "kind": "proof",
+   "profile": [
+    "scaling"
+   ],
+   "role": "scaling",
+   "skeleton": "polarization.lift",
+   "source": "[Ext:Milne2002]",
+   "stand_in": "c = 1",
+   "world": "real-line"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified3.1 GaiMua.Method.Lift.nonvacuous).2.2",
+   "kind": "proof",
+   "profile": [
+    "positivity"
+   ],
+   "role": "positive-target",
+   "skeleton": "polarization.lift",
+   "source": "[Ext:Milne2002]",
+   "stand_in": "the square x · x",
+   "world": "real-line"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified3.1 GaiMua.Method.Window.nonvacuous).1",
+   "kind": "proof",
+   "profile": [
+    "sign"
+   ],
+   "role": "known-positive",
+   "skeleton": "local.window",
+   "source": "[Ext:Serre1973]",
+   "stand_in": "w = ⟨1⟩",
+   "world": "integer-diagonal-forms"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified3.1 GaiMua.Method.Window.nonvacuous).2.1",
+   "kind": "proof",
+   "profile": [
+    "rank"
+   ],
+   "role": "small-block",
+   "skeleton": "local.window",
+   "source": "[Ext:Serre1973]",
+   "stand_in": "u = ⟨2, 3, 5⟩, rank 3",
+   "world": "integer-diagonal-forms"
+  },
+  {
+   "certificate": "(GaiMua.Method.certified3.1 GaiMua.Method.Window.nonvacuous).2.2",
+   "kind": "proof",
+   "profile": [
+    "Hasse invariant"
+   ],
+   "role": "mod-four",
+   "skeleton": "local.window",
+   "source": "[Ext:Serre1973]",
+   "stand_in": "s₋ = 0",
+   "world": "integer-diagonal-forms"
+  },
+  {
+   "certificate": "explicit-formula",
+   "kind": "literature",
+   "profile": [
+    "identity"
+   ],
+   "role": "measured-quantity",
+   "skeleton": "positivity.binary-form",
+   "source": "[Ext:Weil1952]",
+   "stand_in": "via explicit-formula: the sum over primes of the explicit formula",
+   "world": "number-field-Q"
+  }
+ ],
+ "library": [
+  {
+   "conclusion": "N ≤ c; and in the existence mode (Siegel), if c < N some nonzero object satisfies every condition",
+   "constraints": [
+    "ev is linear over the field of the world"
+   ],
+   "family": "AuxFunction",
+   "history": [
+    {
+     "field": "number theory",
+     "source": "[Ext:Stepanov1969]; [Ext:Bombieri1974]",
+     "stands": {
+      "auxiliary": "polynomials in x and y of bounded degree",
+      "size-bound": "a nonzero function of degree D has at most D zeros counted with multiplicity",
+      "vanishing": "vanishing to order m at every rational point"
+     },
+     "work": "Stepanov's method for hyperelliptic curves"
+    },
+    {
+     "field": "combinatorics",
+     "source": "[Ext:Dvir2009]",
+     "stands": {
+      "auxiliary": "polynomials in n variables of degree at most q − 1",
+      "size-bound": "restriction to the lines of a Kakeya set forces the polynomial to be zero",
+      "vanishing": "vanishing at every point of the set"
+     },
+     "work": "Dvir's bound for Kakeya sets over finite fields"
+    },
+    {
+     "field": "Diophantine approximation",
+     "source": "[Ext:Thue1909]",
+     "stands": {
+      "auxiliary": "polynomials in two variables with integer coefficients of bounded height",
+      "size-bound": "a nonzero integer has absolute value at least one",
+      "vanishing": "vanishing to high order at the pair of the algebraic number"
+     },
+     "work": "Thue's auxiliary polynomial in Diophantine approximation"
+    }
+   ],
+   "id": "aux-function.linear",
+   "roles": [
+    {
+     "interface": "a finite-dimensional space V of candidate auxiliary objects of bounded size",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "auxiliary",
+     "requirement": "V is finite-dimensional of dimension N"
+    },
+    {
+     "interface": "a linear condition map ev : V → W, one coordinate of W per condition (multiplicities counted)",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "vanishing",
+     "requirement": "W is finite-dimensional of dimension c"
+    },
+    {
+     "interface": "the principle that a nonzero object of bounded size cannot satisfy every condition",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "size-bound",
+     "requirement": "ev v = 0 implies v = 0"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.AuxFunction.sound"
+  },
+  {
+   "conclusion": "a ≤ b: the constant is removed in the limit",
+   "constraints": [
+    "the constant C does not depend on the power n"
+   ],
+   "family": "Amplify",
+   "history": [
+    {
+     "field": "arithmetic geometry",
+     "source": "[Ext:Deligne1974]",
+     "stands": {
+      "multiplicative-comparison": "the power of q of the weight",
+      "multiplicative-quantity": "the absolute value of a Frobenius eigenvalue on a tensor power",
+      "single-bound": "the estimate from the Rankin square and rationality"
+     },
+     "work": "Deligne's proof of the Weil conjectures"
+    },
+    {
+     "field": "harmonic analysis",
+     "source": "[Ext:Tao2008]",
+     "stands": {
+      "multiplicative-comparison": "the product of the norms",
+      "multiplicative-quantity": "a norm of the tensor power of a function",
+      "single-bound": "an inequality with a dimension-free constant"
+     },
+     "work": "The tensor power trick in harmonic analysis"
+    },
+    {
+     "field": "information theory",
+     "source": "[Ext:Shannon1956]",
+     "stands": {
+      "multiplicative-comparison": "the power of a single-letter bound",
+      "multiplicative-quantity": "the independence number of a strong power of the confusability graph",
+      "single-bound": "a bound for one use of the channel"
+     },
+     "work": "Shannon's zero-error capacity"
+    }
+   ],
+   "id": "amplify.tensor-power",
+   "roles": [
+    {
+     "interface": "a nonnegative quantity a and its values amp n on the n-th power of the amplifier",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "multiplicative-quantity",
+     "requirement": "amp n = a^n for every n, and 0 ≤ a"
+    },
+    {
+     "interface": "a nonnegative comparison b and its values cmp n on the n-th power",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "multiplicative-comparison",
+     "requirement": "cmp n = b^n for every n, and 0 ≤ b"
+    },
+    {
+     "interface": "one bound, valid at every power with one constant C",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "single-bound",
+     "requirement": "amp n ≤ C · cmp n for every n ≥ 1, with C independent of n"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Amplify.sound"
+  },
+  {
+   "conclusion": "measured² ≤ 4 α γ (the forcing inequality)",
+   "constraints": [
+    "the span is that of two classes of the world; its coefficients lie in an ordered ring"
+   ],
+   "family": "Positivity",
+   "history": [
+    {
+     "field": "arithmetic geometry",
+     "source": "[Ext:Weil1948]",
+     "stands": {
+      "measured-quantity": "q + 1 − N, the trace of Frobenius",
+      "positive-form": "Castelnuovo–Severi on the span of the diagonal and the graph of Frobenius"
+     },
+     "work": "Weil's proof of the Riemann hypothesis for curves"
+    },
+    {
+     "field": "analysis",
+     "source": "[Ext:Steele2004]",
+     "stands": {
+      "measured-quantity": "twice the inner product of f and g",
+      "positive-form": "the square of the norm of r f + s g"
+     },
+     "work": "The Cauchy–Schwarz inequality"
+    },
+    {
+     "field": "coding theory",
+     "source": "[Ext:Delsarte1972]",
+     "stands": {
+      "measured-quantity": "the size of the code",
+      "positive-form": "the nonnegativity of the Krawtchouk transform of the distance distribution"
+     },
+     "work": "Delsarte's linear programming bound"
+    }
+   ],
+   "id": "positivity.binary-form",
+   "roles": [
+    {
+     "interface": "a quadratic form α r² + β r s + γ s² on the span of two classes",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "positive-form",
+     "requirement": "the form is nonnegative at every point of the span"
+    },
+    {
+     "interface": "the quantity to be bounded",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "measured-quantity",
+     "requirement": "it equals the cross coefficient β"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Positivity.sound"
+  },
+  {
+   "conclusion": "f(t) ≤ K′ for every t ∈ [0, 1]",
+   "constraints": [
+    "the improved level K′ is strictly below the hypothesis level K"
+   ],
+   "family": "Bootstrap",
+   "history": [
+    {
+     "field": "partial differential equations",
+     "source": "[Ext:Tao2006]",
+     "stands": {
+      "continuity": "the norm of the solution in time",
+      "improvement": "the a priori estimate under the bootstrap hypothesis",
+      "start": "the small initial data"
+     },
+     "work": "The bootstrap principle for nonlinear dispersive equations"
+    },
+    {
+     "field": "complex analysis",
+     "source": "[Ext:Ahlfors1979]",
+     "stands": {
+      "continuity": "the derivatives of the difference along a path in a connected domain",
+      "improvement": "vanishing of every derivative at a point gives it on a disc (the set is open and closed)",
+      "start": "a point where every derivative vanishes"
+     },
+     "work": "The identity theorem for holomorphic functions"
+    },
+    {
+     "field": "topology",
+     "source": "[Ext:Munkres2000]",
+     "stands": {
+      "continuity": "a continuous function on a connected space",
+      "improvement": "the set where it holds is open and closed",
+      "start": "a point where the property holds"
+     },
+     "work": "Connectedness arguments for the interval"
+    }
+   ],
+   "id": "bootstrap.continuity",
+   "roles": [
+    {
+     "interface": "a quantity f(t) along a deformation parameter t ∈ [0, 1]",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "continuity",
+     "requirement": "f is continuous on [0, 1]"
+    },
+    {
+     "interface": "the quantity at the start of the deformation",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "start",
+     "requirement": "f(0) ≤ K′"
+    },
+    {
+     "interface": "an improvement of the bootstrap hypothesis",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "improvement",
+     "requirement": "K′ < K, and f(t) ≤ K implies f(t) ≤ K′ on [0, 1]"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Bootstrap.continuity_sound"
+  },
+  {
+   "conclusion": "the iterates of T from x₀ converge to a fixed point L of T with x₀ ≤ L ≤ U",
+   "constraints": [],
+   "family": "Bootstrap",
+   "history": [
+    {
+     "field": "order theory and logic",
+     "source": "[Ext:Tarski1955]",
+     "stands": {
+      "ceiling": "the top element",
+      "continuity": "Scott continuity for the iteration",
+      "monotone": "a monotone map of a complete lattice",
+      "start": "the bottom element"
+     },
+     "work": "Tarski's fixed point theorem"
+    },
+    {
+     "field": "ordinary differential equations",
+     "source": "[Ext:Picard1890]",
+     "stands": {
+      "ceiling": "the a priori bound on the time interval",
+      "continuity": "the Lipschitz continuity of the field",
+      "monotone": "the integral operator on ordered approximations",
+      "start": "the constant initial approximation"
+     },
+     "work": "Picard iteration for ordinary differential equations"
+    },
+    {
+     "field": "computability theory",
+     "source": "[Ext:Kleene1952]",
+     "stands": {
+      "ceiling": "the domain of partial functions",
+      "continuity": "continuity of the functional",
+      "monotone": "the functional of the recursion",
+      "start": "the everywhere undefined function"
+     },
+     "work": "Kleene's least fixed point of a recursive definition"
+    }
+   ],
+   "id": "bootstrap.discrete",
+   "roles": [
+    {
+     "interface": "an improvement map T",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "monotone",
+     "requirement": "T is monotone"
+    },
+    {
+     "interface": "a starting value x₀",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "start",
+     "requirement": "x₀ ≤ T x₀"
+    },
+    {
+     "interface": "a level U that the map preserves",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "ceiling",
+     "requirement": "x₀ ≤ U, and x ≤ U implies T x ≤ U"
+    },
+    {
+     "interface": "the regularity of T",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "continuity",
+     "requirement": "T is continuous"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Bootstrap.discrete_sound"
+  },
+  {
+   "conclusion": "a global solution restricting to the local ones",
+   "constraints": [
+    "the cover is a covering family of the site of the world"
+   ],
+   "family": "LocalGlobal",
+   "history": [
+    {
+     "field": "number theory",
+     "source": "[Ext:Serre1973]",
+     "stands": {
+      "cover": "the completions of ℚ",
+      "gluing": "the theorem for quadratic forms",
+      "local-solutions": "solutions over every ℚ_p and ℝ",
+      "overlap-compatibility": "none needed"
+     },
+     "work": "The Hasse–Minkowski theorem"
+    },
+    {
+     "field": "algebraic geometry",
+     "source": "[Ext:SGA1]",
+     "stands": {
+      "cover": "a faithfully flat morphism",
+      "gluing": "effectivity of descent",
+      "local-solutions": "a module over the cover",
+      "overlap-compatibility": "a descent datum"
+     },
+     "work": "Faithfully flat descent"
+    },
+    {
+     "field": "algebra",
+     "source": "[Ext:Lang2002]",
+     "stands": {
+      "cover": "pairwise coprime ideals",
+      "gluing": "the isomorphism to the product",
+      "local-solutions": "residues modulo each ideal",
+      "overlap-compatibility": "automatic for coprime ideals"
+     },
+     "work": "The Chinese remainder theorem"
+    }
+   ],
+   "id": "local-global.descent",
+   "roles": [
+    {
+     "interface": "a cover of the object",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "cover",
+     "requirement": "the members cover"
+    },
+    {
+     "interface": "a solution on every member",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "local-solutions",
+     "requirement": "each is a solution"
+    },
+    {
+     "interface": "the restrictions to the overlaps",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "overlap-compatibility",
+     "requirement": "they agree (or a descent datum satisfies the cocycle condition)"
+    },
+    {
+     "interface": "the gluing principle of the world",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "gluing",
+     "requirement": "compatible local solutions glue to a global one"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.LocalGlobal.sound"
+  },
+  {
+   "conclusion": "after boundedly many increments the configuration is found",
+   "constraints": [
+    "the increment depends only on the current density"
+   ],
+   "family": "Density",
+   "history": [
+    {
+     "field": "additive combinatorics",
+     "source": "[Ext:Roth1953]",
+     "stands": {
+      "counting": "the count of progressions by Fourier analysis",
+      "dichotomy": "a large Fourier coefficient or none",
+      "increment": "density increment on a subprogression",
+      "termination": "density at most one"
+     },
+     "work": "Roth's theorem on arithmetic progressions"
+    },
+    {
+     "field": "graph theory",
+     "source": "[Ext:Szemeredi1978]",
+     "stands": {
+      "counting": "the counting lemma",
+      "dichotomy": "a regular or an irregular pair",
+      "increment": "energy increment of the refinement",
+      "termination": "energy at most one"
+     },
+     "work": "Szemerédi's regularity lemma"
+    },
+    {
+     "field": "ergodic theory",
+     "source": "[Ext:Furstenberg1977]",
+     "stands": {
+      "counting": "recurrence for each kind of extension",
+      "dichotomy": "compact or weakly mixing extension",
+      "increment": "passing up the tower of extensions",
+      "termination": "transfinite induction on the tower"
+     },
+     "work": "Furstenberg's multiple recurrence"
+    }
+   ],
+   "id": "density.increment",
+   "roles": [
+    {
+     "interface": "a structure/randomness dichotomy",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "dichotomy",
+     "requirement": "either the object is pseudorandom or it has a structured piece"
+    },
+    {
+     "interface": "the pseudorandom case",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "counting",
+     "requirement": "pseudorandomness gives the desired configuration"
+    },
+    {
+     "interface": "the structured case",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "increment",
+     "requirement": "passing to the structured piece raises the density by a fixed amount"
+    },
+    {
+     "interface": "the bounded quantity",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "termination",
+     "requirement": "the density is at most one"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Density.sound"
+  },
+  {
+   "conclusion": "a nonzero solution of bounded height",
+   "constraints": [
+    "M < N"
+   ],
+   "family": "Pigeonhole",
+   "history": [
+    {
+     "field": "Diophantine approximation",
+     "source": "[Ext:Dirichlet1842]",
+     "stands": {
+      "equations": "one inequality",
+      "height-bound": "the number of boxes",
+      "unknowns": "the fractional parts of multiples"
+     },
+     "work": "Dirichlet's approximation theorem"
+    },
+    {
+     "field": "transcendence theory",
+     "source": "[Ext:Siegel1929]",
+     "stands": {
+      "equations": "the linear equations",
+      "height-bound": "the box of integer vectors",
+      "unknowns": "the integer coefficients"
+     },
+     "work": "Siegel's lemma"
+    },
+    {
+     "field": "combinatorics",
+     "source": "[Ext:ErdosSzekeres1935]",
+     "stands": {
+      "equations": "the pairs of monotone lengths",
+      "height-bound": "the grid of labels",
+      "unknowns": "the terms of the sequence"
+     },
+     "work": "The Erdős–Szekeres theorem"
+    }
+   ],
+   "id": "pigeonhole.siegel",
+   "roles": [
+    {
+     "interface": "the number of unknowns",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "unknowns",
+     "requirement": "N unknowns with values in a box"
+    },
+    {
+     "interface": "the number of equations",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "equations",
+     "requirement": "M equations with M < N, of bounded coefficients"
+    },
+    {
+     "interface": "the size of the boxes",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "height-bound",
+     "requirement": "more boxes in the source than the image can separate"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Pigeonhole.sound"
+  },
+  {
+   "conclusion": "the statement for the limit, or a uniform finite bound",
+   "constraints": [],
+   "family": "Compactness",
+   "history": [
+    {
+     "field": "mathematical logic",
+     "source": "[Ext:Godel1930]",
+     "stands": {
+      "finite-levels": "finitely satisfiable subsets",
+      "limit": "an ultraproduct of models",
+      "transfer": "Łoś's theorem"
+     },
+     "work": "The compactness theorem of first-order logic"
+    },
+    {
+     "field": "ergodic theory",
+     "source": "[Ext:Furstenberg1977]",
+     "stands": {
+      "finite-levels": "densities in finite intervals",
+      "limit": "an invariant measure",
+      "transfer": "the correspondence"
+     },
+     "work": "The Furstenberg correspondence principle"
+    },
+    {
+     "field": "number theory",
+     "source": "[Ext:AxKochen1965]",
+     "stands": {
+      "finite-levels": "the fields ℚ_p and 𝔽_p((t)) for each p",
+      "limit": "a non-principal ultraproduct",
+      "transfer": "elementary equivalence of the ultraproducts"
+     },
+     "work": "The Ax–Kochen theorem"
+    }
+   ],
+   "id": "compactness.transfer",
+   "roles": [
+    {
+     "interface": "the statement at every finite level",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "finite-levels",
+     "requirement": "each finite level holds"
+    },
+    {
+     "interface": "a limit object (ultraproduct, inverse limit, compactification)",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "limit",
+     "requirement": "the limit exists"
+    },
+    {
+     "interface": "a transfer principle",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "transfer",
+     "requirement": "the property passes between the levels and the limit"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Compactness.sound"
+  },
+  {
+   "conclusion": "every eigenvalue α of V satisfies |α| ≤ qᵃ",
+   "constraints": [
+    "the eigenvalues are a multiset (algebraic multiplicities); the bound holds for unboundedly many k"
+   ],
+   "family": "EffectiveModule",
+   "history": [
+    {
+     "field": "arithmetic geometry",
+     "source": "[Ext:Deligne1974]",
+     "stands": {
+      "effective-module": "the cohomology of the k-th power, by Künneth",
+      "power-bound": "the point count of the power",
+      "sublinear-loss": "a loss independent of k, removed by k-th roots"
+     },
+     "work": "Deligne's proof of the Weil conjectures (the tensor power and the rationality of the L-function)"
+    },
+    {
+     "field": "harmonic analysis",
+     "source": "[Ext:Tao2008]",
+     "stands": {
+      "effective-module": "the k-fold tensor power of a nonnegative function",
+      "power-bound": "the lossy estimate applied to the power",
+      "sublinear-loss": "a constant loss, removed by k-th roots"
+     },
+     "work": "The tensor power trick"
+    },
+    {
+     "field": "information theory",
+     "source": "[Ext:Shannon1956]",
+     "stands": {
+      "effective-module": "the independence numbers of the strong powers of the confusability graph",
+      "power-bound": "a bound on the independence number of each power",
+      "sublinear-loss": "the k-th root as k grows"
+     },
+     "work": "Shannon's zero-error capacity"
+    }
+   ],
+   "id": "amplify.effective-module",
+   "roles": [
+    {
+     "interface": "for each k, a remainder R_{k,n} and an actual module K_k",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "effective-module",
+     "requirement": "ε_k R_{k,n} = tr(V)ⁿ ᵏ + tr(K_k)ⁿ: the trace of V^{⊗k} ⊕ K_k, multiplicities positive"
+    },
+    {
+     "interface": "a bound on the remainder",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "power-bound",
+     "requirement": "|R_{k,n}| ≤ C_k (q^{k a + c_k})ⁿ for n ≥ 1"
+    },
+    {
+     "interface": "the loss exponent c_k",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "sublinear-loss",
+     "requirement": "q ≥ 1 and c_k / k → 0"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.EffectiveModule.sound"
+  },
+  {
+   "conclusion": "every eigenvalue μ of F satisfies |μ|² = c",
+   "constraints": [
+    "the form and the operators act on one complex vector space"
+   ],
+   "family": "Involution",
+   "history": [
+    {
+     "field": "arithmetic geometry",
+     "source": "[Ext:Weil1948]",
+     "stands": {
+      "adjoint": "the Rosati involution",
+      "multiplier": "π† π = q for the Frobenius π",
+      "positive-form": "the trace form Tr(φ φ†) on endomorphisms of the Jacobian"
+     },
+     "work": "Weil's proof of the Riemann hypothesis for curves (the positivity of the Rosati involution)"
+    },
+    {
+     "field": "algebraic geometry",
+     "source": "[Ext:Kleiman1994]",
+     "stands": {
+      "adjoint": "the transpose of a correspondence",
+      "multiplier": "ᵗF ∘ F = qⁱ on degree i",
+      "positive-form": "the form Tr(f ∘ ᵗf) on algebraic correspondences, positive under the Hodge-type conjecture"
+     },
+     "work": "The standard conjectures (the Hodge-type positivity on algebraic correspondences)"
+    },
+    {
+     "field": "operator theory",
+     "source": "[Ext:Murphy1990]",
+     "stands": {
+      "adjoint": "the operator adjoint",
+      "multiplier": "u* u = 1",
+      "positive-form": "the inner product of a Hilbert space"
+     },
+     "work": "Unitary elements of a C*-algebra"
+    }
+   ],
+   "id": "positivity.involution",
+   "roles": [
+    {
+     "interface": "a sesquilinear form b on the space",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "positive-form",
+     "requirement": "b(v, v) is real and positive for every v ≠ 0"
+    },
+    {
+     "interface": "an operator F† beside F",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "adjoint",
+     "requirement": "b(F x, y) = b(x, F† y) for all x, y"
+    },
+    {
+     "interface": "a real number c",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "multiplier",
+     "requirement": "F† F = c · 1"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Involution.sound"
+  },
+  {
+   "conclusion": "the series converges absolutely at every complex z with |z| ≤ r",
+   "constraints": [
+    "the coefficients are real"
+   ],
+   "family": "Landau",
+   "history": [
+    {
+     "field": "analytic number theory",
+     "source": "[Ext:Landau1905]",
+     "stands": {
+      "nonnegative-coefficients": "the coefficients of the series",
+      "one-sided-growth": "convergence on the real axis"
+     },
+     "work": "Landau's theorem on Dirichlet series with nonnegative coefficients"
+    },
+    {
+     "field": "complex analysis",
+     "source": "[Ext:Titchmarsh1939]",
+     "stands": {
+      "nonnegative-coefficients": "the Taylor coefficients",
+      "one-sided-growth": "boundedness on the positive radius"
+     },
+     "work": "The Vivanti–Pringsheim theorem on power series"
+    },
+    {
+     "field": "combinatorics",
+     "source": "[Ext:FlajoletSedgewick2009]",
+     "stands": {
+      "nonnegative-coefficients": "the counting sequence of a combinatorial class",
+      "one-sided-growth": "the generating function on the positive real axis"
+     },
+     "work": "Pringsheim's theorem in singularity analysis"
+    }
+   ],
+   "id": "positivity.landau",
+   "roles": [
+    {
+     "interface": "the coefficients a_n of a series",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "nonnegative-coefficients",
+     "requirement": "a_n ≥ 0 for every n"
+    },
+    {
+     "interface": "a real point r ≥ 0 of the series",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "one-sided-growth",
+     "requirement": "the partial sums Σ_{n<N} a_n rⁿ are bounded above"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Landau.sound"
+  },
+  {
+   "conclusion": "m · |T| ≤ D",
+   "constraints": [
+    "orders are natural numbers; T is finite"
+   ],
+   "family": "Chain",
+   "history": [
+    {
+     "field": "number theory",
+     "source": "[Ext:Stepanov1969]",
+     "stands": {
+      "chain": "the vanishing of the first ℓ derivatives at the points of T",
+      "size": "the degree of the auxiliary polynomial"
+     },
+     "work": "Stepanov's method (derivatives of the auxiliary polynomial)"
+    },
+    {
+     "field": "Diophantine approximation",
+     "source": "[Ext:Thue1909]",
+     "stands": {
+      "chain": "the vanishing of the derivatives up to the index at the approximation",
+      "size": "the height and degree bound"
+     },
+     "work": "Thue's auxiliary polynomial (vanishing to high order at one point)"
+    },
+    {
+     "field": "combinatorics",
+     "source": "[Ext:DvirKoppartySaraf2013]",
+     "stands": {
+      "chain": "the vanishing of the Hasse derivatives along the lines",
+      "size": "the degree of the interpolating polynomial"
+     },
+     "work": "The method of multiplicities"
+    }
+   ],
+   "id": "multiplicity.chain",
+   "roles": [
+    {
+     "interface": "m steps and the order of vanishing of each step at each point of T",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "chain",
+     "requirement": "every step raises the order at every point of T by at least one"
+    },
+    {
+     "interface": "the final object",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "size",
+     "requirement": "the total order of the final object over T is at most D"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Chain.sound"
+  },
+  {
+   "conclusion": "|x| ≥ 1",
+   "constraints": [
+    "the ring is discrete in ℂ"
+   ],
+   "family": "Integrality",
+   "history": [
+    {
+     "field": "Diophantine approximation",
+     "source": "[Ext:Thue1909]",
+     "stands": {
+      "integrality": "the value of the auxiliary polynomial at a rational point, cleared of denominators",
+      "nonvanishing": "the nonvanishing from the index"
+     },
+     "work": "Thue's theorem (a nonzero integer has absolute value at least one)"
+    },
+    {
+     "field": "transcendence theory",
+     "source": "[Ext:Siegel1929]",
+     "stands": {
+      "integrality": "an algebraic integer built from the auxiliary function",
+      "nonvanishing": "a zero estimate"
+     },
+     "work": "Siegel's lemma and transcendence"
+    },
+    {
+     "field": "arithmetic geometry",
+     "source": "[Ext:Bost1996]",
+     "stands": {
+      "integrality": "an integral section of a hermitian vector bundle",
+      "nonvanishing": "the evaluation map being injective"
+     },
+     "work": "The slope inequality (Bost)"
+    }
+   ],
+   "id": "size.integrality",
+   "roles": [
+    {
+     "interface": "a number x",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "integrality",
+     "requirement": "x is an integer of the ring in question (here ℤ[i])"
+    },
+    {
+     "interface": "the same number",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "nonvanishing",
+     "requirement": "x ≠ 0"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Integrality.sound"
+  },
+  {
+   "conclusion": "B holds for X",
+   "constraints": [
+    "H(X) is finite-dimensional; the algebraic operators form a subalgebra containing L"
+   ],
+   "family": "Domination",
+   "history": [
+    {
+     "field": "algebraic geometry",
+     "source": "[Ext:Kleiman1994]",
+     "stands": {
+      "composition": "correspondences composed with the projections",
+      "dominating-B": "B for the factors",
+      "intertwining": "compatibility with the Lefschetz operators",
+      "invertibility": "an invertible correspondence"
+     },
+     "work": "Kleiman's reductions of B (products, hyperplane sections, abelian varieties)"
+    },
+    {
+     "field": "arithmetic geometry",
+     "source": "[Ext:Weil1948]",
+     "stands": {
+      "composition": "the Abel–Jacobi correspondence and its transpose",
+      "dominating-B": "B for the abelian variety",
+      "intertwining": "compatibility with the polarization",
+      "invertibility": "the isomorphism of H¹ of the curve with H¹ of the Jacobian"
+     },
+     "work": "A curve and its Jacobian"
+    },
+    {
+     "field": "algebra",
+     "source": "[Ext:Lang2002]",
+     "stands": {
+      "composition": "the subalgebra generated",
+      "dominating-B": "membership of the given element",
+      "intertwining": "the commutation relation",
+      "invertibility": "a unit of the ambient algebra"
+     },
+     "work": "The inverse of an element of a finite-dimensional algebra is a polynomial in it"
+    }
+   ],
+   "id": "motivic.domination",
+   "roles": [
+    {
+     "interface": "operators Γ : H(X) → H(Y) and Γᵗ back",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "composition",
+     "requirement": "Γᵗ u Γ is algebraic on X for every algebraic u on Y"
+    },
+    {
+     "interface": "the operator Γᵗ Γ on H(X)",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "invertibility",
+     "requirement": "Γᵗ Γ is invertible"
+    },
+    {
+     "interface": "the dual Lefschetz operators",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "intertwining",
+     "requirement": "Λ_Y Γ = Γ Λ_X"
+    },
+    {
+     "interface": "the variety Y",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "dominating-B",
+     "requirement": "the Lefschetz standard conjecture B holds for Y"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Domination.sound"
+  },
+  {
+   "conclusion": "b_X is positive definite",
+   "constraints": [
+    "the forms are real"
+   ],
+   "family": "Lift",
+   "history": [
+    {
+     "field": "arithmetic geometry",
+     "source": "[Ext:Milne2002]",
+     "stands": {
+      "embedding": "reduction of CM motives",
+      "positive-target": "the Hodge–Riemann polarization in characteristic 0",
+      "scaling": "compatibility of the polarizations"
+     },
+     "work": "Milne's polarization argument for the Hodge standard conjecture"
+    },
+    {
+     "field": "analysis",
+     "source": "[Ext:Steele2004]",
+     "stands": {
+      "embedding": "the inclusion of the subspace",
+      "positive-target": "the inner product",
+      "scaling": "c = 1"
+     },
+     "work": "Restriction of an inner product to a subspace"
+    },
+    {
+     "field": "number theory",
+     "source": "[Ext:Serre1973]",
+     "stands": {
+      "embedding": "a sublattice",
+      "positive-target": "a positive definite form",
+      "scaling": "the restriction"
+     },
+     "work": "Positive forms over ℚ and their sublattices"
+    }
+   ],
+   "id": "polarization.lift",
+   "roles": [
+    {
+     "interface": "a linear map Φ from the space of X to that of Y",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "embedding",
+     "requirement": "Φ is injective"
+    },
+    {
+     "interface": "a constant c",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "scaling",
+     "requirement": "c > 0 and b_Y(Φ x, Φ x) = c · b_X(x, x)"
+    },
+    {
+     "interface": "the form b_Y",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "positive-target",
+     "requirement": "b_Y is positive definite"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Lift.sound"
+  },
+  {
+   "conclusion": "the block u is positive",
+   "constraints": [
+    "the entries are nonzero integers"
+   ],
+   "family": "Window",
+   "history": [
+    {
+     "field": "arithmetic geometry",
+     "source": "[Ext:Ancona2021]",
+     "stands": {
+      "known-positive": "the Lefschetz part",
+      "mod-four": "the Hilbert symbols from p-adic Hodge theory",
+      "small-block": "a motive of rank two"
+     },
+     "work": "Ancona's rank-two blocks in the Hodge standard conjecture"
+    },
+    {
+     "field": "number theory",
+     "source": "[Ext:Serre1973]",
+     "stands": {
+      "known-positive": "a positive subform",
+      "mod-four": "the discriminant and the Hasse invariants",
+      "small-block": "its complement"
+     },
+     "work": "The invariants of quadratic forms over ℚ"
+    },
+    {
+     "field": "discrete geometry",
+     "source": "[Ext:ConwaySloane1999]",
+     "stands": {
+      "known-positive": "a positive sublattice",
+      "mod-four": "the p-excesses and the oddity",
+      "small-block": "the complement"
+     },
+     "work": "The oddity formula for lattices"
+    }
+   ],
+   "id": "local.window",
+   "roles": [
+    {
+     "interface": "the known part w of a diagonal form",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "known-positive",
+     "requirement": "every entry of w is positive"
+    },
+    {
+     "interface": "the unknown block u",
+     "kinds": [
+      "proof",
+      "certificate"
+     ],
+     "name": "small-block",
+     "requirement": "u has rank at most 3"
+    },
+    {
+     "interface": "the local data",
+     "kinds": [
+      "proof",
+      "certificate",
+      "literature"
+     ],
+     "name": "mod-four",
+     "requirement": "s₋(w ⊕ u) ≡ 0 (mod 4)"
+    }
+   ],
+   "sound_theorem": "GaiMua.Method.Window.sound"
+  }
+ ],
+ "worlds": [
+  {
+   "description": "the affine plane over 𝔽₃ and polynomials of degree at most 2 on it",
+   "id": "finite-field-plane-F3",
+   "kind": "GaiMua.Method.WorldKind.finiteField",
+   "toy": true
+  },
+  {
+   "description": "finite sequences of real numbers",
+   "id": "real-finite-sums",
+   "kind": "GaiMua.Method.WorldKind.finiteModel",
+   "toy": true
+  },
+  {
+   "description": "finite sequences of real numbers, a second pair; its positive form is left to a later round (E9)",
+   "id": "real-finite-sums-next",
+   "kind": "GaiMua.Method.WorldKind.finiteModel",
+   "toy": true
+  },
+  {
+   "description": "real square matrices acting on finite-dimensional real vector spaces",
+   "id": "real-matrices",
+   "kind": "GaiMua.Method.WorldKind.finiteModel",
+   "toy": true
+  },
+  {
+   "description": "real functions of one real variable",
+   "id": "real-line",
+   "kind": "GaiMua.Method.WorldKind.target",
+   "toy": false
+  },
+  {
+   "description": "the elliptic curve y² = x³ + x over 𝔽₅ and divisors on its square",
+   "id": "curve-over-F5",
+   "kind": "GaiMua.Method.WorldKind.finiteField",
+   "toy": true
+  },
+  {
+   "description": "the rational numbers, their Dirichlet L-functions and explicit formulas",
+   "id": "number-field-Q",
+   "kind": "GaiMua.Method.WorldKind.target",
+   "toy": false
+  },
+  {
+   "description": "a multiset of Frobenius eigenvalues and the traces of its tensor powers",
+   "id": "frobenius-module-weight-2",
+   "kind": "GaiMua.Method.WorldKind.finiteModel",
+   "toy": true
+  },
+  {
+   "description": "polynomials over ℚ, their roots and multiplicities",
+   "id": "polynomials-over-Q",
+   "kind": "GaiMua.Method.WorldKind.finiteModel",
+   "toy": true
+  },
+  {
+   "description": "Weil structures on ℚ² (algebraic subalgebra, L and Λ)",
+   "id": "weil-structures-Q2",
+   "kind": "GaiMua.Method.WorldKind.finiteModel",
+   "toy": true
+  },
+  {
+   "description": "diagonal quadratic forms with nonzero integer entries",
+   "id": "integer-diagonal-forms",
+   "kind": "GaiMua.Method.WorldKind.finiteModel",
+   "toy": true
+  }
+ ]
+}

@@ -1,0 +1,386 @@
+{
+ "id": "end-hilb",
+ "version": "1",
+ "source": "P5.4: the Hilbert square S^[2] of a surface with q = 0 and generic Frobenius — not a product; its transcendental Tate classes are the symmetric End-type classes of S × S",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.EndDescent",
+  "GaiMua.Research.StandardConjectures.PurityToeplitz",
+  "GaiMua.Research.StandardConjectures.FermatRankTwo"
+ ],
+ "entries": [
+  {
+   "id": "PurJ",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PPurJ"
+  },
+  {
+   "id": "KMJ",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PKMJ"
+  },
+  {
+   "id": "GenJ",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PGenJ"
+  },
+  {
+   "id": "KnownJ",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "PKnownJ"
+  },
+  {
+   "id": "OrthJ",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "POrthJ"
+  },
+  {
+   "id": "FrobGramJ",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "logic": "exists",
+   "goal_template": "0 < d ∧ (∀ k, ‖lam k‖ = 1) ∧ (∀ i j, q (e i) (e j) = G i j) ∧ (∀ i j, (G i j : ℂ) = (d : ℂ) * ∑ k, lam k ^ (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ))) ∧ (∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → ∃ j, q y (e j) ≠ 0)"
+  },
+  {
+   "id": "CoverJ",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "logic": "forall",
+   "goal_template": "∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → 0 < q y y"
+  },
+  {
+   "id": "DescentJ",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndDescent.finite_descent",
+   "logic": "exists",
+   "goal_template": "0 < dg ∧ (∀ z, q (f z) (f z) = dg * qX z z) ∧ (∀ z, f z = 0 → z = 0) ∧ (∀ z ∈ P, f z ∈ Submodule.span ℚ (Set.range e))"
+  },
+  {
+   "id": "TTposJ",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.EndDescent.finite_descent",
+   "logic": "forall",
+   "goal_template": "∀ z ∈ P, z ≠ 0 → 0 < qX z z"
+  },
+  {
+   "id": "PieceDataJ",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "exists",
+   "goal_template": "(∀ i j, i ≠ j → qX (x i) (x j) = 0) ∧ (∀ i, x i ≠ 0 → 0 < qX (x i) (x i))"
+  },
+  {
+   "id": "HT2J",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "logic": "forall",
+   "goal_template": "∑ i, x i ≠ 0 → 0 < qX (∑ i, x i) (∑ i, x i)"
+  },
+  {
+   "id": "hilb2-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "the Hilbert scheme S^[2] of a smooth projective surface S over F_q with q(S) = 0 whose Frobenius on the transcendental part T is generic (as selfprod4-Fp); h^{4,0}(S^[2]) = p_g(p_g + 1)/2 > 0 for p_g > 0; the Tate classes of Sym² T have corank rank T / 2 − 1 over the liftable classes",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "deligne-purity-J",
+   "kind": "literature",
+   "conclusion": "PurJ",
+   "world_types": [
+    "hilb2-Fp"
+   ],
+   "hyp": "hPurJ",
+   "binder": "(hPurJ : PPurJ)",
+   "status_of_inputs": "E-conditional",
+   "source": "Deligne, Weil I, Thm 1.6 (purity for S)"
+  },
+  {
+   "id": "katz-messing-J",
+   "kind": "literature",
+   "conclusion": "KMJ",
+   "world_types": [
+    "hilb2-Fp"
+   ],
+   "hyp": "hKMJ",
+   "binder": "(hKMJ : PKMJ)",
+   "status_of_inputs": "E-conditional",
+   "source": "Katz–Messing 1974; the classes e_i = π^i in T ⊗ T (as end-world)"
+  },
+  {
+   "id": "frob-generic-J",
+   "kind": "literature",
+   "conclusion": "GenJ",
+   "world_types": [
+    "hilb2-Fp"
+   ],
+   "hyp": "hGenJ",
+   "binder": "(hGenJ : PGenJ)",
+   "status_of_inputs": "E-conditional",
+   "source": "the hypothesis of the type on S (endworld.generic)"
+  },
+  {
+   "id": "known-part-J",
+   "kind": "literature",
+   "conclusion": "KnownJ",
+   "world_types": [
+    "hilb2-Fp"
+   ],
+   "hyp": "hKnJ",
+   "binder": "(hKnJ : PKnownJ)",
+   "status_of_inputs": "C",
+   "source": "the known part K = Sym² NS ⊕ ℚ(1 ⊗ pt + pt ⊗ 1) ⊕ NS(S)(−1) of Z²_num(S^[2]) has exactly ρ = ρ₁ − 1 negative squares (Hodge index for S, Grothendieck 1958; E|_E of degree −2 on the fibres; engine check P57 J1 on data worlds); with the Tate part T positive, Ancona's criterion (Standard conjectures for abelian fourfolds, Prop 3.15: for a fourfold, Hodge type ⇔ signature (ρ₂ − ρ₁ + 1; ρ₁ − 1) on Z²_num, independent of L) gives positivity on the primitive known classes"
+  },
+  {
+   "id": "orth-J",
+   "kind": "literature",
+   "conclusion": "OrthJ",
+   "world_types": [
+    "hilb2-Fp"
+   ],
+   "hyp": "hOrJ",
+   "binder": "(hOrJ : POrthJ)",
+   "status_of_inputs": "E-conditional",
+   "source": "h(S^[2]) ≅ Sym² h(S) ⊕ h(S)(−1) by algebraic correspondences (de Cataldo–Migliorini, J. Algebra 251 (2002)); Sym² T is orthogonal to K and its classes are primitive (T ⊥ NS)"
+  },
+  {
+   "id": "descent-hilb",
+   "kind": "literature",
+   "conclusion": "DescentJ",
+   "world_types": [
+    "hilb2-Fp"
+   ],
+   "hyp": "hDJ",
+   "binder": "(hDJ : 0 < dg ∧ (∀ z, q (f z) (f z) = dg * qX z z) ∧ (∀ z, f z = 0 → z = 0) ∧ (∀ z ∈ P, f z ∈ Submodule.span ℚ (Set.range e)))",
+   "status_of_inputs": "E-conditional",
+   "source": "f = (blow-down)_* ∘ (double cover)^* : Sym² T-classes of S^[2] → T ⊗ T of S × S, through Bl_Δ(S × S) → S^[2] (degree 2) and Bl_Δ(S × S) → S × S (the exceptional part is orthogonal to T ⊗ T); q(f z, f z) = 2 qX(z, z); f injective; algebraic classes go to algebraic classes of T ⊗ T, which lie in the span of the e_i (genericity)"
+  },
+  {
+   "id": "frob-gram-J",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "hilb2-Fp"
+   ],
+   "conclusion": "FrobGramJ",
+   "premises": [
+    {
+     "prop": "PurJ",
+     "world": "self"
+    },
+    {
+     "prop": "KMJ",
+     "world": "self"
+    },
+    {
+     "prop": "GenJ",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hFGJ ({0}) ({1}) ({2})",
+   "binders": [
+    "(PPurJ : Prop)",
+    "(PKMJ : Prop)",
+    "(PGenJ : Prop)",
+    "(hFGJ : PPurJ → PKMJ → PGenJ → 0 < d ∧ (∀ k, ‖lam k‖ = 1) ∧ (∀ i j, q (e i) (e j) = G i j) ∧ (∀ i j, (G i j : ℂ) = (d : ℂ) * ∑ k, lam k ^ (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ))) ∧ (∀ y ∈ Submodule.span ℚ (Set.range e), y ≠ 0 → ∃ j, q y (e j) ≠ 0))"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "the analysis of end-world/frob-gram-analysis on S × S"
+  },
+  {
+   "id": "purity-J",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "hilb2-Fp"
+   ],
+   "conclusion": "CoverJ",
+   "premises": [
+    {
+     "prop": "FrobGramJ",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_hodge q e G d ({0}).1 lam ({0}).2.1 ({0}).2.2.1 ({0}).2.2.2.1 ({0}).2.2.2.2",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(n r : ℕ)",
+    "(e : Fin n → V)",
+    "(G : Fin n → Fin n → ℚ)",
+    "(d : ℚ)",
+    "(lam : Fin r → ℂ)",
+    "(VX : Type)",
+    "[AddCommGroup VX]",
+    "[Module ℚ VX]",
+    "(qX : LinearMap.BilinForm ℚ VX)",
+    "(f : VX →ₗ[ℚ] V)",
+    "(dg : ℚ)",
+    "(P : Set VX)",
+    "(x : Fin 2 → VX)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.PurityToeplitz.purity_nonvacuous",
+   "provenance": "PurityToeplitz.lean, on S × S"
+  },
+  {
+   "id": "hilb-descent",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.EndDescent.finite_descent",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "hilb2-Fp"
+   ],
+   "conclusion": "TTposJ",
+   "premises": [
+    {
+     "prop": "CoverJ",
+     "world": "self"
+    },
+    {
+     "prop": "DescentJ",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.EndDescent.finite_descent qX q f dg ({1}).1 ({1}).2.1 ({1}).2.2.1 P (Submodule.span ℚ (Set.range e) : Set V) ({1}).2.2.2 ({0})",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(n r : ℕ)",
+    "(e : Fin n → V)",
+    "(G : Fin n → Fin n → ℚ)",
+    "(d : ℚ)",
+    "(lam : Fin r → ℂ)",
+    "(VX : Type)",
+    "[AddCommGroup VX]",
+    "[Module ℚ VX]",
+    "(qX : LinearMap.BilinForm ℚ VX)",
+    "(f : VX →ₗ[ℚ] V)",
+    "(dg : ℚ)",
+    "(P : Set VX)",
+    "(x : Fin 2 → VX)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.EndDescent.descent_nonvacuous",
+   "provenance": "EndDescent.lean"
+  },
+  {
+   "id": "hilb-pieces",
+   "kind": "edge",
+   "edge_kind": "lit",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "hilb2-Fp"
+   ],
+   "conclusion": "PieceDataJ",
+   "premises": [
+    {
+     "prop": "TTposJ",
+     "world": "self"
+    },
+    {
+     "prop": "KnownJ",
+     "world": "self"
+    },
+    {
+     "prop": "OrthJ",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "hPDJ ({0}) ({1}) ({2})",
+   "binders": [
+    "(PKnownJ : Prop)",
+    "(POrthJ : Prop)",
+    "(hPDJ : (∀ z ∈ P, z ≠ 0 → 0 < qX z z) → PKnownJ → POrthJ → (∀ i j, i ≠ j → qX (x i) (x j) = 0) ∧ (∀ i, x i ≠ 0 → 0 < qX (x i) (x i)))"
+   ],
+   "status_of_inputs": "C",
+   "provenance": "session analysis: x 0 = the known component, x 1 = the Sym² T component of a primitive algebraic class of S^[2]"
+  },
+  {
+   "id": "hilb-hodge",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "hilb2-Fp"
+   ],
+   "conclusion": "HT2J",
+   "premises": [
+    {
+     "prop": "PieceDataJ",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "fun h0 => GaiMua.Research.StandardConjectures.FermatRankTwo.orth_pieces_pos qX x ({0}).1 ({0}).2 h0",
+   "binders": [
+    "(V : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "(q : LinearMap.BilinForm ℚ V)",
+    "(n r : ℕ)",
+    "(e : Fin n → V)",
+    "(G : Fin n → Fin n → ℚ)",
+    "(d : ℚ)",
+    "(lam : Fin r → ℂ)",
+    "(VX : Type)",
+    "[AddCommGroup VX]",
+    "[Module ℚ VX]",
+    "(qX : LinearMap.BilinForm ℚ VX)",
+    "(f : VX →ₗ[ℚ] V)",
+    "(dg : ℚ)",
+    "(P : Set VX)",
+    "(x : Fin 2 → VX)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.FermatRankTwo.pieces_nonvacuous",
+   "provenance": "FermatRankTwo.lean"
+  }
+ ]
+}

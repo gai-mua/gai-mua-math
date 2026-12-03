@@ -1,0 +1,320 @@
+{
+ "id": "p37-edges",
+ "version": "3",
+ "source": "round P3.7: window, positive operator (CM), B along specialization, realization, deformation (research library, session D48)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.EdgesP37"
+ ],
+ "entries": [
+  {
+   "id": "TWindow",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.WindowEdge.TWindow",
+   "logic": "exists",
+   "goal_template": "GaiMua.Research.StandardConjectures.WindowEdge.TWindow W"
+  },
+  {
+   "id": "PosOpComm",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.CMEdge.PosOp",
+   "logic": "exists",
+   "goal_template": "∀ S, AlgClass W S → blockT S · Q commutes with P.C"
+  },
+  {
+   "id": "Realized",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SpecB.b_of_realization",
+   "logic": "exists",
+   "goal_template": "κ ∈ X.Alg ∧ IsSl2Triple X.h X.L κ"
+  },
+  {
+   "id": "DefAlg",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SpecB.b_of_deformation",
+   "logic": "exists",
+   "goal_template": "τ Λ_X τ⁻¹ ∈ Y.Alg"
+  },
+  {
+   "id": "K3n-Fp-window",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.Atlas.FujikiWorld",
+   "note": "K3^[2]-type over F_q with a CM lifting, whose algebraic classes of Sym² T outside ℝ[π] have rank ≤ 3",
+   "lifecycle": "active",
+   "is_a": [
+    "K3n-Fp"
+   ]
+  },
+  {
+   "id": "LWorld-Fp-K3n",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.LWorld",
+   "note": "a K3^[n]-type variety over F̄_p (Yang's sense: it has a lifting with K3^[n]-type geometric generic fibre)",
+   "lifecycle": "active",
+   "is_a": [
+    "LWorld"
+   ]
+  },
+  {
+   "id": "LWorld-lift-K3n",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.LWorld",
+   "note": "the geometric generic fibre of a lifting, a K3^[n]-type variety in characteristic 0",
+   "lifecycle": "active",
+   "is_a": [
+    "LWorld"
+   ]
+  },
+  {
+   "id": "LWorld-K3n-C",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.LWorld",
+   "note": "a projective K3^[n]-type variety over C",
+   "lifecycle": "active",
+   "is_a": [
+    "LWorld"
+   ]
+  },
+  {
+   "id": "LWorld-hyp4",
+   "kind": "world-type",
+   "definition": "GaiMua.Research.StandardConjectures.LWorld",
+   "note": "a smooth hypersurface fourfold of degree d, deformation of the Fermat member",
+   "lifecycle": "active",
+   "is_a": [
+    "LWorld"
+   ]
+  },
+  {
+   "id": "window",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.WindowEdge.edge_window",
+   "edge_kind": "window",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp"
+   ],
+   "conclusion": "TBlockPos",
+   "premises": [
+    {
+     "prop": "TWindow",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.WindowEdge.edge_window W ({0})",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "EdgesP37.lean (Window.window_posDef)"
+  },
+  {
+   "id": "cm",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.CMEdge.edge_cm",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "K3n-Fp"
+   ],
+   "conclusion": "TBlockPos",
+   "premises": [
+    {
+     "prop": "PosOpComm",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.CMEdge.edge_cm W P ({0})",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)",
+    "(P : GaiMua.Research.StandardConjectures.CMEdge.PosOp (Matrix.diagonal W.d))"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "EdgesP37.lean (positive operator: Weil operator of a CM lifting)"
+  },
+  {
+   "id": "spec-B",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.SpecB.b_of_specialization",
+   "edge_kind": "spec",
+   "layer": "L8",
+   "carries": [
+    "exists"
+   ],
+   "target_types": [
+    "LWorld-Fp-K3n"
+   ],
+   "conclusion": "B",
+   "premises": [
+    {
+     "prop": "B",
+     "world": "LWorld-lift-K3n"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.SpecB.b_of_specialization X Y sp halg hh hL ({0})",
+   "binders": [
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(X Y : GaiMua.Research.StandardConjectures.LWorld.{0, 0} K)",
+    "(sp : Y.H ≃ₗ[K] X.H)",
+    "(halg : ∀ u ∈ Y.Alg, (sp : Y.H →ₗ[K] X.H) ∘ₗ u ∘ₗ (sp.symm : X.H →ₗ[K] Y.H) ∈ X.Alg)",
+    "(hh : (sp.symm : X.H →ₗ[K] Y.H) ∘ₗ X.h = Y.h ∘ₗ (sp.symm : X.H →ₗ[K] Y.H))",
+    "(hL : (sp.symm : X.H →ₗ[K] Y.H) ∘ₗ X.L = Y.L ∘ₗ (sp.symm : X.H →ₗ[K] Y.H))"
+   ],
+   "status_of_inputs": "E-conditional",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.SpecB.spec_b_nonvacuous",
+   "inputs": [
+    "specialization of cycles (Fulton, Intersection Theory, Ch. 20)",
+    "smooth proper base change, compatible with cup product and the lifted polarization"
+   ],
+   "provenance": "EdgesP37.lean"
+  },
+  {
+   "id": "realize",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.SpecB.b_of_realization",
+   "edge_kind": "realize",
+   "layer": "L6",
+   "carries": [
+    "exists"
+   ],
+   "target_types": [
+    "LWorld"
+   ],
+   "conclusion": "B",
+   "premises": [
+    {
+     "prop": "Realized",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.SpecB.b_of_realization X κ ({0}).1 ({0}).2",
+   "binders": [
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(X : GaiMua.Research.StandardConjectures.LWorld.{0, 0} K)",
+    "(κ : Module.End K X.H)"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "EdgesP37.lean (lambda_unique)"
+  },
+  {
+   "id": "deform",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.SpecB.b_of_deformation",
+   "edge_kind": "deform",
+   "layer": "L7",
+   "carries": [
+    "exists"
+   ],
+   "target_types": [
+    "LWorld-hyp4"
+   ],
+   "conclusion": "B",
+   "premises": [
+    {
+     "prop": "DefAlg",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.SpecB.b_of_deformation X Y τ hh hL ({0})",
+   "binders": [
+    "(K : Type)",
+    "[Field K]",
+    "[CharZero K]",
+    "(X Y : GaiMua.Research.StandardConjectures.LWorld.{0, 0} K)",
+    "(τ : X.H ≃ₗ[K] Y.H)",
+    "(hh : (τ : X.H →ₗ[K] Y.H) ∘ₗ X.h = Y.h ∘ₗ (τ : X.H →ₗ[K] Y.H))",
+    "(hL : (τ : X.H →ₗ[K] Y.H) ∘ₗ X.L = Y.L ∘ₗ (τ : X.H →ₗ[K] Y.H))"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "EdgesP37.lean (the target world is Y)"
+  },
+  {
+   "id": "window-data",
+   "kind": "literature",
+   "conclusion": "TWindow",
+   "world_types": [
+    "K3n-Fp-window"
+   ],
+   "hyp": "hW",
+   "binder": "(hW : GaiMua.Research.StandardConjectures.WindowEdge.TWindow W)",
+   "status_of_inputs": "conjecture",
+   "source": "W₀ = the classes in ℝ[π], positive by Rosati.rosati_weil; s₋ ≡ 0 mod 4 by Ancona–Marmora (arXiv:2210.14001, varieties with a CM lifting). Correction 2026-11-24: a CM lifting of a K3^[n]-type variety of finite height is not in the literature (Z. Yang's App. A is the injectivity of d log, after van der Geer–Katsura, not a CM lifting); it is part of C-IIK-GEN, so this node has status conjecture"
+  },
+  {
+   "id": "C-CMLIFT-K3n",
+   "kind": "literature",
+   "conclusion": "PosOpComm",
+   "world_types": [
+    "K3n-Fp"
+   ],
+   "hyp": "hP",
+   "binder": "(hP : ∀ S, GaiMua.Research.StandardConjectures.Atlas.AlgClass W S → GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d * P.C = P.C * (GaiMua.Research.StandardConjectures.Fujiki.blockT W.isT S * Matrix.diagonal W.d))",
+   "status_of_inputs": "conjecture",
+   "source": "engine conjecture C-CMLIFT-K3n (the analogue of Ito–Ito–Koshikawa Thm 1.7 / Prop. 10.2–10.3 for K3^[n] type): a K3^[2]-type fourfold over F_q of finite height has a CM lifting on which every algebraic class of Sym² T(X) is a Hodge class; partial literature: André 1996 (Kuga–Satake motivated for hyperkähler varieties), a CM lifting of K3^[n] type is part of C-IIK-GEN (correction 2026-11-24: Z. Yang's App. A is not a CM lifting result), open"
+  },
+  {
+   "id": "Charles-Markman",
+   "kind": "literature",
+   "conclusion": "B",
+   "world_types": [
+    "LWorld-lift-K3n",
+    "LWorld-K3n-C"
+   ],
+   "hyp": "hY",
+   "binder": "(hY : Y.B)",
+   "status_of_inputs": "E-conditional",
+   "source": "Charles–Markman (Compositio 2013): the Lefschetz standard conjecture for projective varieties of K3^[n] type over C (hence over any algebraically closed field of characteristic 0)"
+  },
+  {
+   "id": "Markman-FM",
+   "kind": "literature",
+   "conclusion": "Realized",
+   "world_types": [
+    "LWorld-K3n-C"
+   ],
+   "hyp": "hR",
+   "binder": "(hR : κ ∈ X.Alg ∧ @IsSl2Triple _ LieRing.ofAssociativeRing X.h X.L κ)",
+   "status_of_inputs": "E-conditional",
+   "source": "Markman: Λ is realized by the Chern character of a Fourier–Mukai kernel of positive rank (short proof of the Lefschetz standard conjecture for K3^[n] type)"
+  },
+  {
+   "id": "C-SEMIREG-Fermat",
+   "kind": "literature",
+   "conclusion": "DefAlg",
+   "world_types": [
+    "LWorld-hyp4"
+   ],
+   "hyp": "hdef",
+   "binder": "(hdef : (τ : X.H →ₗ[K] Y.H) ∘ₗ X.Λ ∘ₗ (τ.symm : Y.H →ₗ[K] X.H) ∈ Y.Alg)",
+   "status_of_inputs": "conjecture",
+   "source": "engine conjecture C-SEMIREG-Fermat: on the Fermat fourfold X₀ of degree d, Λ is the class of a semiregular object on X₀ × X₀; with Bloch 1972 / Buchweitz–Flenner 2003 (semiregularity) the transport of Λ stays algebraic on every smooth degree-d hypersurface fourfold; B for X₀ is known (Shioda–Katsura inductive structure, Lieberman, Kleiman domination)"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P37 run 1: the binder of C-CMLIFT-K3n carried an unformatted {R} (the assembled statement did not parse); fixed"
+  },
+  {
+   "version": "3",
+   "reason": "2026-11-24 correction after reading Z. Yang App. A: it is not a CM lifting result; window-data depends on a CM lifting of K3^[n] type, status conjecture"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "scope_engine_general": [
+  "abduct",
+  "ahmsym",
+  "attributes",
+  "autoatoms",
+  "chamber",
+  "channels",
+  "codegen",
+  "concepts",
+  "declindex",
+  "dmcalc",
+  "genmodel",
+  "indet",
+  "inventor",
+  "knowledge",
+  "latent",
+  "liealg",
+  "masked",
+  "meta",
+  "moves",
+  "proofsearch",
+  "proofsynth",
+  "propagate",
+  "provenance",
+  "rsl",
+  "rsl_t3",
+  "seeds",
+  "strategist",
+  "structure",
+  "synth",
+  "synth4",
+  "tacrank",
+  "ugp",
+  "vocab",
+  "wholeproof",
+  "witt"
+ ],
+ "scope_domain": [
+  "ahm",
+  "famtrans",
+  "geoprofile",
+  "intersect",
+  "latmodels",
+  "liftform",
+  "ogus",
+  "ordinary",
+  "satake",
+  "shimura",
+  "tlgram",
+  "toolchannels",
+  "unitarity",
+  "universe",
+  "wallchannels",
+  "wallhgm",
+  "weyl"
+ ],
+ "findings": [],
+ "by_rule": {
+  "N1": 0,
+  "N2": 0,
+  "N3": 0,
+  "N4": 0
+ },
+ "domain_tables": [
+  {
+   "rule": "N1",
+   "module": "geoprofile",
+   "name": "LIT",
+   "line": 72
+  },
+  {
+   "rule": "N1",
+   "module": "toolchannels",
+   "name": "IDS",
+   "line": 240
+  },
+  {
+   "rule": "N1",
+   "module": "toolchannels",
+   "name": "RUN",
+   "line": 241
+  },
+  {
+   "rule": "N1",
+   "module": "universe",
+   "name": "PRODUCTS",
+   "line": 35
+  },
+  {
+   "rule": "N1",
+   "module": "weyl",
+   "name": "TYPES",
+   "line": 240
+  }
+ ],
+ "physics_allowed": [
+  "attributes._IMPL: implementations of the standard functionals of a matrix (which are used is a seed)",
+  "capabilities.REGISTRY: the capability registry itself (documentation of tiers; spec backfill input)",
+  "knowledge.OPS: the operations of the knowledge calculus (decompose, bind, acquire, ...): the rules of the calculus, like inference rules",
+  "moves.SHAPES: the logical shape features of a theorem statement (arithmetic of syntax, not content)",
+  "strategist.META: the meta-operations triggered by stagnation (kinds of the calculus)",
+  "provenance.R3_KINDS: the source kinds of the provenance ledger",
+  "knowledge.KNOWLEDGE_STATUS: the statuses that count as knowledge (the status order of the kernel)",
+  "moves._STOP: stop words of the statement tokenizer (syntax)",
+  "moves.RELATIONS: relation symbols of the statement tokenizer (syntax)",
+  "proofsynth.CLOSERS: Lean's standard closing tactics (the symbolic portfolio of M3.5)",
+  "proofsearch.IMPORTS: the Lean environment of the kernel service (configuration)",
+  "declindex.MATHLIB_DIRS: the Mathlib directories the author approved for scanning (D76 item 2)",
+  "declindex.NUMERALS: numeral tokens of the statement tokenizer (syntax)",
+  "latent.KEYS: the schema of strategist.state_features (the input layout of the model)",
+  "meta.REPAIRS: the repair operator kinds of the meta calculus (its rules)",
+  "codegen.FORBIDDEN_CALLS: the safety rules of the code gate",
+  "codegen.ALLOWED_IMPORTS: the safety rules of the code gate",
+  "genmodel.SPECS: the server configuration of the approved local models (D80)",
+  "indet._SELF_CHECK_CASES: regression cases of the legacy diagnostic"
+ ],
+ "pass": true
+}

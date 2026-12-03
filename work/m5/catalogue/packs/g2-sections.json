@@ -1,0 +1,114 @@
+{
+ "id": "g2-sections",
+ "version": "1",
+ "source": "P4.10: B in degree 2 for complete-intersection fourfolds in varieties with B",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.SectionB"
+ ],
+ "entries": [
+  {
+   "id": "B2S",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SectionB.B2_of_section",
+   "logic": "exists",
+   "goal_template": "∃ u : H6X →ₗ[K] H2X, M.alg u ∧ u ∘ₗ LX = LinearMap.id"
+  },
+  {
+   "id": "LefSection",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SectionB.B2_of_section",
+   "logic": "exists",
+   "goal_template": "Function.Surjective r ∧ g ∘ₗ LX ∘ₗ r = LY ∧ M.alg r ∧ M.alg g"
+  },
+  {
+   "id": "AmbientB",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.SectionB.B2_of_section",
+   "logic": "exists",
+   "goal_template": "Λ ∘ₗ LY = LinearMap.id ∧ M.alg Λ"
+  },
+  {
+   "id": "ci-in-B-variety",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth complete intersection fourfold of ample divisors in a smooth projective variety with B (abelian varieties, products of curves and surfaces, K3^[n] type)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-C"
+   ]
+  },
+  {
+   "id": "section-B2",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.SectionB.B2_of_section",
+   "edge_kind": "dom",
+   "layer": "L8",
+   "carries": [
+    "exists"
+   ],
+   "target_types": [
+    "ci-in-B-variety"
+   ],
+   "conclusion": "B2S",
+   "premises": [
+    {
+     "prop": "LefSection",
+     "world": "self"
+    },
+    {
+     "prop": "AmbientB",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.SectionB.B2_of_section M r ({0}).1 g LX LY ({0}).2.1 Λ ({1}).1 ({0}).2.2.1 ({0}).2.2.2 ({1}).2",
+   "binders": [
+    "(K : Type)",
+    "[Field K]",
+    "(M : GaiMua.Research.StandardConjectures.Atlas.AlgMaps K)",
+    "(H2X H2Y H6X HtY : Type)",
+    "[AddCommGroup H2X]",
+    "[Module K H2X]",
+    "[AddCommGroup H2Y]",
+    "[Module K H2Y]",
+    "[AddCommGroup H6X]",
+    "[Module K H6X]",
+    "[AddCommGroup HtY]",
+    "[Module K HtY]",
+    "(r : H2Y →ₗ[K] H2X)",
+    "(g : H6X →ₗ[K] HtY)",
+    "(LX : H2X →ₗ[K] H6X)",
+    "(LY : H2Y →ₗ[K] HtY)",
+    "(Λ : HtY →ₗ[K] H2Y)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.SectionB.sectionB_nonvacuous",
+   "provenance": "SectionB.lean"
+  },
+  {
+   "id": "Lefschetz-Gysin",
+   "kind": "literature",
+   "conclusion": "LefSection",
+   "world_types": [
+    "ci-in-B-variety"
+   ],
+   "hyp": "hL",
+   "binder": "(hL : Function.Surjective r ∧ g ∘ₗ LX ∘ₗ r = LY ∧ M.alg r ∧ M.alg g)",
+   "status_of_inputs": "E-conditional",
+   "source": "Lefschetz hyperplane theorem (r iso on H², dim X ≥ 3, any characteristic: SGA 4, Exp. XIV), projection formula i_*(i^*y · h²) = y · h^{2+c}; r and g are the actions of the graph of i"
+  },
+  {
+   "id": "ambient-B",
+   "kind": "literature",
+   "conclusion": "AmbientB",
+   "world_types": [
+    "ci-in-B-variety"
+   ],
+   "hyp": "hB",
+   "binder": "(hB : Λ ∘ₗ LY = LinearMap.id ∧ M.alg Λ)",
+   "status_of_inputs": "E-conditional",
+   "source": "B for the ambient variety: Lieberman 1968 (abelian varieties), Kleiman 1968 (products of curves and surfaces), Charles–Markman 2013 (K3^[n] type)"
+  }
+ ]
+}

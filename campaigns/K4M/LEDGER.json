@@ -1,0 +1,199 @@
+{
+ "campaign": "K4-M",
+ "graph": "GaiMua.Campaigns.K4M.nodes / edges (theorem graph_ok)",
+ "links": [
+  {
+   "found": true,
+   "link": "decl:Formalism.HC.Level.ChebyshevGrowthImpliesZeroFree"
+  },
+  {
+   "found": true,
+   "link": "decl:Formalism.MainNotions.ZetaProductPairs.LiftChain"
+  },
+  {
+   "found": true,
+   "link": "decl:Formalism.VW.rh_of_every"
+  },
+  {
+   "found": true,
+   "link": "decl:GlobalTheory.IndefiniteRowSideFullHecke.ColumnSectionIdeal.HLat"
+  },
+  {
+   "found": true,
+   "link": "decl:GlobalTheory.T.meanLogPeriod_chowlaSelberg"
+  },
+  {
+   "found": true,
+   "link": "decl:GlobalTheory.T.thetaChain_LValues_nonvanishing"
+  },
+  {
+   "found": true,
+   "link": "decl:GlobalTheory.T.thetaChain_steps_positive_multiple_of_LValue"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.EveryCharacter"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.Lit.every_character_of_theta_integrals_local_matching"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.N.boundAtTwoThree_linked_of_recT"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.Top.IsChiField"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.Top.VVle"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.Top.VWin"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.Top.VWinAt"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.Top.WinPair"
+  },
+  {
+   "found": true,
+   "link": "decl:UpperTheory.Top.every_character_of_green_v_win"
+  },
+  {
+   "found": true,
+   "link": "decl:riemannHypothesis"
+  },
+  {
+   "found": true,
+   "link": "note:10"
+  },
+  {
+   "found": true,
+   "link": "note:11"
+  },
+  {
+   "found": true,
+   "link": "note:13"
+  },
+  {
+   "found": true,
+   "link": "note:14"
+  },
+  {
+   "found": true,
+   "link": "note:15"
+  },
+  {
+   "found": true,
+   "link": "note:17"
+  },
+  {
+   "found": true,
+   "link": "note:19"
+  },
+  {
+   "found": true,
+   "link": "note:3"
+  },
+  {
+   "found": true,
+   "link": "note:5"
+  },
+  {
+   "found": true,
+   "link": "note:7"
+  },
+  {
+   "found": true,
+   "link": "note:8"
+  },
+  {
+   "found": true,
+   "link": "note:9"
+  },
+  {
+   "found": true,
+   "link": "note:footnote-3"
+  },
+  {
+   "found": true,
+   "link": "note:footnote-6"
+  },
+  {
+   "found": true,
+   "link": "ns:Formalism.L2.SG.LocalCountModules.UnitaryGroupMassFormula"
+  },
+  {
+   "found": true,
+   "link": "ns:Formalism.MainNotions.HeightShare"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "conclusion",
+   "layer": 0
+  },
+  {
+   "id": "L1-positive-form",
+   "layer": 1
+  },
+  {
+   "id": "L1-forcing",
+   "layer": 1
+  },
+  {
+   "id": "L2-tower",
+   "layer": 2
+  },
+  {
+   "id": "L2-size",
+   "layer": 2
+  },
+  {
+   "id": "L2-comparison",
+   "layer": 2
+  },
+  {
+   "id": "L3-auxiliary",
+   "layer": 3
+  },
+  {
+   "id": "L3-vanishing",
+   "layer": 3
+  },
+  {
+   "id": "L3-size-bound",
+   "layer": 3
+  },
+  {
+   "id": "L3-positivity",
+   "layer": 3
+  },
+  {
+   "id": "L4-forcing",
+   "layer": 4
+  },
+  {
+   "id": "L4-barrier",
+   "layer": 4
+  },
+  {
+   "id": "L4-residual",
+   "layer": 4
+  }
+ ],
+ "source": "RH/analysis/index.sqlite (declaration index of the external development, read only; names cited, no code copied)",
+ "status": "Q for every node: an external claim not yet refereed; the graph asserts nothing about its truth",
+ "summary": {
+  "found": 33,
+  "links": 33,
+  "nodes": 13
+ }
+}

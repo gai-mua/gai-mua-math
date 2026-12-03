@@ -1,0 +1,144 @@
+{
+ "id": "fano-ci",
+ "version": "2",
+ "source": "P4.8: the Fano complete-intersection fourfolds (11 families), the cylinder scalar λ = −Π dᵢ! computed in the kernel, the scalar bridge",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.CylinderScalarCI"
+ ],
+ "entries": [
+  {
+   "id": "fanoCI4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth Fano complete-intersection fourfold over F̄_p (multidegree in CylinderScalarCI.fanoCI) whose Fano scheme of lines is smooth of the expected dimension",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "scalar-ci",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ScalarBridge.scalar_bridge",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fanoCI4-Fp",
+    "gm4-Fp"
+   ],
+   "conclusion": "HT2S",
+   "premises": [
+    {
+     "prop": "ScalarNeg",
+     "world": "self"
+    },
+    {
+     "prop": "NumNondeg",
+     "world": "self"
+    },
+    {
+     "prop": "IndexS",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ScalarBridge.scalar_bridge Q I α lam ({0}).1 S NSprim ({0}).2.1 ({0}).2.2.1 ({1}) ({0}).2.2.2 ({2})",
+   "binders": [
+    "(V W : Type)",
+    "[Zero V]",
+    "[Zero W]",
+    "(Q : V → V → ℝ)",
+    "(I : W → W → ℝ)",
+    "(α : V → W)",
+    "(lam : ℝ)",
+    "(S : Set V)",
+    "(NSprim : Set W)"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "ScalarBridge.lean, CylinderScalarCI.lean"
+  },
+  {
+   "id": "scalar-fanoCI",
+   "kind": "literature",
+   "conclusion": "ScalarNeg",
+   "world_types": [
+    "fanoCI4-Fp"
+   ],
+   "hyp": "hS",
+   "binder": "(hS : lam < 0 ∧ (∀ x ∈ S, ∀ y ∈ S, I (α x) (α y) = lam * Q x y) ∧ (∀ w, I 0 w = 0) ∧ (∀ x ∈ S, α x ∈ NSprim))",
+   "status_of_inputs": "E-conditional",
+   "source": "α^t∘g^e∘α = λ·id on H⁴_van: the monodromy of a Lefschetz pencil of complete intersections acts absolutely irreducibly on the vanishing cohomology (Deligne, Weil II 4.3; finite Weyl group or Zariski dense), so the equivariant correspondence is a scalar; λ = −Π dᵢ! by the Lefschetz trace (excess formula, Fulton Thm 6.3) and Schubert calculus, the integers kernel-checked (CylinderScalarCI.fano_ci_scalar); α^t(g^{dim F − 1}) ∈ ℚh², so αx is primitive; the identity of correspondences specializes from a lift Y_W with F(Y_W) smooth (Fulton Ch. 20); F smooth of the expected dimension for the general member (Debarre–Manivel 1998)"
+  },
+  {
+   "id": "num-nondeg-ci",
+   "kind": "literature",
+   "conclusion": "NumNondeg",
+   "world_types": [
+    "fanoCI4-Fp"
+   ],
+   "hyp": "hnd",
+   "binder": "(hnd : ∀ x ∈ S, (∀ y ∈ S, Q x y = 0) → x = 0)",
+   "status_of_inputs": "E",
+   "source": "nondegeneracy of the intersection form on numerical classes; H⁴ = ℚh² ⊕ H⁴_prim orthogonally"
+  },
+  {
+   "id": "index-F-ci",
+   "kind": "literature",
+   "conclusion": "IndexS",
+   "world_types": [
+    "fanoCI4-Fp"
+   ],
+   "hyp": "hInd",
+   "binder": "(hInd : ∀ D ∈ NSprim, D ≠ 0 → I D D < 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem for divisors on the smooth projective variety F (any characteristic), for the form ∫ D² g^{dim F − 2} on g-primitive classes"
+  },
+  {
+   "id": "scalar-GM",
+   "kind": "literature",
+   "conclusion": "ScalarNeg",
+   "world_types": [
+    "gm4-Fp"
+   ],
+   "hyp": "hS",
+   "binder": "(hS : lam < 0 ∧ (∀ x ∈ S, ∀ y ∈ S, I (α x) (α y) = lam * Q x y) ∧ (∀ w, I 0 w = 0) ∧ (∀ x ∈ S, α x ∈ NSprim))",
+   "status_of_inputs": "E-conditional",
+   "source": "α^t∘g∘α = λ·id on H⁴_van for the lines of a GM fourfold (F ⊂ Fl(1,3;5) of dimension 3): monodromy irreducible on the vanishing lattice (Debarre–Kuznetsov, big monodromy of the GM period map); λ = −6 by the Lefschetz trace (excess formula) and Atiyah–Bott localization, the sums kernel-checked (GMScalar.gm_scalar: T = −80, tr_amb = 52, χ = 28, b_van = 22); F smooth of dimension 3 for the general GM fourfold; α of an ambient-orthogonal class is g-primitive; specialization from a lift; Hodge index on F"
+  },
+  {
+   "id": "num-nondeg-gm",
+   "kind": "literature",
+   "conclusion": "NumNondeg",
+   "world_types": [
+    "gm4-Fp"
+   ],
+   "hyp": "hnd",
+   "binder": "(hnd : ∀ x ∈ S, (∀ y ∈ S, Q x y = 0) → x = 0)",
+   "status_of_inputs": "E",
+   "source": "nondegeneracy of the intersection form on numerical classes; H⁴ = ambient (rank 2) ⊕ H⁴_van orthogonally"
+  },
+  {
+   "id": "index-F-gm",
+   "kind": "literature",
+   "conclusion": "IndexS",
+   "world_types": [
+    "gm4-Fp"
+   ],
+   "hyp": "hInd",
+   "binder": "(hInd : ∀ D ∈ NSprim, D ≠ 0 → I D D < 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem for divisors on the smooth projective variety F (any characteristic), for the form ∫ D² g^{dim F − 2} on g-primitive classes"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P4.9: GM fourfolds added (λ = −6 by localization in the kernel)"
+  }
+ ]
+}

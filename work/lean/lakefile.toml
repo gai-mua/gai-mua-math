@@ -1,0 +1,41 @@
+name = "GaiMua"
+version = "1.0.0"
+defaultTargets = ["GaiMua", "gaimua-audit", "gaimua-kernel", "gaimua-vectors"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b7fb16a940e9d6383e4376cecea18bb818a2d2e3"   # the pin of campaign/formal (D3)
+
+# R1 + R2: the proved library (GaiMua.Core), the native engine (GaiMua.Engine) and the generated records
+[[lean_lib]]
+name = "GaiMua"
+
+# negative controls of the axiom audit gate; built only by the gate's self-test, never a default target
+[[lean_lib]]
+name = "AuditFixtures"
+
+[[lean_exe]]
+name = "gaimua-audit"
+root = "AxiomAudit"
+supportInterpreter = true
+
+# the Lean side of the shared canonical-byte and record vectors (BUILD-SOFTWARE §2.4)
+[[lean_exe]]
+name = "gaimua-vectors"
+root = "Tests.Vectors"
+
+# the kernel service of ring R2/R0: JSON-RPC 2.0 over standard input and output (BUILD-SOFTWARE §2.3)
+[[lean_exe]]
+name = "gaimua-kernel"
+root = "KernelMain"
+supportInterpreter = true
+
+# the compiled computation base of the engine (M5, plan v6.2 S2.1, K5); proposals only, never trusted
+[[lean_exe]]
+name = "gaimua-compute"
+root = "ComputeMain"

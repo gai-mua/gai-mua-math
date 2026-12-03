@@ -1,0 +1,137 @@
+{
+ "id": "tate-corank-one",
+ "version": "3",
+ "source": "P4.13: the corank-one law — liftable algebraic classes plus one Tate line",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.CorankOne"
+ ],
+ "entries": [
+  {
+   "id": "HT2C",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.CorankOne.corank_one_posDef",
+   "logic": "forall",
+   "goal_template": "Q.PosDef"
+  },
+  {
+   "id": "LiftPos",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.CorankOne.corank_one_posDef",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ W, x ≠ 0 → 0 < Q x"
+  },
+  {
+   "id": "Codim1",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.CorankOne.corank_one_posDef",
+   "logic": "exists",
+   "goal_template": "Q.radical = ⊥ ∧ Module.finrank ℚ M ≤ Module.finrank ℚ W + 1"
+  },
+  {
+   "id": "EvenNeg",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.CorankOne.corank_one_posDef",
+   "logic": "exists",
+   "goal_template": "Even (_root_.sigNeg Q)"
+  },
+  {
+   "id": "fourfold-Fp-corank1",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a liftable fourfold over F_q whose Tate space on H⁴_prim has corank ≤ 1 over the span of its liftable algebraic classes (generic members of families with big monodromy on the complement, over large finite fields)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "corank-one",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.CorankOne.corank_one_posDef",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fourfold-Fp-corank1"
+   ],
+   "conclusion": "HT2C",
+   "premises": [
+    {
+     "prop": "Codim1",
+     "world": "self"
+    },
+    {
+     "prop": "LiftPos",
+     "world": "self"
+    },
+    {
+     "prop": "EvenNeg",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.CorankOne.corank_one_posDef Q ({0}).1 W ({1}) ({0}).2 ({2})",
+   "binders": [
+    "(M : Type)",
+    "[AddCommGroup M]",
+    "[Module ℚ M]",
+    "[FiniteDimensional ℚ M]",
+    "(Q : QuadraticForm ℚ M)",
+    "(W : Submodule ℚ M)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.CorankOne.corank_nonvacuous",
+   "provenance": "CorankOne.lean"
+  },
+  {
+   "id": "lift-hodge-riemann",
+   "kind": "literature",
+   "conclusion": "LiftPos",
+   "world_types": [
+    "fourfold-Fp-corank1"
+   ],
+   "hyp": "hW",
+   "binder": "(hW : ∀ x ∈ W, x ≠ 0 → 0 < Q x)",
+   "status_of_inputs": "E-conditional",
+   "source": "the liftable classes W specialize from Hodge classes of the lift, where the form is positive (Hodge–Riemann); NRing.hodge_of_classwise_lift"
+  },
+  {
+   "id": "corank-geometry",
+   "kind": "literature",
+   "conclusion": "Codim1",
+   "world_types": [
+    "fourfold-Fp-corank1"
+   ],
+   "hyp": "hC",
+   "binder": "(hC : Q.radical = ⊥ ∧ Module.finrank ℚ M ≤ Module.finrank ℚ W + 1)",
+   "status_of_inputs": "E-conditional",
+   "source": "Z = the primitive algebraic classes mod numerical equivalence (nondegenerate); the type's hypothesis: dim Z ≤ dim W + 1, since Z ⊗ Q_ℓ ⊂ L and W spans a hyperplane of L"
+  },
+  {
+   "id": "disc-even",
+   "kind": "literature",
+   "conclusion": "EvenNeg",
+   "world_types": [
+    "fourfold-Fp-corank1"
+   ],
+   "hyp": "hE",
+   "binder": "(hE : Even (_root_.sigNeg Q))",
+   "status_of_inputs": "E-conditional",
+   "source": "if Z = W, s₋ = 0; otherwise Z spans L and disc(Z) ≡ det_B · P(1)P(−1) > 0 (RankOneTate: Milnor on L^⊥, comparison, Ireland–Rosen, Deligne, Hodge–Riemann), and a positive discriminant means an even negative index (Sylvester; Serre, Cours d'arithmétique IV.2.4)"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P53 run 1: sigNeg is QuadraticForm.sigNeg (the kernel rejected QuadraticMap.sigNeg)"
+  },
+  {
+   "version": "3",
+   "reason": "P53 run 2: Mathlib's sigNeg is a root-level constant (_root_.sigNeg)"
+  }
+ ]
+}

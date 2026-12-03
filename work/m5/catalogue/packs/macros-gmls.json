@@ -1,0 +1,48 @@
+{
+ "id": "macros-gmls",
+ "version": "1",
+ "source": "GMLS explanation-based generalization of kernel-checked chains (§10.7)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.AtlasEdges"
+ ],
+ "entries": [
+  {
+   "kind": "edge",
+   "edge_kind": "macro",
+   "layer": "GMLS",
+   "carries": [
+    "exists",
+    "forall"
+   ],
+   "target_types": [
+    "K3n-Fp-bridged"
+   ],
+   "conclusion": "HR2",
+   "premises": [
+    {
+     "prop": "TTPos",
+     "world": "K3sq"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.Atlas.edge_glue W (GaiMua.Research.StandardConjectures.Atlas.edge_iso W B ({0}))",
+   "binders": [
+    "(W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld)",
+    "(n : Type)",
+    "[Fintype n]",
+    "[DecidableEq n]",
+    "(B : GaiMua.Research.StandardConjectures.Atlas.IsoBridge W n)"
+   ],
+   "status_of_inputs": "E",
+   "components": [
+    "atlas-edges/glue",
+    "atlas-edges/iso"
+   ],
+   "provenance": "EBL of a kernel-checked chain (GMLS)",
+   "id": "glue-iso",
+   "generic_statement": "∀ (W : GaiMua.Research.StandardConjectures.Atlas.FujikiWorld) (n : Type) [Fintype n] [DecidableEq n] (B : GaiMua.Research.StandardConjectures.Atlas.IsoBridge W n) (hIIK : GaiMua.Research.StandardConjectures.Atlas.TTPos B.qS B.AlgS), GaiMua.Research.StandardConjectures.Atlas.HR2 W",
+   "generic_proof": "by intro W n _ _ B hIIK; exact GaiMua.Research.StandardConjectures.Atlas.edge_glue W (GaiMua.Research.StandardConjectures.Atlas.edge_iso W B (hIIK))"
+  }
+ ]
+}

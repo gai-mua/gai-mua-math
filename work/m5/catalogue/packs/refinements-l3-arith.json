@@ -1,0 +1,36 @@
+{
+ "id": "refinements-l3-arith",
+ "version": "1",
+ "source": "TNCA + L3 refinement by obstruction (U1, U2)",
+ "status": "proposed",
+ "lean_modules": [],
+ "entries": [
+  {
+   "id": "K3n-Fp∖(K3n-Fp-nonderog ∪ K3n-Fp-bridged)",
+   "kind": "world-type",
+   "definition": "",
+   "note": "K3n-Fp outside every supplier",
+   "is_a": [
+    "K3n-Fp"
+   ]
+  },
+  {
+   "id": "C-TBlockPos-K3n-Fp-residual",
+   "kind": "literature",
+   "conclusion": "TBlockPos",
+   "world_types": [
+    "K3n-Fp∖(K3n-Fp-nonderog ∪ K3n-Fp-bridged)"
+   ],
+   "hyp": "hC",
+   "binder": "(hC : GaiMua.Research.StandardConjectures.Atlas.TBlockPos W)",
+   "status_of_inputs": "conjecture",
+   "source": "engine conjecture (U2): TBlockPos holds on every world of type K3n-Fp outside K3n-Fp-nonderog, K3n-Fp-bridged",
+   "falsifier": "a world of type K3n-Fp∖(K3n-Fp-nonderog ∪ K3n-Fp-bridged) where TBlockPos fails; the stand-ins fail there (rosati/nogo-commutant)",
+   "value": "closes HR2 on K3n-Fp∖(K3n-Fp-nonderog ∪ K3n-Fp-bridged); with the pieces K3n-Fp-nonderog, K3n-Fp-bridged the whole of K3n-Fp",
+   "lifted": true,
+   "deciders": [
+    "K3n-Fp-nonderog"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+# Licence rules and record shapes of Part II (Chapters 9-18), transcribed from the frozen clauses.
+# rule:  id, test (the conformance test of the edition), clauses, code (the chapter's failure identifier),
+#        requires (hypotheses whose discharge licenses the move) or never: true, statement.
+# shape: name, test, clauses, absent (code for an absent field), form (code for a malformed field), fields — only for
+#        records a clause states without a record table; the records of the tables come from record-codes.yaml.
+# Field rules: str, nonnull, arr, nonemptyArr, arrOrNull, digest, nat, bool, obj, oneOf:[...].
+
+rules:
+  # ---------------------------------------------------------------- Chapter 9
+  - {id: MTH-003.decidability-from-representation, test: T-MTH-003, clauses: [GM-MTH-003], code: F-MTH-DECISION-FROM-REPRESENTATION, never: true,
+     statement: decidability of a property is not inferred from the existence of a representation of its subject}
+  - {id: MTH-003.computation-as-correctness, test: T-MTH-003, clauses: [GM-MTH-003], code: F-MTH-COMPUTATION-AS-CORRECTNESS, never: true,
+     statement: a successful computation is not evidence of correctness}
+  - {id: MTH-003.receipt-beyond-target, test: T-MTH-003, clauses: [GM-MTH-003], code: F-MTH-RECEIPT-OVERREACH, never: true,
+     statement: a kernel receipt does not extend beyond the exact formal target, axioms and environment it names}
+  - {id: MTH-007.heuristic-as-proof, test: T-MTH-007, clauses: [GM-ALG-003], code: F-MTH-HEURISTIC-AS-PROOF, never: true,
+     statement: heuristic output is not recorded as a proof or as evidence of one}
+  - {id: MTH-009.receipt-as-theorem, test: T-MTH-009, clauses: [GM-MTH-006], code: F-MTH-COMPUTATION-AS-CORRECTNESS, never: true,
+     statement: a computation receipt is not a correctness theorem}
+  - {id: MTH-009.suite-as-universal, test: T-MTH-009, clauses: [GM-MTH-006], code: F-MTH-TESTS-AS-QUANTIFIED,
+     requires: [exhaustive-finiteness-proved, exhaustive-finiteness-checked],
+     statement: a passing test suite is a universal claim only when exhaustive finiteness has been proved and checked}
+  # ---------------------------------------------------------------- Chapter 10
+  - {id: CAT-005.recovery-from-presheaf, test: T-CAT-005, clauses: [GM-MTH-014], code: F-CAT-RECOVERY-UNMARKED,
+     requires: [probes-representable, density-recorded],
+     statement: an object is recovered from a presheaf only with the representability of the probes and the density conditions recorded}
+  - {id: CAT-006.yoneda-to-enriched, test: T-CAT-006, clauses: [GM-MTH-015], code: F-CAT-SETTING-TRANSFERRED,
+     requires: [enriched-setting-hypotheses],
+     statement: a Yoneda-type conclusion proved for ordinary locally small categories is not transferred to an enriched or higher setting without its hypotheses}
+  - {id: CAT-007.base-change-transport, test: T-CAT-007, clauses: [GM-WLD-003], code: F-CAT-CONTEXT-UNNAMED,
+     requires: [preserved-recorded, reflected-recorded, forgotten-recorded, created-recorded],
+     statement: a conclusion crosses a base change only with what is preserved, reflected, forgotten and created recorded}
+  - {id: CAT-009.cartesian-as-descent, test: T-CAT-009, clauses: [GM-MTH-017], code: F-CAT-CARTESIAN-AS-DESCENT, never: true,
+     statement: derived base change or descent is not inferred from the existence of a cartesian square}
+  - {id: CAT-011.adjunction-preservation, test: T-CAT-011, clauses: [GM-MTH-019], code: F-CAT-ADJUNCTION-UNWITNESSED,
+     requires: [unit, counit, triangle-left, triangle-right],
+     statement: the preservation consequences of an adjunction are used only with its unit, counit and both triangle identities discharged}
+  - {id: CAT-012.fibered-without-lifts, test: T-CAT-012, clauses: [GM-MTH-054], code: F-CAT-ADJUNCTION-UNWITNESSED,
+     requires: [cartesian-lifts-exhibited],
+     statement: a category with a base assignment is fibered only with exhibited cartesian lifts}
+  - {id: CAT-013.pasting-right-square, test: T-CAT-013, clauses: [GM-MTH-055], code: F-CAT-CARTESIAN-AS-DESCENT, never: true,
+     statement: the right square of a pasting diagram is not inferred cartesian from the left square and the outer rectangle}
+  - {id: CAT-014.adjunction-one-triangle, test: T-CAT-014, clauses: [GM-MTH-056], code: F-CAT-ADJUNCTION-UNWITNESSED,
+     requires: [triangle-left, triangle-right],
+     statement: an adjunction is recorded only on both triangle identities}
+  - {id: CAT-015.fully-faithful-left-adjoint, test: T-CAT-015, clauses: [GM-MTH-057], code: F-CAT-ADJUNCTION-UNWITNESSED,
+     requires: [unit-isomorphism-witness],
+     statement: full faithfulness of a left adjoint is established by exhibiting the unit as an isomorphism, not by a weaker condition}
+  - {id: CAT-016.monadicity-from-adjunction, test: T-CAT-016, clauses: [GM-MTH-058], code: F-CAT-ADJUNCTION-UNWITNESSED,
+     requires: [monadicity-theorem-hypotheses],
+     statement: monadicity is established by the hypotheses of the monadicity theorem, not by the existence of an adjunction}
+  - {id: CAT-017.family-as-one-square, test: T-CAT-017, clauses: [GM-MTH-059], code: F-CAT-OBLIGATION-COMPOUND,
+     requires: [index-type, degree-convention, differential-variance],
+     statement: a repeated diagram is formalised with its index type, degree convention and differential variance, never as one square}
+  - {id: CAT-018.uniqueness-as-existence, test: T-CAT-018, clauses: [GM-MTH-060], code: F-CAT-OBLIGATION-COMPOUND, never: true,
+     statement: a uniqueness proof is not read as establishing existence}
+  - {id: CAT-019.fibrewise-criterion, test: T-CAT-019, clauses: [GM-MTH-061], code: F-CAT-CONTEXT-UNNAMED,
+     requires: [criterion-ambient-category, ambient-category-recorded],
+     statement: the fibrewise criterion for isomorphism is applied only in its ambient category, recorded with the conclusion}
+  # ---------------------------------------------------------------- Chapter 11
+  - {id: SCH-001.identify-homeomorphic, test: T-SCH-001, clauses: [GM-MTH-020], code: F-SCH-SPACE-AS-SCHEME, never: true,
+     statement: two schemes are not identified on the basis of homeomorphic underlying spaces}
+  - {id: SCH-006.open-gluing-as-fpqc, test: T-SCH-006, clauses: [GM-SIT-003], code: F-SCH-OPEN-AS-FPQC, never: true,
+     statement: a result established for gluing along an open cover is not a result about faithfully flat descent}
+  - {id: SCH-007.fpqc-sheaf-as-scheme, test: T-SCH-007, clauses: [GM-MTH-023], code: F-SCH-SHEAF-AS-SCHEME, never: true,
+     statement: representability by a scheme is not concluded from the fpqc sheaf condition}
+  - {id: SCH-011.unique-irreducible-component, test: T-SCH-011, clauses: [GM-MTH-062], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: a point is not assumed to lie on a unique irreducible component}
+  - {id: SCH-011.noetherian-catenary, test: T-SCH-011, clauses: [GM-MTH-062], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: a Noetherian ring is not assumed catenary}
+  - {id: SCH-011.fibre-dimension-formula, test: T-SCH-011, clauses: [GM-MTH-062], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: the unrestricted fibre-dimension formula is not assumed}
+  - {id: SCH-011.finite-type-usc, test: T-SCH-011, clauses: [GM-MTH-062], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: finite type does not imply upper semicontinuity of the base fibre-dimension function}
+  - {id: SCH-012.generic-point, test: T-SCH-012, clauses: [GM-MTH-063], code: F-SCH-PROPERTY-DECIDED,
+     requires: [generic-point-criterion-recorded],
+     statement: a point is identified as generic for a component only with the criterion recorded}
+  - {id: SCH-013.multi-edition-citation, test: T-SCH-013, clauses: [GM-MTH-064], code: F-ETL-CITATION-UNPINNED,
+     requires: [edition-identified],
+     statement: a citation to a work with multiple editions identifies the edition}
+  - {id: SCH-013.continuous-reference-citation, test: T-SCH-013, clauses: [GM-MTH-064], code: F-ETL-CITATION-UNPINNED,
+     requires: [revision-recorded],
+     statement: a citation to a continuously edited reference records the consulted revision}
+  - {id: SCH-014.align-by-title, test: T-SCH-014, clauses: [GM-MTH-065], code: F-SCH-PROPERTY-DECIDED,
+     requires: [hypotheses-aligned, conclusions-aligned],
+     statement: a cited statement is aligned with the statement used at the level of hypotheses and conclusions, never by matching titles}
+  - {id: SCH-015.element-property-along-equivalence, test: T-SCH-015, clauses: [GM-MTH-066], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: a property referring to elements, underlying sets or a chosen presentation is not transported along an equivalence}
+  - {id: SCH-016.gluing-implies-fibre-products, test: T-SCH-016, clauses: [GM-MTH-067], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: general fibre-product existence is not inferred from the gluing construction}
+  - {id: SCH-017.open-intersection-as-fibre-product, test: T-SCH-017, clauses: [GM-MTH-068], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: a literal open intersection is not recorded as a fibre product over a cover}
+  - {id: SCH-018.stability-across-properties, test: T-SCH-018, clauses: [GM-MTH-069], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: the base-change stability of one property is not applied to another}
+  - {id: SCH-019.cartesian-verdict, test: T-SCH-019, clauses: [GM-MTH-070], code: F-SCH-PROPERTY-DECIDED,
+     requires: [test-scheme-domain-recorded],
+     statement: a cartesian verdict by the mediating-arrow test records the domain of test schemes}
+  - {id: SCH-020.introduced-as-preserved, test: T-SCH-020, clauses: [GM-MTH-071], code: F-SCH-PROPERTY-DECIDED, never: true,
+     statement: information introduced by a base change is not recorded as preserved by it}
+  # ---------------------------------------------------------------- Chapter 12
+  - {id: SIT-004.topos-presentation-transfer, test: T-SIT-004, clauses: [GM-SIT-007], code: F-SIT-TOPOS-TRANSFER,
+     requires: [comparison-hypotheses-discharged],
+     statement: a sheaf-theoretic result is transferred to another presentation of the same topos only with the comparison hypotheses discharged}
+  - {id: SIT-006.classical-internally, test: T-SIT-006, clauses: [GM-SIT-009], code: F-SIT-CLASSICAL-UNRECORDED,
+     requires: [classical-assumption-recorded],
+     statement: excluded middle, double-negation elimination or choice is applied inside a topos only with the assumption recorded}
+  - {id: SIT-007.cech-as-derived, test: T-SIT-007, clauses: [GM-SIT-010], code: F-SIT-CECH-AS-DERIVED,
+     requires: [cech-derived-comparison-hypotheses],
+     statement: Čech cohomology on a cover is presented as derived-functor cohomology only with the comparison hypotheses discharged}
+  - {id: SIT-008.topos-from-limits-and-generator, test: T-SIT-008, clauses: [GM-SIT-020], code: F-SIT-AXIOM-UNVERIFIED, never: true,
+     statement: a category is not concluded a Grothendieck topos from completeness, cocompleteness and a generator}
+  - {id: SIT-009.topologies-from-sheaf-categories, test: T-SIT-009, clauses: [GM-SIT-021], code: F-SIT-TOPOLOGY-CONFLATED, never: true,
+     statement: equality of topologies is not inferred from equality of the sheaf categories they present}
+  - {id: SIT-010.geometric-morphism, test: T-SIT-010, clauses: [GM-SIT-022], code: F-SIT-AXIOM-UNVERIFIED,
+     requires: [left-adjoint-left-exact],
+     statement: an adjoint pair is a geometric morphism only with left exactness of the left adjoint verified}
+  - {id: SIT-012.pointwise-reasoning, test: T-SIT-012, clauses: [GM-SIT-024], code: F-SIT-FRAGMENT-EXCEEDED,
+     requires: [enough-points-established],
+     statement: pointwise reasoning in a topos needs that the topos has enough points}
+  - {id: SIT-014.value-as-hom, test: T-SIT-014, clauses: [GM-SIT-026], code: F-SIT-AXIOM-UNVERIFIED,
+     requires: [subcanonical-verified],
+     statement: a presheaf value is identified with a Hom from a representable only on a subcanonical topology}
+  - {id: SIT-015.forcing-presentation-independent, test: T-SIT-015, clauses: [GM-SIT-027], code: F-SIT-SITE-UNRECORDED, never: true,
+     statement: forcing clauses are not reported as independent of the site presentation on which they were evaluated}
+  - {id: SIT-016.heyting-along-inverse-image, test: T-SIT-016, clauses: [GM-SIT-028], code: F-SIT-FRAGMENT-EXCEEDED,
+     requires: [logical-condition-verified],
+     statement: Heyting implication is transported along a geometric inverse image only with the logical condition verified}
+  - {id: SIT-017.right-adjoint-disjunction, test: T-SIT-017, clauses: [GM-SIT-029], code: F-SIT-FRAGMENT-EXCEEDED, never: true,
+     statement: a right adjoint between topoi is not assumed to preserve disjunctions or existential images}
+  - {id: SIT-017.geometric-to-first-order, test: T-SIT-017, clauses: [GM-SIT-029], code: F-SIT-FRAGMENT-EXCEEDED, never: true,
+     statement: preservation of geometric formulas is not extended to arbitrary first-order formulas}
+  - {id: SIT-018.proper-class-classifying-topos, test: T-SIT-018, clauses: [GM-SIT-030], code: F-SIT-FRAGMENT-EXCEEDED, never: true,
+     statement: no classifying topos is assumed for a proper-class signature or a theory with proper-class disjunctions}
+  - {id: SIT-019.classifying-topos-topology, test: T-SIT-019, clauses: [GM-SIT-031], code: F-SIT-AXIOM-UNVERIFIED,
+     requires: [representing-proof-recorded, topology-not-trivial],
+     statement: a classifying topos is constructed only with a topology proved to represent the intended semantics}
+  - {id: SIT-020.derived-functors-in-topos, test: T-SIT-020, clauses: [GM-SIT-032], code: F-SIT-AXIOM-UNVERIFIED,
+     requires: [colimit-hypothesis, generator-hypothesis, grothendieck-category-hypothesis],
+     statement: derived functors in a topos are constructed only after the colimit, generator and Grothendieck-category hypotheses are verified}
+  - {id: SIT-021.resolution-acyclic, test: T-SIT-021, clauses: [GM-SIT-033], code: F-SIT-AXIOM-UNVERIFIED,
+     requires: [acyclicity-proved],
+     statement: a resolution computes a derived functor only when proved acyclic; objectwise exactness is not acyclicity}
+  - {id: SIT-023.derived-direct-image-class, test: T-SIT-023, clauses: [GM-SIT-035], code: F-SIT-FRAGMENT-EXCEEDED,
+     requires: [object-in-declared-class],
+     statement: a derived direct image is used only as the bounded-below right derived functor on the declared class of objects}
+  - {id: SIT-024.cech-to-derived-isomorphism, test: T-SIT-024, clauses: [GM-SIT-036], code: F-SIT-CECH-AS-DERIVED, never: true,
+     statement: the Čech-to-derived comparison map for a fixed cover is not treated as an isomorphism}
+  - {id: SIT-025.nucleus-as-topology, test: T-SIT-025, clauses: [GM-SIT-049], code: F-SIT-TOPOLOGY-CONFLATED,
+     requires: [nucleus-sublocale-subtopos-correspondence, localic-topos-stated],
+     statement: a nucleus on a frame is identified with a Lawvere–Tierney topology only through the nucleus–sublocale–subtopos correspondence on the stated localic topos}
+  # ---------------------------------------------------------------- Chapter 13
+  - {id: DSC-005.effective-descent-outside-fragment, test: T-DSC-005, clauses: [GM-SIT-015], code: F-DSC-THEOREM-UNCITED,
+     requires: [theorem-cited, theorem-hypotheses-discharged],
+     statement: effective descent outside the effective fragment is claimed only with the theorem cited and its hypotheses discharged}
+  - {id: DSC-010.stack-on-hom-gate, test: T-DSC-010, clauses: [GM-SIT-037], code: F-DSC-STACK-DECIDED,
+     requires: [hom-sheaf-gate, object-realisation-gate],
+     statement: a stack is reported only on both gates, the Hom-sheaf condition and the effective realisation of object data}
+  - {id: DSC-014.unvalidated-failure-certificate, test: T-DSC-014, clauses: [GM-SIT-041], code: F-DSC-OBSTRUCTION-UNLOCATED,
+     requires: [validator-applied],
+     statement: a gluing-failure certificate is evidence only when a validator applying the declared conditions accepted it}
+  - {id: DSC-016.lift-decision, test: T-DSC-016, clauses: [GM-SIT-043], code: F-DSC-STACK-DECIDED,
+     requires: [stackhood-gate, local-nonemptiness-gate, local-connectedness-gate],
+     statement: a lifting decision passes through the gates of stackhood, local nonemptiness and local connectedness}
+  - {id: DSC-016.lift-non-neutral, test: T-DSC-016, clauses: [GM-SIT-043], code: F-DSC-STACK-DECIDED, never: true,
+     statement: a lift is not reported for a non-neutral gerbe}
+  - {id: DSC-017.structure-group-from-band, test: T-DSC-017, clauses: [GM-SIT-044], code: F-DSC-STACK-DECIDED, never: true,
+     statement: a global structure group is not forced where only a band is established}
+  - {id: DSC-018.class-on-fixed-cover, test: T-DSC-018, clauses: [GM-SIT-045], code: F-DSC-TRUNCATION-UNRECORDED,
+     requires: [refinement-hypotheses, equivalence-hypotheses],
+     statement: a class presented on a fixed cover carries its refinement and equivalence hypotheses}
+  - {id: DSC-018.higher-gerbe-from-cover, test: T-DSC-018, clauses: [GM-SIT-045], code: F-DSC-STACK-DECIDED, never: true,
+     statement: algebraicity or higher gerbes are not asserted from the fixed-cover construction}
+  - {id: DSC-019.hypercover-by-faces, test: T-DSC-019, clauses: [GM-SIT-046], code: F-DSC-TRUNCATION-UNRECORDED,
+     requires: [matching-object-condition],
+     statement: a hypercover is verified by the matching-object condition, not by face-map coverage}
+  - {id: DSC-020.unbounded-totalisation, test: T-DSC-020, clauses: [GM-SIT-047], code: F-DSC-THEOREM-UNCITED,
+     requires: [convergence-theorem-cited],
+     statement: an unbounded totalisation cites its convergence theorem and does not inherit convergence from the bounded case}
+  - {id: DSC-021.cohomology-agreement-as-equivalence, test: T-DSC-021, clauses: [GM-SIT-048], code: F-DSC-COHERENCE-AS-EFFECTIVITY, never: true,
+     statement: agreement of cohomology groups is not a derived equivalence}
+  # ---------------------------------------------------------------- Chapter 14
+  - {id: ETL-002.galois-classification, test: T-ETL-002, clauses: [GM-MTH-028], code: F-ETL-FIBRE-UNVERIFIED,
+     requires: [fibre-functor-exact, fibre-functor-conservative, base-point-recorded],
+     statement: the Galois classification is applied only with the fibre functor's base point recorded and its exactness and conservativity verified}
+  # ---------------------------------------------------------------- Chapter 15
+  - {id: HOM-001.chain-map-as-derived, test: T-HOM-001, clauses: [GM-MTH-033], code: F-HOM-CHAIN-AS-DERIVED, never: true,
+     statement: a chain map is not identified with the derived morphism it induces}
+  - {id: HOM-002.cone-functorial, test: T-HOM-002, clauses: [GM-MTH-034], code: F-HOM-CONE-FUNCTORIAL, never: true,
+     statement: the cone construction is not treated as functorial}
+  - {id: HOM-004.convergence, test: T-HOM-004, clauses: [GM-MTH-036], code: F-HOM-CONVERGENCE-COMPUTED,
+     requires: [convergence-theorem-cited-or-obligation-discharged],
+     statement: convergence of a spectral sequence is asserted only with a cited theorem or a discharged obligation}
+  - {id: HOM-005.graded-as-object, test: T-HOM-005, clauses: [GM-MTH-037], code: F-HOM-GRADED-AS-OBJECT, never: true,
+     statement: an associated graded object is not presented as the object it approximates}
+  # ---------------------------------------------------------------- Chapter 16
+  - {id: SIX-004.identity-application, test: T-SIX-004, clauses: [GM-MTH-042], code: F-SIX-IDENTITY-UNDISCHARGED,
+     requires: [exact-theorem-stated, theorem-hypotheses-discharged],
+     statement: a base-change, projection-formula or duality identity is applied only when the hypotheses of an exactly stated theorem are discharged for the case}
+  - {id: SIX-006.adjoint-from-colimits, test: T-SIX-006, clauses: [GM-MTH-072], code: F-SIX-THEOREM-INEXACT,
+     requires: [size-hypotheses, accessibility-hypotheses],
+     statement: an adjoint is inferred from preservation of colimits only with the size and accessibility hypotheses of the adjoint functor theorem}
+  - {id: SIX-007.parameterwise-adjoints, test: T-SIX-007, clauses: [GM-MTH-073], code: F-SIX-THEOREM-INEXACT,
+     requires: [coherent-parameter-dependence],
+     statement: parameterwise adjoints are assembled into a bifunctor or closed structure only with coherent dependence on the parameter}
+  - {id: SIX-008.certificate-across-replacement, test: T-SIX-008, clauses: [GM-MTH-074], code: F-SIX-THEOREM-INEXACT, never: true,
+     statement: an adjunction certificate is not carried across an isomorphic or derived replacement of its functors}
+  - {id: SIX-009.derive-one-identity-from-another, test: T-SIX-009, clauses: [GM-MTH-075], code: F-SIX-THEOREM-INEXACT, never: true,
+     statement: a projection formula, a Beck–Chevalley formula, a base-change isomorphism and a duality statement are not derived from one another}
+  - {id: SIX-010.reflexivity-from-adjunction, test: T-SIX-010, clauses: [GM-MTH-076], code: F-SIX-THEOREM-INEXACT, never: true,
+     statement: reflexivity of objects is not inferred from an adjunction between exceptional functors}
+  - {id: SIX-011.comparison-as-isomorphism, test: T-SIX-011, clauses: [GM-MTH-077], code: F-SIX-IDENTITY-UNDISCHARGED,
+     requires: [invertibility-witness],
+     statement: a comparison map is an isomorphism only with a witness of invertibility}
+  - {id: SIX-012.compactness-as-dualizability, test: T-SIX-012, clauses: [GM-MTH-078], code: F-SIX-THEOREM-INEXACT, never: true,
+     statement: compactness is not identified with dualizability}
+  - {id: SIX-014.underived-replacement, test: T-SIX-014, clauses: [GM-MTH-080], code: F-SIX-THEOREM-INEXACT,
+     requires: [flatness-or-exactness-licence],
+     statement: a derived functor is replaced by its underived counterpart only under a flatness or exactness licence}
+  - {id: SIX-015.unbounded-to-subcategory, test: T-SIX-015, clauses: [GM-MTH-081], code: F-SIX-THEOREM-INEXACT,
+     requires: [restriction-hypotheses],
+     statement: an identity established on an unbounded category is applied to a bounded, coherent, constructible or perfect subcategory only with the restriction hypotheses}
+  - {id: SIX-016.base-change-domain, test: T-SIX-016, clauses: [GM-MTH-082], code: F-SIX-THEOREM-INEXACT,
+     requires: [within-cited-domain, domain-recorded],
+     statement: a base-change identity is applied only within the domain its citation states, recorded with the conclusion}
+  - {id: SIX-017.duality-gates, test: T-SIX-017, clauses: [GM-MTH-083], code: F-SIX-OBLIGATIONS-AS-PROOF,
+     requires: [construction-gate, finiteness-preservation-gate, biduality-gate, relative-exchange-gate],
+     statement: a duality is claimed only with its four gates — construction, finiteness preservation, biduality, relative exchange — discharged}
+  - {id: SIX-018.duality-to-unbounded, test: T-SIX-018, clauses: [GM-MTH-084], code: F-SIX-THEOREM-INEXACT, never: true,
+     statement: a duality established on a constructible or coherent subcategory is not extended to the unrestricted unbounded category}
+  # ---------------------------------------------------------------- Chapter 17
+  - {id: MOT-002.diagram-to-motive, test: T-MOT-002, clauses: [GM-MUE-003], code: F-MOT-SCOPE-ESCAPE,
+     requires: [cited-transport-theorem],
+     statement: a conclusion about a finite diagram is applied to the approximated object only through a cited transport theorem}
+  - {id: MOT-007.agreement-as-isomorphism, test: T-MOT-007, clauses: [GM-MUE-008], code: F-MOT-AGREEMENT-AS-IDENTITY, never: true,
+     statement: agreement of invariants over a range is not reported as an identity or an isomorphism}
+  # ---------------------------------------------------------------- Chapter 18
+  - {id: PRX-006.prismatic-value, test: T-PRX-006, clauses: [GM-MTH-049], code: F-PRX-PRISMATIC-EVALUATED, never: true,
+     statement: prismatic or syntomic cohomology is not evaluated; a claimed comparison emits its obligations}
+  - {id: PRX-007.test-site-generalised, test: T-PRX-007, clauses: [GM-MTH-050], code: F-PRX-TEST-SITE-GENERALISED, never: true,
+     statement: a computation on a finite condensed test site is not a statement about condensed or solid objects in general}
+  - {id: PRX-009.iut-consequence, test: T-PRX-009, clauses: [GM-MTH-052], code: F-PRX-IUT-DERIVED, never: true,
+     statement: no consequence is derived from literal inter-universal Teichmüller theory, which is held as a status record only}
+
+shapes:
+  - name: HeuristicCandidate
+    test: T-MTH-007
+    clauses: [GM-ALG-003]
+    absent: F-MTH-HEURISTIC-AS-PROOF
+    form: F-MTH-HEURISTIC-AS-PROOF
+    fields: [[candidate, nonnull], [source, str], [search_trace, nonemptyArr], ["status", "oneOf:R,C,O"]]
+  - name: CorrectnessClaim
+    test: T-MTH-008
+    clauses: [GM-MTH-005]
+    absent: F-MTH-JUDGMENT-UNNAMED
+    form: F-MTH-JUDGMENT-UNNAMED
+    fields: [["judgment", "oneOf:soundness,completeness,termination,abstention-fidelity"], [effective_fragment, nonnull]]
+  - name: CategoricalProperty
+    test: T-CAT-002
+    clauses: [GM-MTH-011]
+    absent: F-CAT-CONTEXT-UNNAMED
+    form: F-CAT-CONTEXT-UNNAMED
+    fields: [[property, str], [ambient_category, str], [composition_law, str], [universe_policy, str], [probes, nonemptyArr]]
+  - name: CoherenceObligation
+    test: T-CAT-020
+    clauses: [GM-MTH-085]
+    absent: F-CAT-OBLIGATION-COMPOUND
+    form: F-CAT-OBLIGATION-COMPOUND
+    fields: [[subject, str], [world, str], [binders, arr], [typing, nonnull], [variance, str], [statement, str],
+             [hypotheses, arr], [relation_strength, str], [dependencies, arr], [sources, arr], [witness, arrOrNull],
+             ["status", "oneOf:E,S,D,R,C,O,Q"]]
+  - name: SizeLevel
+    test: T-SIT-013
+    clauses: [GM-SIT-025]
+    absent: F-SIT-FRAGMENT-EXCEEDED
+    form: F-SIT-FRAGMENT-EXCEEDED
+    # the four sizes of [S01, Vol. I, §34.13.1]: site universe, value universe, point-category universe, index universe
+    fields: [[construction, str], ["size_level", "oneOf:site-universe,value-universe,point-category-universe,conservative-family-index-universe"]]
+  - name: CohomologyGroup
+    test: T-SIT-022
+    clauses: [GM-SIT-034]
+    absent: F-SIT-SITE-UNRECORDED
+    form: F-SIT-SITE-UNRECORDED
+    fields: [[object, str], [world, str], [degree, nat], [coefficients, str]]
+  - name: CoherenceReport
+    test: T-DSC-007
+    clauses: [GM-SIT-017]
+    absent: F-DSC-TRUNCATION-UNRECORDED
+    form: F-DSC-TRUNCATION-UNRECORDED
+    fields: [[checked_through_dimension, nat], [open_from_dimension, nat]]
+  - name: DescentOutput
+    test: T-DSC-021
+    clauses: [GM-SIT-048]
+    absent: F-DSC-COHERENCE-AS-EFFECTIVITY
+    form: F-DSC-COHERENCE-AS-EFFECTIVITY
+    fields: [["output", "oneOf:formation,coherence,effectivity,obstruction,obligation"]]
+  - name: RealisationPrismEntry
+    test: T-MOT-003
+    clauses: [GM-MUE-004]
+    absent: F-MOT-COMPARISON-UNRECORDED
+    form: F-MOT-COMPARISON-UNRECORDED
+    fields: [[realisation_a, str], [realisation_b, str], [comparison, str], ["outcome", "oneOf:compatible,incompatible,undetermined"],
+             [strength, str]]
+  - name: BridgePlan
+    test: T-MOT-008
+    clauses: [GM-MUE-009]
+    absent: F-MOT-PLAN-PROMOTED
+    form: F-MOT-PLAN-PROMOTED
+    fields: [["status", "oneOf:R"], [comparisons, nonemptyArr], [strengths, nonemptyArr], [hypotheses, arr]]
+  - name: BoundedTilt
+    test: T-PRX-003
+    clauses: [GM-MTH-046]
+    absent: F-PRX-TILT-AS-IDENTIFICATION
+    form: F-PRX-TILT-AS-IDENTIFICATION
+    fields: [[tilt, nonnull], [precision, nonnull], [residual, nonnull], ["claim", "oneOf:bounded-correspondence"]]
+  - name: AnabelianRecovery
+    test: T-PRX-010
+    clauses: [GM-MTH-053]
+    absent: F-PRX-RECOVERY-UNSTRENGTHED
+    form: F-PRX-RECOVERY-UNSTRENGTHED
+    # RecoveryStrength-v1 of ALG-072, [S01, Vol. IV, §74.4] (CANON-012)
+    fields: [[recovered, str], ["strength", "oneOf:finite_tower_signature,outer_action_signature,local_decomposition_signature,local_decomposition_inertia_signature,groupoid_enriched_shadow,treaty_and_witness_enriched_shadow"],
+             [hypotheses, nonemptyArr]]

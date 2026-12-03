@@ -1,0 +1,136 @@
+{
+ "id": "scalar-bridge",
+ "version": "2",
+ "source": "P4.5: the scalar bridge (monodromy, cylinder map, Hodge–Riemann on the Fano scheme of lines, specialization) for hypersurface fourfolds with d ≤ 4",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.ScalarBridge"
+ ],
+ "entries": [
+  {
+   "id": "HT2S",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ScalarBridge.scalar_bridge",
+   "logic": "forall",
+   "goal_template": "∀ x ∈ S, x ≠ 0 → 0 < Q x x"
+  },
+  {
+   "id": "ScalarNeg",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ScalarBridge.scalar_sign",
+   "logic": "exists",
+   "goal_template": "lam < 0 ∧ (∀ x ∈ S, ∀ y ∈ S, I (α x) (α y) = lam * Q x y) ∧ (∀ w, I 0 w = 0) ∧ (∀ x ∈ S, α x ∈ NSprim)"
+  },
+  {
+   "id": "NumNondeg",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "∀ x ∈ S, (∀ y ∈ S, Q x y = 0) → x = 0"
+  },
+  {
+   "id": "IndexS",
+   "kind": "property",
+   "lean": "",
+   "logic": "exists",
+   "goal_template": "∀ D ∈ NSprim, D ≠ 0 → I D D < 0"
+  },
+  {
+   "id": "quartic4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth quartic fourfold over F̄_p whose Fano scheme of lines is smooth of dimension 3 (the general quartic fourfold)",
+   "lifecycle": "active",
+   "is_a": [
+    "hyp4-level2-Fp"
+   ]
+  },
+  {
+   "id": "scalar",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ScalarBridge.scalar_bridge",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "quartic4-Fp"
+   ],
+   "conclusion": "HT2S",
+   "premises": [
+    {
+     "prop": "ScalarNeg",
+     "world": "self"
+    },
+    {
+     "prop": "NumNondeg",
+     "world": "self"
+    },
+    {
+     "prop": "IndexS",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ScalarBridge.scalar_bridge Q I α lam ({0}).1 S NSprim ({0}).2.1 ({0}).2.2.1 ({1}) ({0}).2.2.2 ({2})",
+   "binders": [
+    "(V W : Type)",
+    "[Zero V]",
+    "[Zero W]",
+    "(Q : V → V → ℝ)",
+    "(I : W → W → ℝ)",
+    "(α : V → W)",
+    "(lam : ℝ)",
+    "(S : Set V)",
+    "(NSprim : Set W)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ScalarBridge.scalar_nonvacuous",
+   "provenance": "ScalarBridge.lean"
+  },
+  {
+   "id": "scalar-quartic",
+   "kind": "literature",
+   "conclusion": "ScalarNeg",
+   "world_types": [
+    "quartic4-Fp"
+   ],
+   "hyp": "hS",
+   "binder": "(hS : lam < 0 ∧ (∀ x ∈ S, ∀ y ∈ S, I (α x) (α y) = lam * Q x y) ∧ (∀ w, I 0 w = 0) ∧ (∀ x ∈ S, α x ∈ NSprim))",
+   "status_of_inputs": "E-conditional",
+   "source": "scalar bridge for the general quartic fourfold: α^t∘g∘α = λ·id on H⁴_van by monodromy (Deligne); λ = −24 by the Lefschetz trace (excess formula, Schubert calculus), kernel-checked (CylinderScalar.cylinder_scalar) — Shimada's theorem is no longer needed; F smooth of dimension 3 (Beheshti), α^t(g²) ∈ ℚh² so αx is primitive; specialization (Fulton Ch. 20); Hodge index on F"
+  },
+  {
+   "id": "num-nondeg",
+   "kind": "literature",
+   "conclusion": "NumNondeg",
+   "world_types": [
+    "quartic4-Fp"
+   ],
+   "hyp": "hnd",
+   "binder": "(hnd : ∀ x ∈ S, (∀ y ∈ S, Q x y = 0) → x = 0)",
+   "status_of_inputs": "E",
+   "source": "numerical equivalence: the intersection form is nondegenerate on numerical classes, and H⁴ = ℚh² ⊕ H⁴_prim orthogonally"
+  },
+  {
+   "id": "index-F",
+   "kind": "literature",
+   "conclusion": "IndexS",
+   "world_types": [
+    "quartic4-Fp"
+   ],
+   "hyp": "hInd",
+   "binder": "(hInd : ∀ D ∈ NSprim, D ≠ 0 → I D D < 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem for divisors on the smooth projective threefold F (any characteristic)"
+  }
+ ],
+ "history": [
+  {
+   "version": "2",
+   "reason": "P4.7: λ = −24 computed in the kernel; Shimada removed from the inputs"
+  }
+ ]
+}

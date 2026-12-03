@@ -1,0 +1,3683 @@
+{
+ "Part_II_Mathematical_Substrate": [
+  {
+   "name": "EffectiveFragment",
+   "chapter": 9,
+   "header": "the four data that make a construction executable, per `[GM-MTH-004]`.",
+   "clauses": [
+    "GM-MTH-004"
+   ],
+   "fields": [
+    {
+     "name": "fragment_id",
+     "type": "`StableId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "representation",
+     "type": "`RepresentationDescriptor`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "primitive_operations",
+     "type": "`nonempty set<OperationId>`",
+     "obligation": "required",
+     "rule": "nonemptyArr"
+    },
+    {
+     "name": "equality_semantics",
+     "type": "`EqualityStrength`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "resource_boundary",
+     "type": "`ResourceEnvelope`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "base",
+     "type": "`BaseDescriptor`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "layer",
+     "type": "`L0 \\| L1 \\| L2 \\| L3`",
+     "obligation": "required",
+     "rule": "oneOf:L0,L1,L2,L3"
+    },
+    {
+     "name": "epistemic_status",
+     "type": "`StatusCode`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "Algorithmization",
+   "chapter": 9,
+   "header": "the typed partial realization of §9.1, carried for every procedure the system exposes.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "supported_fragment",
+     "type": "`FragmentRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "input_type",
+     "type": "`TypeRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "output_type",
+     "type": "`TypeRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "hypothesis_record",
+     "type": "`ordered set<Hypothesis>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "invariant_family",
+     "type": "`ordered set<InvariantId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "termination_and_complexity",
+     "type": "`ComplexityBound`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "failure_family",
+     "type": "`disjoint set<FailureId>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "provenance",
+     "type": "`ProvenanceRecord`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "class",
+     "type": "`ALG-E \\| ALG-C \\| ALG-B \\| ALG-H \\| ALG-R`",
+     "obligation": "required",
+     "rule": "oneOf:ALG-E,ALG-C,ALG-B,ALG-H,ALG-R"
+    }
+   ]
+  },
+  {
+   "name": "BoundedResult",
+   "chapter": 9,
+   "header": "what an `ALG-B` procedure returns, per `[GM-ALG-002]`.",
+   "clauses": [
+    "GM-ALG-002"
+   ],
+   "fields": [
+    {
+     "name": "value",
+     "type": "`Value`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "bound",
+     "type": "`Bound`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "residual",
+     "type": "`Residual`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "precision",
+     "type": "`Precision`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "non_promotion_ceiling",
+     "type": "`StatusCode`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "FiniteCategory",
+   "chapter": 10,
+   "header": "the explicit presentation on which the L0 procedures of §10.2 operate.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "objects",
+     "type": "`finite set<ObjectId>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "arrows",
+     "type": "`finite set<ArrowRecord>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "composition",
+     "type": "`CompositionTable`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "identities",
+     "type": "`map<ObjectId, ArrowId>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "universe_policy",
+     "type": "`UniversePolicyRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "equivalence_notion",
+     "type": "`EqualityStrength`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "UniversalPropertyObligation",
+   "chapter": 10,
+   "header": "what §10.3 returns outside the computable fragment.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "construction",
+     "type": "`Limit \\| Colimit \\| Adjoint \\| Representability`",
+     "obligation": "required",
+     "rule": "oneOf:Limit,Colimit,Adjoint,Representability"
+    },
+    {
+     "name": "diagram_ref",
+     "type": "`ArtifactRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "existence_obligation",
+     "type": "`ObligationId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "uniqueness_obligation",
+     "type": "`ObligationId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "naturality_obligations",
+     "type": "`ordered set<ObligationId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "equality_strength",
+     "type": "`UniqueIsomorphism`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ChangeOfBaseRecord",
+   "chapter": 10,
+   "header": "the record required by `[GM-WLD-003]` and `[GM-MTH-016]`.",
+   "clauses": [
+    "GM-WLD-003",
+    "GM-MTH-016"
+   ],
+   "fields": [
+    {
+     "name": "base_map",
+     "type": "`ArrowRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "choice_level",
+     "type": "`Property \\| Chosen \\| Split`",
+     "obligation": "required",
+     "rule": "oneOf:Property,Chosen,Split"
+    },
+    {
+     "name": "extra_obligations",
+     "type": "`ordered set<ObligationId>`",
+     "obligation": "required for `Chosen` and `Split`",
+     "rule": "arr"
+    },
+    {
+     "name": "preserved",
+     "type": "`ordered set<PropertyId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "reflected",
+     "type": "`ordered set<PropertyId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "forgotten",
+     "type": "`ordered set<PropertyId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "created",
+     "type": "`ordered set<PropertyId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "derived_base_change",
+     "type": "`NotImplied`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "PresentedAlgebra",
+   "chapter": 11,
+   "header": "the normalised presentation on which the L0 procedures of §11.2 operate.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "base",
+     "type": "`Z \\| FiniteField \\| PresentedAlgebraRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "generators",
+     "type": "`finite seq<GeneratorId>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "relations",
+     "type": "`finite set<Polynomial>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "normal_form",
+     "type": "`NormalFormId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "monomial_order",
+     "type": "`OrderId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "canonical_hash",
+     "type": "`Digest`",
+     "obligation": "derived",
+     "rule": "digest"
+    }
+   ]
+  },
+  {
+   "name": "GluingDatum",
+   "chapter": 11,
+   "header": "the data of §11.3, with the two conditions discharged separately.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "charts",
+     "type": "`finite seq<SchemeRef>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "overlaps",
+     "type": "`map<(i,j), OpenSubschemeRef>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "comparisons",
+     "type": "`map<(i,j), IsomorphismRef>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "triple_domain_discharged",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "cocycle_discharged",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "effectivity_stages",
+     "type": "`seq<StageState>[4]`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "topology",
+     "type": "`Open`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "MorphismProperty",
+   "chapter": 11,
+   "header": "the record required by `[GM-MTH-025]`.",
+   "clauses": [
+    "GM-MTH-025"
+   ],
+   "fields": [
+    {
+     "name": "property",
+     "type": "`PropertyId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "morphism_ref",
+     "type": "`ArrowRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "base_ref",
+     "type": "`SchemeRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "hypotheses",
+     "type": "`ordered set<Hypothesis>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "established_by",
+     "type": "`Decision \\| CitedTheorem \\| Obligation`",
+     "obligation": "required",
+     "rule": "oneOf:Decision,CitedTheorem,Obligation"
+    },
+    {
+     "name": "stable_under",
+     "type": "`ordered set<OperationId>`",
+     "obligation": "required",
+     "rule": "arr"
+    }
+   ]
+  },
+  {
+   "name": "Site",
+   "chapter": 12,
+   "header": "the presentation required by `[GM-SIT-004]`.",
+   "clauses": [
+    "GM-SIT-004"
+   ],
+   "fields": [
+    {
+     "name": "underlying_category",
+     "type": "`FiniteCategoryRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "presentation",
+     "type": "`Pretopology \\| CoveringSieves`",
+     "obligation": "required",
+     "rule": "oneOf:Pretopology,CoveringSieves"
+    },
+    {
+     "name": "covering_families",
+     "type": "`map<ObjectId, set<Family>>`",
+     "obligation": "required for `Pretopology`",
+     "rule": "obj"
+    },
+    {
+     "name": "covering_sieves",
+     "type": "`map<ObjectId, set<SieveId>>`",
+     "obligation": "required for `CoveringSieves`",
+     "rule": "obj"
+    },
+    {
+     "name": "maximality_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "pullback_stability_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "locality_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "generated_topology",
+     "type": "`TopologyRef`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "SheafVerdict",
+   "chapter": 12,
+   "header": "what the decision of `[GM-SIT-005]` returns.",
+   "clauses": [
+    "GM-SIT-005"
+   ],
+   "fields": [
+    {
+     "name": "presheaf_ref",
+     "type": "`ArtifactRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "site_ref",
+     "type": "`ArtifactRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "criterion",
+     "type": "`Equalizer \\| Sieve`",
+     "obligation": "required",
+     "rule": "oneOf:Equalizer,Sieve"
+    },
+    {
+     "name": "verdict",
+     "type": "`Sheaf \\| Separated \\| Neither`",
+     "obligation": "required",
+     "rule": "oneOf:Sheaf,Separated,Neither"
+    },
+    {
+     "name": "failing_family",
+     "type": "`MatchingFamilyRef`",
+     "obligation": "required when not `Sheaf`",
+     "rule": "nonnull"
+    },
+    {
+     "name": "scope",
+     "type": "`Scope`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "SupportValue",
+   "chapter": 12,
+   "header": "the sieve-valued truth of `[GM-SIT-008]`.",
+   "clauses": [
+    "GM-SIT-008"
+   ],
+   "fields": [
+    {
+     "name": "object_ref",
+     "type": "`ObjectId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "sieve",
+     "type": "`ClosedSieveRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "formula",
+     "type": "`GeometricFormula`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "collapsed_to_boolean",
+     "type": "`Maximal \\| Empty \\| Forbidden`",
+     "obligation": "derived",
+     "rule": "oneOf:Maximal,Empty,Forbidden"
+    }
+   ]
+  },
+  {
+   "name": "DescentDatum",
+   "chapter": 13,
+   "header": "the three assertions of §13.1, carried separately so that none implies another.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "cover_ref",
+     "type": "`ArtifactRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "nerve_truncation",
+     "type": "`Dimension`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "assignments",
+     "type": "`map<ChartId, ObjectRef>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "comparisons",
+     "type": "`map<(i,j), IsomorphismRef>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "compositors",
+     "type": "`map<(q,p), CompositorRef>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "formation",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coherence",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "effectivity",
+     "type": "`Effective \\| NotEffective \\| Open`",
+     "obligation": "required",
+     "rule": "oneOf:Effective,NotEffective,Open"
+    },
+    {
+     "name": "global_object",
+     "type": "`ObjectRef`",
+     "obligation": "required when `effectivity` is `Effective`",
+     "rule": "nonnull"
+    },
+    {
+     "name": "choice_level",
+     "type": "`Property \\| Chosen \\| Split`",
+     "obligation": "required",
+     "rule": "oneOf:Property,Chosen,Split"
+    }
+   ]
+  },
+  {
+   "name": "ObstructionClass",
+   "chapter": 13,
+   "header": "what `[GM-SIT-019]` returns when gluing fails.",
+   "clauses": [
+    "GM-SIT-019"
+   ],
+   "fields": [
+    {
+     "name": "degree",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coefficient_system",
+     "type": "`CoefficientRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "support",
+     "type": "`nonempty set<OverlapId>`",
+     "obligation": "required",
+     "rule": "nonemptyArr"
+    },
+    {
+     "name": "representative",
+     "type": "`CochainRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "cover_ref",
+     "type": "`ArtifactRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "does_not_establish",
+     "type": "`nonempty text`",
+     "obligation": "required",
+     "rule": "str"
+    }
+   ]
+  },
+  {
+   "name": "PropertyDescentRecord",
+   "chapter": 13,
+   "header": "the per-property, per-topology record of `[GM-SIT-016]`.",
+   "clauses": [
+    "GM-SIT-016"
+   ],
+   "fields": [
+    {
+     "name": "property",
+     "type": "`PropertyId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "topology",
+     "type": "`TopologyId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "descends",
+     "type": "`Established \\| Refuted \\| Open`",
+     "obligation": "required",
+     "rule": "oneOf:Established,Refuted,Open"
+    },
+    {
+     "name": "hypotheses",
+     "type": "`ordered set<Hypothesis>`",
+     "obligation": "required",
+     "rule": "arr"
+    }
+   ]
+  },
+  {
+   "name": "EtaleCoverRecord",
+   "chapter": 14,
+   "header": "the registry entry required by `[GM-MTH-031]`.",
+   "clauses": [
+    "GM-MTH-031"
+   ],
+   "fields": [
+    {
+     "name": "cover_id",
+     "type": "`StableId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "base_ref",
+     "type": "`SchemeRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "degree",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "connected",
+     "type": "`Boolean`",
+     "obligation": "required",
+     "rule": "bool"
+    },
+    {
+     "name": "pointed",
+     "type": "`None \\| FibrePoint`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "galois",
+     "type": "`Boolean`",
+     "obligation": "required",
+     "rule": "bool"
+    },
+    {
+     "name": "finite_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "flat_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "unramified_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "automorphism_group",
+     "type": "`FiniteGroupRef`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "FibreFunctorRecord",
+   "chapter": 14,
+   "header": "the functor on which the classification rests, per `[GM-MTH-028]`.",
+   "clauses": [
+    "GM-MTH-028"
+   ],
+   "fields": [
+    {
+     "name": "base_point",
+     "type": "`GeometricPointRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "exactness_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "conservativity_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "values",
+     "type": "`map<CoverId, FiniteSet>`",
+     "obligation": "derived",
+     "rule": "obj"
+    }
+   ]
+  },
+  {
+   "name": "FundamentalGroupQuotientSystem",
+   "chapter": 14,
+   "header": "what the system computes in place of the profinite group,",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "quotients",
+     "type": "`finite set<FiniteGroupRef>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "transition_maps",
+     "type": "`map<(i,j), HomomorphismRef>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "generating_covers",
+     "type": "`nonempty set<CoverId>`",
+     "obligation": "required",
+     "rule": "nonemptyArr"
+    },
+    {
+     "name": "is_profinite_group",
+     "type": "`False`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "proxy_designation",
+     "type": "`Proxy`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ExplicitComplex",
+   "chapter": 15,
+   "header": "the presentation on which the L0 procedures of §15.3 operate.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "base",
+     "type": "`Q \\| FiniteField \\| Z`",
+     "obligation": "required",
+     "rule": "oneOf:Q,FiniteField,Z"
+    },
+    {
+     "name": "degrees",
+     "type": "`IntegerRange`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "modules",
+     "type": "`map<Degree, FreePresentation>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "differentials",
+     "type": "`map<Degree, Matrix>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "complex_verified",
+     "type": "`ObligationState`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "presentation",
+     "type": "`ExplicitMatrices`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "DerivedMorphism",
+   "chapter": 15,
+   "header": "the representation required by `[GM-MTH-033]`.",
+   "clauses": [
+    "GM-MTH-033"
+   ],
+   "fields": [
+    {
+     "name": "source",
+     "type": "`ComplexRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "target",
+     "type": "`ComplexRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "relation",
+     "type": "`ChainMap \\| Homotopy \\| Roof \\| Equivalence`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "roof",
+     "type": "`(QuasiIsomorphismRef, ChainMapRef)`",
+     "obligation": "required when `relation` is `Roof`",
+     "rule": "nonnull"
+    },
+    {
+     "name": "homotopy_witness",
+     "type": "`HomotopyRef`",
+     "obligation": "required when `relation` is `Homotopy`",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "DistinguishedTriangle",
+   "chapter": 15,
+   "header": "the triple with its witness, per `[GM-MTH-034]`.",
+   "clauses": [
+    "GM-MTH-034"
+   ],
+   "fields": [
+    {
+     "name": "terms",
+     "type": "`(ComplexRef, ComplexRef, ComplexRef)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "maps",
+     "type": "`(MorphismRef, MorphismRef, MorphismRef)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "distinguished_witness",
+     "type": "`WitnessRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "cone_choice",
+     "type": "`ChoiceRecord`",
+     "obligation": "required when formed as a cone",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "SpectralSequenceComputation",
+   "chapter": 15,
+   "header": "what §15.4 returns.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "page_bound",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "pages",
+     "type": "`map<Page, map<Bidegree, Module>>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "differentials",
+     "type": "`map<Page, map<Bidegree, Matrix>>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "degeneration_range",
+     "type": "`BidegreeRange \\| None`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "convergence",
+     "type": "`CitedTheorem \\| Obligation`",
+     "obligation": "required",
+     "rule": "oneOf:CitedTheorem,Obligation"
+    },
+    {
+     "name": "extension_problem",
+     "type": "`Determined \\| Open`",
+     "obligation": "required",
+     "rule": "oneOf:Determined,Open"
+    }
+   ]
+  },
+  {
+   "name": "CoefficientPassport",
+   "chapter": 16,
+   "header": "the record required by `[GM-MTH-040]`, following the source's account of what a",
+   "clauses": [
+    "GM-MTH-040"
+   ],
+   "fields": [
+    {
+     "name": "passport_id",
+     "type": "`StableId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "ambient_category",
+     "type": "`AbelianRef \\| StableRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "finiteness_subcategory",
+     "type": "`SubcategoryRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "support_subcategory",
+     "type": "`SubcategoryRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "inverted_maps",
+     "type": "`MapClassRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "boundedness",
+     "type": "`BoundednessConvention`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "completion",
+     "type": "`CompletionConvention`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coherence_level",
+     "type": "`Strict \\| UpToSpecifiedIsomorphism \\| HigherCoherent`",
+     "obligation": "required",
+     "rule": "oneOf:Strict,UpToSpecifiedIsomorphism,HigherCoherent"
+    },
+    {
+     "name": "geometric_object",
+     "type": "`ObjectRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "OperationSignature",
+   "chapter": 16,
+   "header": "the type signature held for each of the six operations, with no evaluation.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "operation",
+     "type": "`f_upper_star \\| Rf_lower_star \\| Rf_shriek \\| f_upper_shriek \\| derived_tensor \\| RHom`",
+     "obligation": "required",
+     "rule": "oneOf:f_upper_star,Rf_lower_star,Rf_shriek,f_upper_shriek,derived_tensor,RHom"
+    },
+    {
+     "name": "source_passport",
+     "type": "`PassportRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "target_passport",
+     "type": "`PassportRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "existence_hypotheses",
+     "type": "`nonempty ordered set<Hypothesis>`",
+     "obligation": "required",
+     "rule": "nonemptyArr"
+    },
+    {
+     "name": "evaluation",
+     "type": "`None \\| SupportedEvaluatorRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "IdentityObligationSet",
+   "chapter": 16,
+   "header": "what an obligation generator emits, per `[GM-MTH-041]`.",
+   "clauses": [
+    "GM-MTH-041"
+   ],
+   "fields": [
+    {
+     "name": "identity",
+     "type": "`Adjunction \\| BaseChange \\| ProjectionFormula \\| Duality`",
+     "obligation": "required",
+     "rule": "oneOf:Adjunction,BaseChange,ProjectionFormula,Duality"
+    },
+    {
+     "name": "instance_data",
+     "type": "`InstanceRecord`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "obligations",
+     "type": "`nonempty ordered set<Obligation>`",
+     "obligation": "required",
+     "rule": "nonemptyArr"
+    },
+    {
+     "name": "discharged",
+     "type": "`map<ObligationId, DischargeState>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "status",
+     "type": "`O`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "SupportedEvaluator",
+   "chapter": 16,
+   "header": "the declared exception of §16.5.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "operation",
+     "type": "`OperationId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "input_class",
+     "type": "`ClassDescriptor`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "fragment_ref",
+     "type": "`FragmentRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "outside_fragment",
+     "type": "`RevertToObligations`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "FiniteDiagram",
+   "chapter": 17,
+   "header": "the substrate object of §17.2. It is a finite diagram, and its type says so.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "vertices",
+     "type": "`finite set<VertexRecord>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "edges",
+     "type": "`finite set<EdgeRecord>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "realisation_target",
+     "type": "`ModuleCategoryRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "representation",
+     "type": "`RepresentationRef`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    },
+    {
+     "name": "proxy_designation",
+     "type": "`Proxy`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "transport_theorem",
+     "type": "`None \\| CitedTheorem`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "RealizationPrism",
+   "chapter": 17,
+   "header": "the comparison record of `[GM-MUE-004]`, following the source's prism record",
+   "clauses": [
+    "GM-MUE-004"
+   ],
+   "fields": [
+    {
+     "name": "diagram_ref",
+     "type": "`ArtifactRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "vertices",
+     "type": "`map<RealizationId, ComputedData>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "comparisons",
+     "type": "`map<(i,j), ComparisonRecord>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "strengths",
+     "type": "`map<(i,j), EqualityStrength>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "non_equivalences",
+     "type": "`set<NonEquivalenceRef>`",
+     "obligation": "derived",
+     "rule": "arr"
+    }
+   ]
+  },
+  {
+   "name": "NonEquivalenceRecord",
+   "chapter": 17,
+   "header": "the positive result of `[GM-MUE-005]`.",
+   "clauses": [
+    "GM-MUE-005"
+   ],
+   "fields": [
+    {
+     "name": "realisation_a",
+     "type": "`RealizationId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "realisation_b",
+     "type": "`RealizationId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "witness",
+     "type": "`WitnessRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "invariant",
+     "type": "`InvariantId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "scope",
+     "type": "`Scope`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "does_not_establish",
+     "type": "`nonempty text`",
+     "obligation": "required",
+     "rule": "str"
+    }
+   ]
+  },
+  {
+   "name": "BoundedFactorization",
+   "chapter": 17,
+   "header": "the output of §17.4, an `ALG-B` result.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "subject",
+     "type": "`PinnedSubjectRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coefficient_profile",
+     "type": "`ProfileRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "competitor_class",
+     "type": "`ClassDescriptor`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "identity_strength",
+     "type": "`EqualityStrength`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "resource_bound",
+     "type": "`ResourceEnvelope`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "non_promotion_ceiling",
+     "type": "`StatusCode`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "is_universal",
+     "type": "`False`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ExplicitIdealCheck",
+   "chapter": 18,
+   "header": "the almost-mathematics decision of §18.2.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "ideal",
+     "type": "`ExplicitIdealRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "subject",
+     "type": "`ModuleRef \\| SequenceRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "question",
+     "type": "`AlmostZero \\| AlmostExact`",
+     "obligation": "required",
+     "rule": "oneOf:AlmostZero,AlmostExact"
+    },
+    {
+     "name": "verdict",
+     "type": "`Holds \\| Fails \\| Unsupported`",
+     "obligation": "required",
+     "rule": "oneOf:Holds,Fails,Unsupported"
+    },
+    {
+     "name": "witness",
+     "type": "`WitnessRef`",
+     "obligation": "required when `Fails`",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ValidationReport",
+   "chapter": 18,
+   "header": "the perfectoid treatment of §18.3, which validates and does not construct.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "declared_conditions",
+     "type": "`ordered set<Condition>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "verified",
+     "type": "`ordered set<ConditionId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "assumed",
+     "type": "`ordered set<ConditionId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "unverifiable",
+     "type": "`ordered set<ConditionId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "conclusion_scope",
+     "type": "`Scope`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ValuationEnvelope",
+   "chapter": 18,
+   "header": "the two frozen profiles of `CANON-010`, kept apart by type.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "profile",
+     "type": "`ValuationInputEnvelope \\| ValuationErrorEnvelope`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "interval",
+     "type": "`(Bound, Bound)`",
+     "obligation": "required for `ValuationInputEnvelope`",
+     "rule": "nonnull"
+    },
+    {
+     "name": "ball",
+     "type": "`(Centre, Radius)`",
+     "obligation": "required for `ValuationErrorEnvelope`",
+     "rule": "nonnull"
+    },
+    {
+     "name": "convention",
+     "type": "`Additive \\| Multiplicative`",
+     "obligation": "required for `ValuationInputEnvelope`",
+     "rule": "oneOf:Additive,Multiplicative"
+    },
+    {
+     "name": "precision_kind",
+     "type": "`Absolute \\| Relative`",
+     "obligation": "required for `ValuationErrorEnvelope`",
+     "rule": "oneOf:Absolute,Relative"
+    },
+    {
+     "name": "conversion",
+     "type": "`DeclaredOnly`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "PlaneLabel",
+   "chapter": 18,
+   "header": "the anabelian firewall of §18.6, propagated through derivation.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "plane",
+     "type": "`A_theorem_scoped \\| B_gca_anabelian_theater \\| C_literal_iut`",
+     "obligation": "required",
+     "rule": "oneOf:A_theorem_scoped,B_gca_anabelian_theater,C_literal_iut"
+    },
+    {
+     "name": "taint_propagated_from",
+     "type": "`set<ArtifactRef>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "promotable",
+     "type": "`Boolean`",
+     "obligation": "derived",
+     "rule": "bool"
+    },
+    {
+     "name": "recovery_strength",
+     "type": "`RecoveryStrength`",
+     "obligation": "required for recoveries",
+     "rule": "nonnull"
+    },
+    {
+     "name": "hypotheses",
+     "type": "`ordered set<Hypothesis>`",
+     "obligation": "required for recoveries",
+     "rule": "arr"
+    }
+   ]
+  }
+ ],
+ "Part_IV_Topos_Native_Kernel": [
+  {
+   "name": "KernelBlock",
+   "chapter": 28,
+   "header": "the object the tower operates on, carried between layers.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "site",
+     "type": "`SiteRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "sheaf",
+     "type": "`CellularSheafRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "descent_attention",
+     "type": "`TransportRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "solver_state",
+     "type": "`SolverStateRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "readouts",
+     "type": "`map<Layer, ReadoutRef>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "coefficient_system",
+     "type": "`PassportRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "structure_digest",
+     "type": "`Digest`",
+     "obligation": "derived",
+     "rule": "digest"
+    }
+   ]
+  },
+  {
+   "name": "DegenerationCondition",
+   "chapter": 28,
+   "header": "",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "module",
+     "type": "`ModuleId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "specialisation",
+     "type": "`ConditionDescriptor`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "standard_counterpart",
+     "type": "`ConstructionRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "direction",
+     "type": "`OneWay`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "status",
+     "type": "`StatusCode`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ContextSite",
+   "chapter": 29,
+   "header": "",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "atoms",
+     "type": "`finite set<AtomRecord>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "order",
+     "type": "`PartialOrder`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "contexts",
+     "type": "`DownSetLattice`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "covers",
+     "type": "`map<ContextId, set<Family>>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "nerve",
+     "type": "`NerveRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "level",
+     "type": "`LevelId`",
+     "obligation": "optional",
+     "rule": "nonnull"
+    },
+    {
+     "name": "transition",
+     "type": "`TransitionId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "CoverSelection",
+   "chapter": 29,
+   "header": "",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "objective",
+     "type": "`AbsoluteTarget \\| RelativeToBank`",
+     "obligation": "required",
+     "rule": "oneOf:AbsoluteTarget,RelativeToBank"
+    },
+    {
+     "name": "injectivity_witness",
+     "type": "`WitnessRef`",
+     "obligation": "required for `AbsoluteTarget`",
+     "rule": "nonnull"
+    },
+    {
+     "name": "method",
+     "type": "`Greedy \\| ContinuousGreedy \\| ExactBounded`",
+     "obligation": "required",
+     "rule": "oneOf:Greedy,ContinuousGreedy,ExactBounded"
+    },
+    {
+     "name": "ratio_or_bound",
+     "type": "`ApproximationRatio \\| ExactnessBound`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "name",
+     "type": "`MinimalSufficientCover \\| RelativeMaximumCoverage`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "SheafEmbedding",
+   "chapter": 30,
+   "header": "the committed L1 record.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "nerve_ref",
+     "type": "`NerveRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "vertex_widths",
+     "type": "`map<VertexId, Natural>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "edge_widths",
+     "type": "`map<EdgeId, Natural>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "restrictions",
+     "type": "`map<(VertexId, EdgeId), StiefelFrame>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "retraction",
+     "type": "`Polar \\| Cayley`",
+     "obligation": "required",
+     "rule": "oneOf:Polar,Cayley"
+    },
+    {
+     "name": "phase_id",
+     "type": "`PhaseId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "sections",
+     "type": "`SectionBuffer`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "weight_schema",
+     "type": "`WeightSchemaRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "WeightSchema",
+   "chapter": 30,
+   "header": "the structure-carrying declaration of §30.4.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "levels",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "birth_index",
+     "type": "`map<CoordinateBlock, Level>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "tower_id",
+     "type": "`TowerId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "extractor_version",
+     "type": "`Version`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "digest",
+     "type": "`Sha256`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    },
+    {
+     "name": "bank_mode",
+     "type": "`Blockwise \\| Unconstrained`",
+     "obligation": "required",
+     "rule": "oneOf:Blockwise,Unconstrained"
+    }
+   ]
+  },
+  {
+   "name": "StrictnessAudit",
+   "chapter": 30,
+   "header": "the per-edge record produced at commit time.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "edge",
+     "type": "`EdgeId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "leakage",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "gap",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "witness",
+     "type": "`WitnessVector`",
+     "obligation": "required when `gap` is non-zero",
+     "rule": "nonnull"
+    },
+    {
+     "name": "verdict",
+     "type": "`Strict \\| NonStrict \\| Undetermined \\| Unaudited`",
+     "obligation": "required",
+     "rule": "oneOf:Strict,NonStrict,Undetermined,Unaudited"
+    },
+    {
+     "name": "tolerance",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "DescentAttentionHead",
+   "chapter": 30,
+   "header": "the committed L2 record.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "sieve_ref",
+     "type": "`SieveRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "sheaf_ref",
+     "type": "`SheafEmbeddingRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "projections",
+     "type": "`(Query, Key, Value, Output)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "transport_form",
+     "type": "`Factorised`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "link",
+     "type": "`(RestrictionToCommonRefinement, OutputProjection)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "kernel_type",
+     "type": "`NumericalKernel \\| AlmostDescent`",
+     "obligation": "required",
+     "rule": "oneOf:NumericalKernel,AlmostDescent"
+    },
+    {
+     "name": "pre_aggregation_buffer",
+     "type": "`BufferRef \\| None`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "AlmostDescentCertificate",
+   "chapter": 30,
+   "header": "emitted at commit time on frozen parameters, or refused.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "ring_id",
+     "type": "`RingId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "idempotency_presentation",
+     "type": "`PresentationRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "defect_symbols",
+     "type": "`nonempty set<SymbolName>`",
+     "obligation": "required",
+     "rule": "nonemptyArr"
+    },
+    {
+     "name": "factorisations",
+     "type": "`map<SymbolName, FactorisationRef>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "comparison",
+     "type": "`ComparisonRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "order",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "constant",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "excludes",
+     "type": "`Aggregation`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "NucleusActivationLayer",
+   "chapter": 31,
+   "header": "the committed L3 record.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "threshold_field",
+     "type": "`map<ContextId, Vector>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "frame",
+     "type": "`ExtendedRealProduct`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "channels_touched",
+     "type": "`Sections`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "modality_position",
+     "type": "`LatticePosition`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    },
+    {
+     "name": "degeneration",
+     "type": "`Rectifier \\| Identity \\| None`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    },
+    {
+     "name": "naturality_residual",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "sign_pattern_coverage",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ActivationDefectRecord",
+   "chapter": 31,
+   "header": "the two defects of §31.1, kept apart by type.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "idempotence_defect",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coherence_defect",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "reachable_set",
+     "type": "`SetDeclaration`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "smoothing_constant",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "order",
+     "type": "`Rational \\| None`",
+     "obligation": "required for an almost-coherence claim",
+     "rule": "nonnull"
+    },
+    {
+     "name": "constants",
+     "type": "`(Rational, Rational)`",
+     "obligation": "required for an almost-coherence claim",
+     "rule": "nonnull"
+    },
+    {
+     "name": "realisation_interval",
+     "type": "`(Rational, Rational)`",
+     "obligation": "required for an almost-coherence claim",
+     "rule": "nonnull"
+    },
+    {
+     "name": "defect_modules",
+     "type": "`(ModuleRef, ModuleRef) \\| None`",
+     "obligation": "required for an almost-coherence claim",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "DescentSystem",
+   "chapter": 31,
+   "header": "the L4 problem as committed.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "sheaf_ref",
+     "type": "`SheafEmbeddingRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "orientation",
+     "type": "`map<EdgeId, OrderedPair>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "step_size",
+     "type": "`NonNegativeRational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "global_sections_dim",
+     "type": "`Natural`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    },
+    {
+     "name": "condition_number",
+     "type": "`(FullSpace, EssentialSubspace)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "preconditioner",
+     "type": "`BlockJacobi`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "SolverReport",
+   "chapter": 31,
+   "header": "what one deployed solve returns.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "operator_id",
+     "type": "`OperatorId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "conformance_hash",
+     "type": "`Sha256`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "mode",
+     "type": "`Training \\| Certificate \\| Oracle`",
+     "obligation": "required",
+     "rule": "oneOf:Training,Certificate,Oracle"
+    },
+    {
+     "name": "applications",
+     "type": "`(Natural, Natural)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "reductions",
+     "type": "`ordered list<Rational>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "final_residual",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "final_coboundary",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "MismatchCertificate",
+   "chapter": 31,
+   "header": "the measurement of §31.7.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "channels",
+     "type": "`(Truncation, KrylovSensitivity, RightHandSide)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "bounds",
+     "type": "`(Lower, Upper)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "widening",
+     "type": "`WideningRecord`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "realised_bias",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "bias_field",
+     "type": "`map<ContextId, Rational>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "gauge_class",
+     "type": "`StalkGaugeInvariant`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "ledger",
+     "type": "`Norm`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "oracle_gap",
+     "type": "`Separate`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "IndependentEdgeDatum",
+   "chapter": 32,
+   "header": "the gate of §32.5. A datum lacking any required field is not admitted.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "values",
+     "type": "`map<EdgeId, Vector>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "orientation",
+     "type": "`map<EdgeId, OrderedPair>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "stalk_type",
+     "type": "`TypeRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "provenance",
+     "type": "`Observed \\| Specified`",
+     "obligation": "required",
+     "rule": "oneOf:Observed,Specified"
+    },
+    {
+     "name": "nerve_dimension",
+     "type": "`1 \\| 2`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "closure",
+     "type": "`ExactProof \\| (Norm, SigmaMinPositive, Ratio)`",
+     "obligation": "required when the degree-two term is non-zero",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coexact_budget",
+     "type": "`Rational`",
+     "obligation": "required with a numerical closure",
+     "rule": "nonnull"
+    },
+    {
+     "name": "conditioning_floor",
+     "type": "`Rational`",
+     "obligation": "required with a numerical closure",
+     "rule": "nonnull"
+    },
+    {
+     "name": "invariance",
+     "type": "`(GaugeRecord, BasepointRecord, RefinementRecord)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "site_version",
+     "type": "`Version`, `CoverId`, `LinkRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "cover_id",
+     "type": "`Version`, `CoverId`, `LinkRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "link",
+     "type": "`Version`, `CoverId`, `LinkRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ObstructionCertificate",
+   "chapter": 32,
+   "header": "what the head returns.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "status",
+     "type": "`CertifiedExactCocycle \\| NumericallyClosedWithBudget \\| Undetermined`",
+     "obligation": "required",
+     "rule": "oneOf:CertifiedExactCocycle,NumericallyClosedWithBudget,Undetermined"
+    },
+    {
+     "name": "indexed_degree",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coherence_degree",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "totalisation",
+     "type": "`Complete \\| Partial`",
+     "obligation": "required",
+     "rule": "oneOf:Complete,Partial"
+    },
+    {
+     "name": "truncation_hypothesis",
+     "type": "`Declared \\| NotHeld`",
+     "obligation": "required",
+     "rule": "oneOf:Declared,NotHeld"
+    },
+    {
+     "name": "capacity_regime",
+     "type": "`CycleRank \\| HeterogeneousRank`",
+     "obligation": "required",
+     "rule": "oneOf:CycleRank,HeterogeneousRank"
+    },
+    {
+     "name": "right_residual",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "curl_residual",
+     "type": "`Rational \\| None`",
+     "obligation": "required when triple overlaps are retained",
+     "rule": "nonnull"
+    },
+    {
+     "name": "left_residual",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "global_sections_dim",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "blame",
+     "type": "`map<EdgeId, Rational>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "cycle_spectrum",
+     "type": "`map<CycleId, Rational>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "categorical_status",
+     "type": "`Open`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "solve_report",
+     "type": "`SolveReportRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "AbstentionDecision",
+   "chapter": 32,
+   "header": "the policy of §32.9.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "thresholds",
+     "type": "`(Rational, Rational)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "verdict",
+     "type": "`AnswerDirectly \\| ConflictReport \\| Abstain \\| NoClaim`",
+     "obligation": "required",
+     "rule": "oneOf:AnswerDirectly,ConflictReport,Abstain,NoClaim"
+    },
+    {
+     "name": "gated_on",
+     "type": "`RightResidual`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "reconstruction_gate",
+     "type": "`Passed \\| Suppressed`",
+     "obligation": "required",
+     "rule": "oneOf:Passed,Suppressed"
+    },
+    {
+     "name": "left_threshold",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "TrackedPropositionSchedule",
+   "chapter": 33,
+   "header": "the manifest object of §33.8.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "entries",
+     "type": "`ordered list<Formula>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "fragment",
+     "type": "`Geometric`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "atoms_in_scope",
+     "type": "`set<AtomId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "site_version",
+     "type": "`Version`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "max_tracked",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "frozen",
+     "type": "`True`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "PropositionRecord",
+   "chapter": 33,
+   "header": "one row per tracked proposition, emitted on the certificate channel.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "proposition",
+     "type": "`FormulaRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "support_status",
+     "type": "`Supported \\| Undetermined`",
+     "obligation": "required",
+     "rule": "oneOf:Supported,Undetermined"
+    },
+    {
+     "name": "support_sieve",
+     "type": "`Bitmask \\| None`",
+     "obligation": "required when supported",
+     "rule": "nonnull"
+    },
+    {
+     "name": "support_fraction",
+     "type": "`Rational \\| None`",
+     "obligation": "required when supported",
+     "rule": "nonnull"
+    },
+    {
+     "name": "fragment_flag",
+     "type": "`Geometric \\| SiteLocal`",
+     "obligation": "required",
+     "rule": "oneOf:Geometric,SiteLocal"
+    },
+    {
+     "name": "probe_scope",
+     "type": "`Atoms \\| ConservativeFamilyProved`",
+     "obligation": "required",
+     "rule": "oneOf:Atoms,ConservativeFamilyProved"
+    },
+    {
+     "name": "recovery_certificate",
+     "type": "`HypercompleteObjects \\| Open`",
+     "obligation": "required",
+     "rule": "oneOf:HypercompleteObjects,Open"
+    },
+    {
+     "name": "forcing_depth",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "LogicHeadExports",
+   "chapter": 33,
+   "header": "the per-pass summary.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "incomparability_count",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "boolean_classifier",
+     "type": "`Boolean`",
+     "obligation": "required",
+     "rule": "bool"
+    },
+    {
+     "name": "order_complex_signature",
+     "type": "`Signature`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "deletable",
+     "type": "`Boolean`",
+     "obligation": "derived",
+     "rule": "bool"
+    },
+    {
+     "name": "naturality_residual",
+     "type": "`ExactlyZero`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "JointCertificate",
+   "chapter": 33,
+   "header": "the certificate channel of §33.9.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "obstruction",
+     "type": "`ObstructionCertificateRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "propositions",
+     "type": "`list<PropositionRecord>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "abstention_threshold",
+     "type": "`Rational \\| Sentinel`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "guaranteed_level",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "bounded_direction",
+     "type": "`UnnecessaryRefusal`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "merged",
+     "type": "`False`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "GradedTransportRecord",
+   "chapter": 34,
+   "header": "the typed input to the holonomy instrument.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "grading_authority",
+     "type": "`CertifiedNilpotent \\| DeclaredDepth \\| Open`",
+     "obligation": "required",
+     "rule": "oneOf:CertifiedNilpotent,DeclaredDepth,Open"
+    },
+    {
+     "name": "commutation_witness",
+     "type": "`WitnessRef`",
+     "obligation": "required for `CertifiedNilpotent`",
+     "rule": "nonnull"
+    },
+    {
+     "name": "birth_index",
+     "type": "`map<Coordinate, Level>`",
+     "obligation": "required for `DeclaredDepth`",
+     "rule": "obj"
+    },
+    {
+     "name": "restrictions",
+     "type": "`map<EdgeId, TypedRestriction>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "blocks",
+     "type": "`map<(EdgeId, Grade), Matrix>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "spanning_tree",
+     "type": "`TreeRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "base_vertex",
+     "type": "`VertexId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "cycles",
+     "type": "`ordered list<CycleId>`",
+     "obligation": "required",
+     "rule": "arr"
+    }
+   ]
+  },
+  {
+   "name": "HolonomyCertificate",
+   "chapter": 34,
+   "header": "the ternary verdict of §34.4.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "verdict",
+     "type": "`CertifiedFree \\| CertifiedVirtuallyAbelian \\| Undetermined`",
+     "obligation": "required",
+     "rule": "oneOf:CertifiedFree,CertifiedVirtuallyAbelian,Undetermined"
+    },
+    {
+     "name": "witness_kind",
+     "type": "`SignedPingPong \\| PerpendicularAxis \\| DenseRotation \\| LocalFieldProjective \\| EmptyGenerators \\| PairwiseCommuting \\| None`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "record_exactness",
+     "type": "`Algebraic \\| Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "bound_route",
+     "type": "`GapTheorem \\| WitnessLocal \\| None`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "grade",
+     "type": "`GradeId \\| AllGrades`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "search_budget",
+     "type": "`BudgetRecord \\| None`",
+     "obligation": "required when undetermined",
+     "rule": "nonnull"
+    },
+    {
+     "name": "polar_distance",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "stalk_dimension",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "abelian_summary",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "SiteChange",
+   "chapter": 34,
+   "header": "the declared adaptation of §34.7.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "kind",
+     "type": "`CorpusExtension \\| TokenisationChange \\| WeightFineTune`",
+     "obligation": "required",
+     "rule": "oneOf:CorpusExtension,TokenisationChange,WeightFineTune"
+    },
+    {
+     "name": "atom_map",
+     "type": "`MapRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "presenting_functor",
+     "type": "`FunctorRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "downward_closed",
+     "type": "`Boolean`",
+     "obligation": "required for `CorpusExtension`",
+     "rule": "bool"
+    },
+    {
+     "name": "alignment",
+     "type": "`Refining \\| Merging \\| Undeclared`",
+     "obligation": "required for `TokenisationChange`",
+     "rule": "oneOf:Refining,Merging,Undeclared"
+    },
+    {
+     "name": "direction_verified",
+     "type": "`Forward \\| Reverse \\| Both`",
+     "obligation": "required",
+     "rule": "oneOf:Forward,Reverse,Both"
+    },
+    {
+     "name": "open",
+     "type": "`Certified \\| NotCertified`",
+     "obligation": "required",
+     "rule": "oneOf:Certified,NotCertified"
+    }
+   ]
+  },
+  {
+   "name": "TransferMonitor",
+   "chapter": 34,
+   "header": "the residuals of §34.9.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "probe_family",
+     "type": "`ProbeFamilyRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "limit_residual",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "bc_deviation",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "gradient_path",
+     "type": "`Detached`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "objective_use",
+     "type": "`Forbidden`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "mate_status",
+     "type": "`NotAMate`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "first_rise_checkpoint",
+     "type": "`CheckpointId \\| None`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "CompetenceOpen",
+   "chapter": 35,
+   "header": "the expert as an open sub-topos.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "subterminal",
+     "type": "`SubterminalRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "inclusion",
+     "type": "`OpenInclusionRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "kind",
+     "type": "`Open`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "induced_coverage",
+     "type": "`CoverageRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "complement",
+     "type": "`ClosedSubtoposRef`",
+     "obligation": "derived",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "RoutedFamily",
+   "chapter": 35,
+   "header": "the selection and its verdict.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "selected",
+     "type": "`ordered set<ExpertId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "sufficiency",
+     "type": "`Covering \\| NotCovering`",
+     "obligation": "required",
+     "rule": "oneOf:Covering,NotCovering"
+    },
+    {
+     "name": "problem_solved",
+     "type": "`Absolute \\| Relative`",
+     "obligation": "required",
+     "rule": "oneOf:Absolute,Relative"
+    },
+    {
+     "name": "costs",
+     "type": "`map<ExpertId, Positive>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "links",
+     "type": "`(ComparisonLink, CombineLink)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "objective_value",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "surrogate_value",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "gap",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "guarantee",
+     "type": "`ApproximationRatio \\| ExactBounded`",
+     "obligation": "required",
+     "rule": "oneOf:ApproximationRatio,ExactBounded"
+    },
+    {
+     "name": "router_input",
+     "type": "`AtomLevel \\| Pooled`",
+     "obligation": "required",
+     "rule": "oneOf:AtomLevel,Pooled"
+    }
+   ]
+  },
+  {
+   "name": "ExpertGluingRecord",
+   "chapter": 35,
+   "header": "the descent apparatus on the expert nerve.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "nerve",
+     "type": "`NerveRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "combine_link",
+     "type": "`LinkRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "glued_output",
+     "type": "`SectionRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "class_status",
+     "type": "`Reported \\| AffineResidualOnly \\| NoEdges`",
+     "obligation": "required",
+     "rule": "oneOf:Reported,AffineResidualOnly,NoEdges"
+    },
+    {
+     "name": "harmonic",
+     "type": "`Vector \\| None`",
+     "obligation": "required when a class is reported",
+     "rule": "nonnull"
+    },
+    {
+     "name": "degree_two",
+     "type": "`Withheld`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "subobject_of_derived",
+     "type": "`True`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coherence_record",
+     "type": "`FiniteCoherenceRecordRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "RungConformanceRecord",
+   "chapter": 35,
+   "header": "the configuration claim of §35.9.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "hypotheses",
+     "type": "`set<HypothesisId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "gate_row",
+     "type": "`GateConventionId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "fixture",
+     "type": "`FixtureId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "ancestry",
+     "type": "`AncestryRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "precision",
+     "type": "`PrecisionRecord`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "coherence_cell",
+     "type": "`Present \\| Missing`",
+     "obligation": "required",
+     "rule": "oneOf:Present,Missing"
+    },
+    {
+     "name": "norm_admissibility",
+     "type": "`Present \\| Missing`",
+     "obligation": "required",
+     "rule": "oneOf:Present,Missing"
+    },
+    {
+     "name": "base_change",
+     "type": "`Present \\| Missing`",
+     "obligation": "required",
+     "rule": "oneOf:Present,Missing"
+    },
+    {
+     "name": "objective_coefficient",
+     "type": "`Present \\| Missing`",
+     "obligation": "required",
+     "rule": "oneOf:Present,Missing"
+    },
+    {
+     "name": "decision_margin",
+     "type": "`CertifiedMargin \\| None`",
+     "obligation": "required for a transition touching the logits",
+     "rule": "nonnull"
+    },
+    {
+     "name": "terminal_residual",
+     "type": "`Zero \\| HarnessDefect`",
+     "obligation": "required",
+     "rule": "oneOf:Zero,HarnessDefect"
+    }
+   ]
+  },
+  {
+   "name": "RolloutGroup",
+   "chapter": 36,
+   "header": "the nerve over which the advantage is computed.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "rollouts",
+     "type": "`ordered list<RolloutId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "chart_assignment",
+     "type": "`map<RolloutId, ChartId>`",
+     "obligation": "required",
+     "rule": "obj"
+    },
+    {
+     "name": "nerve",
+     "type": "`WeightedNerveRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "effective_size",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "schema_digest",
+     "type": "`Sha256`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "AdvantageRecord",
+   "chapter": 36,
+   "header": "one advantage, with everything needed to read it.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "value",
+     "type": "`Vector`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "home",
+     "type": "`QuotientByGlobalSections`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "baseline_weights",
+     "type": "`Uniform \\| Optimal \\| Declared`",
+     "obligation": "required",
+     "rule": "oneOf:Uniform,Optimal,Declared"
+    },
+    {
+     "name": "optimality_checked",
+     "type": "`Boolean`",
+     "obligation": "required",
+     "rule": "bool"
+    },
+    {
+     "name": "scale",
+     "type": "`None \\| PopulationStdDev \\| Declared`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "minorisation",
+     "type": "`Preserved \\| Forfeited`",
+     "obligation": "derived",
+     "rule": "oneOf:Preserved,Forfeited"
+    },
+    {
+     "name": "gauge_declaration",
+     "type": "`ShiftInvariant \\| ScaleInvariant`",
+     "obligation": "required",
+     "rule": "oneOf:ShiftInvariant,ScaleInvariant"
+    },
+    {
+     "name": "grades",
+     "type": "`map<Grade, Vector> \\| None`",
+     "obligation": "required for a filtered reward",
+     "rule": "obj"
+    }
+   ]
+  },
+  {
+   "name": "DescentGateReport",
+   "chapter": 36,
+   "header": "the gate of §36.5.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "condition",
+     "type": "`DegreeZeroCocycle`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "threshold",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "survivors",
+     "type": "`set<RolloutId>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "baseline_correction",
+     "type": "`Applied`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "global_hack_coverage",
+     "type": "`None`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ObjectiveRecord",
+   "chapter": 36,
+   "header": "the trained objective and its ledger.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "name",
+     "type": "`DescentGroupedSequencePolicyOptimisation`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "measure",
+     "type": "`ContextMeasureRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "pareto_note",
+     "type": "`Incomplete`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "non_booleanity",
+     "type": "`Rational`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "constraints",
+     "type": "`ordered set<StepConstraint>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "length_convention",
+     "type": "`ConventionId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "specialisations",
+     "type": "`list<(RuleName, Hypotheses, Rescaling)>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "bias_ledger",
+     "type": "`LedgerRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "fixture_status",
+     "type": "`FiniteEquality \\| Failed`",
+     "obligation": "required",
+     "rule": "oneOf:FiniteEquality,Failed"
+    }
+   ]
+  },
+  {
+   "name": "ClaimRecord",
+   "chapter": 37,
+   "header": "the four-axis record of §37.2.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "grade",
+     "type": "`Theorem \\| Measurable \\| Design \\| Metaphor \\| Rejected`",
+     "obligation": "required",
+     "rule": "oneOf:Theorem,Measurable,Design,Metaphor,Rejected"
+    },
+    {
+     "name": "tier",
+     "type": "`Transferred \\| StructuralPattern \\| Analogy`",
+     "obligation": "required",
+     "rule": "oneOf:Transferred,StructuralPattern,Analogy"
+    },
+    {
+     "name": "scope",
+     "type": "`ScopeStatement`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "invariance",
+     "type": "`(Gauge, Basepoint, Refinement)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "budget_bound",
+     "type": "`map<Axis, (Bound, LinkRef)>`",
+     "obligation": "required for each `Budget` entry",
+     "rule": "obj"
+    },
+    {
+     "name": "status_code",
+     "type": "`E \\| S \\| D \\| R \\| C \\| O \\| Q`",
+     "obligation": "required",
+     "rule": "oneOf:E,S,D,R,C,O,Q"
+    },
+    {
+     "name": "split_parts",
+     "type": "`list<ClaimId>`",
+     "obligation": "required for a mixed statement",
+     "rule": "arr"
+    }
+   ]
+  },
+  {
+   "name": "ReleaseRecord",
+   "chapter": 37,
+   "header": "the declaration class and licence of §37.5.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "declaration_class",
+     "type": "`Theorem \\| Design \\| Undetermined`",
+     "obligation": "required",
+     "rule": "oneOf:Theorem,Design,Undetermined"
+    },
+    {
+     "name": "licence",
+     "type": "`None \\| S0 \\| S1 \\| S2`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "support",
+     "type": "`nonempty set<UnitId>`",
+     "obligation": "required",
+     "rule": "nonemptyArr"
+    },
+    {
+     "name": "min_artefact_status",
+     "type": "`StatusValue`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "pending_count",
+     "type": "`Natural`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "snapshot",
+     "type": "`Timestamp`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "LicenceRegisterEntry",
+   "chapter": 37,
+   "header": "the emission unit of §37.6.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "sentence",
+     "type": "`VerbatimString`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "support",
+     "type": "`nonempty set<UnitId>`",
+     "obligation": "required",
+     "rule": "nonemptyArr"
+    },
+    {
+     "name": "rider_ceiling",
+     "type": "`RiderClass`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "grade_cap",
+     "type": "`LicenceGrade`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "pending_form",
+     "type": "`VerbatimString`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "state",
+     "type": "`Emitted \\| Suspended \\| Withdrawn`",
+     "obligation": "derived",
+     "rule": "oneOf:Emitted,Suspended,Withdrawn"
+    },
+    {
+     "name": "withdrawal_strings",
+     "type": "`set<LiteralString>`",
+     "obligation": "required for a withdrawn sentence",
+     "rule": "arr"
+    }
+   ]
+  },
+  {
+   "name": "FalsificationGate",
+   "chapter": 37,
+   "header": "the registered wager of §37.8.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "claim",
+     "type": "`ClaimId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "comparator",
+     "type": "`NamedBaseline`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "endpoint",
+     "type": "`SignedEndpoint \\| Unsigned`",
+     "obligation": "required",
+     "rule": "oneOf:SignedEndpoint,Unsigned"
+    },
+    {
+     "name": "gates",
+     "type": "`(Parity, Cost, Transformation, Safety)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "outcome",
+     "type": "`Supported \\| Refuted \\| Unrun`",
+     "obligation": "required",
+     "rule": "oneOf:Supported,Refuted,Unrun"
+    },
+    {
+     "name": "consequence",
+     "type": "`ClaimConsequence`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "fallback",
+     "type": "`FallbackAction`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  }
+ ],
+ "Part_VII_Algorithm_Contracts": [
+  {
+   "name": "AlgorithmContract",
+   "chapter": 56,
+   "header": "the ten components of §56.1, with the ledger's field names.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "`AlgId`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "title",
+     "type": "`String`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "class_code",
+     "type": "`ALG-E \\| ALG-C \\| ALG-B \\| ALG-H \\| ALG-R`",
+     "obligation": "required",
+     "rule": "oneOf:ALG-E,ALG-C,ALG-B,ALG-H,ALG-R"
+    },
+    {
+     "name": "binding",
+     "type": "`BindingName`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "input",
+     "type": "`SchemaRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "success",
+     "type": "`SchemaRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "scope",
+     "type": "`Fragment`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "term",
+     "type": "`TerminationMeasure \\| Budget`",
+     "obligation": "required",
+     "rule": "oneOf:TerminationMeasure,Budget"
+    },
+    {
+     "name": "failure",
+     "type": "`list<FailureCondition>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "negative",
+     "type": "`ProhibitedConclusion`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "hypotheses",
+     "type": "`list<Precondition>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "invariants",
+     "type": "`list<(Invariant, WitnessOrResidual)>`",
+     "obligation": "required",
+     "rule": "arr"
+    },
+    {
+     "name": "provenance",
+     "type": "`ProvenanceClosure`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "v5",
+     "type": "`CompatRef`, `list<CompatRef>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "v5_support",
+     "type": "`CompatRef`, `list<CompatRef>`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ExecutionOutcome",
+   "chapter": 56,
+   "header": "the disjoint sum of §56.3.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "kind",
+     "type": "`Success \\| Failure \\| Abstain`",
+     "obligation": "required",
+     "rule": "oneOf:Success,Failure,Abstain"
+    },
+    {
+     "name": "output",
+     "type": "`TypedOutput`",
+     "obligation": "required for a success",
+     "rule": "nonnull"
+    },
+    {
+     "name": "evidence",
+     "type": "`(PostconditionClaim, Witnesses, Hashes, Trace)`",
+     "obligation": "required for a success",
+     "rule": "nonnull"
+    },
+    {
+     "name": "failure_code",
+     "type": "—",
+     "obligation": "required for a failure",
+     "rule": "nonnull"
+    },
+    {
+     "name": "violated_predicate",
+     "type": "—",
+     "obligation": "required for a failure",
+     "rule": "nonnull"
+    },
+    {
+     "name": "last_valid_state",
+     "type": "—",
+     "obligation": "required for a failure",
+     "rule": "nonnull"
+    },
+    {
+     "name": "reason",
+     "type": "—",
+     "obligation": "required for an abstention",
+     "rule": "nonnull"
+    },
+    {
+     "name": "budget_record",
+     "type": "—",
+     "obligation": "required for an abstention",
+     "rule": "nonnull"
+    },
+    {
+     "name": "partial_output",
+     "type": "—",
+     "obligation": "required for an abstention",
+     "rule": "nonnull"
+    },
+    {
+     "name": "class_tag",
+     "type": "`ClassCode`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  },
+  {
+   "name": "ContractBinding",
+   "chapter": 56,
+   "header": "how a contract reaches an implementation.",
+   "clauses": [],
+   "fields": [
+    {
+     "name": "contract_snapshot_ref",
+     "type": "`Digest`",
+     "obligation": "required",
+     "rule": "digest"
+    },
+    {
+     "name": "implementation_ref",
+     "type": "`Ref \\| Absent`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "runner_capabilities",
+     "type": "`CapabilitySet`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "checker_ref",
+     "type": "`PrincipalRef`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "verdict",
+     "type": "`Validated \\| Rejected \\| Inconclusive \\| OutOfScope`",
+     "obligation": "required",
+     "rule": "nonnull"
+    },
+    {
+     "name": "tests",
+     "type": "`(Positive, Negative, Boundary, EnvelopeMutation, Provenance)`",
+     "obligation": "required",
+     "rule": "nonnull"
+    }
+   ]
+  }
+ ]
+}

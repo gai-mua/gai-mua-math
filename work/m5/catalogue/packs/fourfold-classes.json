@@ -1,0 +1,178 @@
+{
+ "id": "fourfold-classes",
+ "version": "1",
+ "source": "P4.4: the classes of fourfolds by bridge type (engine router gaimua.discover.fourfolds) and the general bridge edges",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.DivisorialBridge"
+ ],
+ "entries": [
+  {
+   "id": "DivBridge",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.DivisorialBridge.divisorial_bridge",
+   "logic": "exists",
+   "goal_template": "0 < c ∧ (∀ x ∈ Prim, x ∈ Alg → I (α x) (α x) = -c * Q x x) ∧ (∀ x ∈ Prim, x ∈ Alg → α x ∈ NSprim) ∧ (∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → α x ≠ 0)"
+  },
+  {
+   "id": "IndexAny",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.DivisorialBridge.divisorial_bridge",
+   "logic": "exists",
+   "goal_template": "∀ D ∈ NSprim, D ≠ 0 → I D D < 0"
+  },
+  {
+   "id": "W4Bridge",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.DivisorialBridge.weight4_bridge",
+   "logic": "exists",
+   "goal_template": "0 < c ∧ (∀ x ∈ Prim, x ∈ Alg → QZ (Γ x) (Γ x) = c * Q x x) ∧ (∀ x ∈ Prim, x ∈ Alg → Γ x ∈ PrimZ ∧ Γ x ∈ AlgZ) ∧ (∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → Γ x ≠ 0) ∧ (∀ z ∈ PrimZ, z ∈ AlgZ → z ≠ 0 → 0 < QZ z z)"
+  },
+  {
+   "id": "hyp4-tate-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "smooth quadric fourfold over F̄_p (h^{3,1} = h^{4,0} = 0)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "hyp4-level2-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "smooth hypersurface fourfold of degree 4 or 5 over F̄_p (h^{4,0} = 0, h^{3,1} > 1)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "hyp4-level4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "smooth hypersurface fourfold of degree ≥ 6 over F̄_p (h^{4,0} > 0)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ],
+   "excludes": [
+    "DivBridge"
+   ],
+   "excludes_reason": "DivisorialBridge.nogo_divisorial: on the lift, the real part of H^{4,0} ⊕ H^{0,4} is positive and killed by any morphism of Hodge structures into H²(F)(1)"
+  },
+  {
+   "id": "divisorial",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.DivisorialBridge.divisorial_bridge",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fourfold-Fp"
+   ],
+   "conclusion": "HT2Y",
+   "premises": [
+    {
+     "prop": "DivBridge",
+     "world": "self"
+    },
+    {
+     "prop": "IndexAny",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.DivisorialBridge.divisorial_bridge Q I α c ({0}).1 Prim Alg NSprim ({0}).2.1 ({0}).2.2.1 ({0}).2.2.2 ({1})",
+   "binders": [
+    "(V W U : Type)",
+    "[AddCommGroup V]",
+    "[AddCommGroup W]",
+    "[AddCommGroup U]",
+    "(Q : V → V → ℝ)",
+    "(I : W → W → ℝ)",
+    "(α : V → W)",
+    "(c : ℝ)",
+    "(Prim Alg : Set V)",
+    "(NSprim : Set W)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.DivisorialBridge.bridge_nonvacuous",
+   "provenance": "DivisorialBridge.lean"
+  },
+  {
+   "id": "weight4",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.DivisorialBridge.weight4_bridge",
+   "edge_kind": "iso",
+   "layer": "L8",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fourfold-Fp"
+   ],
+   "conclusion": "HT2Y",
+   "premises": [
+    {
+     "prop": "W4Bridge",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.DivisorialBridge.weight4_bridge Q QZ Γ c ({0}).1 Prim Alg PrimZ AlgZ ({0}).2.1 ({0}).2.2.1 ({0}).2.2.2.1 ({0}).2.2.2.2",
+   "binders": [
+    "(V W U : Type)",
+    "[AddCommGroup V]",
+    "[AddCommGroup W]",
+    "[AddCommGroup U]",
+    "(Q : V → V → ℝ)",
+    "(I : W → W → ℝ)",
+    "(α : V → W)",
+    "(c : ℝ)",
+    "(Prim Alg : Set V)",
+    "(NSprim : Set W)",
+    "(QZ : U → U → ℝ)",
+    "(Γ : V → U)",
+    "(PrimZ AlgZ : Set U)"
+   ],
+   "status_of_inputs": "E",
+   "provenance": "DivisorialBridge.lean"
+  },
+  {
+   "id": "Hodge-index-any",
+   "kind": "literature",
+   "conclusion": "IndexAny",
+   "world_types": [
+    "fourfold-Fp"
+   ],
+   "hyp": "hInd",
+   "binder": "(hInd : ∀ D ∈ NSprim, D ≠ 0 → I D D < 0)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem for divisors on a smooth projective variety over any algebraically closed field"
+  },
+  {
+   "id": "Quadric-lift",
+   "kind": "literature",
+   "conclusion": "HT2Y",
+   "world_types": [
+    "hyp4-tate-Fp"
+   ],
+   "hyp": "hK",
+   "binder": "(V : Type)‖[AddCommGroup V]‖(Q : V → V → ℝ)‖(Prim Alg : Set V)‖(hK : ∀ x ∈ Prim, x ∈ Alg → x ≠ 0 → 0 < Q x x)",
+   "status_of_inputs": "E-conditional",
+   "source": "a smooth quadric fourfold is cellular: H⁴ is spanned by the classes of the two families of planes, defined in every characteristic; the form is that of the complex quadric (Hodge–Riemann), positive on the primitive part (Specialization.hodge_of_specialization)"
+  },
+  {
+   "id": "nogo-level",
+   "kind": "no-go",
+   "lean": "GaiMua.Research.StandardConjectures.DivisorialBridge.nogo_divisorial",
+   "no_go": "a divisorial bridge on all of H⁴_prim when h^{4,0} > 0"
+  }
+ ]
+}

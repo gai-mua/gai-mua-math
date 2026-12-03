@@ -1,0 +1,971 @@
+{
+ "id": "coniveau",
+ "version": "1",
+ "source": "S5.1–S5.4 of the optimized plan: the height transport without C nodes, fourfolds fibred in uniruled threefolds (G1 + G2), the discriminant-cover world W5 (u9), and the coniveau reduction theorem (T3⁻⁺)",
+ "status": "proposed",
+ "lean_modules": [
+  "GaiMua.Research.StandardConjectures.ConiveauReduction",
+  "GaiMua.Research.StandardConjectures.HeightWorld"
+ ],
+ "entries": [
+  {
+   "id": "VNondeg",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.coniveau_A4",
+   "logic": "exists",
+   "goal_template": "QV.radical = ⊥"
+  },
+  {
+   "id": "Rep",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.height_transport",
+   "logic": "exists",
+   "goal_template": "∀ x, ∃ t, Γ t = x"
+  },
+  {
+   "id": "ProjH",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.height_transport",
+   "logic": "exists",
+   "goal_template": "∀ t, QW (Γ t) = HΘ t"
+  },
+  {
+   "id": "FunH",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.height_transport",
+   "logic": "exists",
+   "goal_template": "∀ t, HΘ t = Hε (AJ (Γ t))"
+  },
+  {
+   "id": "HPD",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.hpd_of_locus",
+   "logic": "exists",
+   "goal_template": "Hε.PosDef"
+  },
+  {
+   "id": "LNQ",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.hpd_of_locus",
+   "logic": "exists",
+   "goal_template": "η ∈ U → Hε.PosDef"
+  },
+  {
+   "id": "IsoTW",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.uniruled_A4",
+   "logic": "exists",
+   "goal_template": "Nonempty ((QT.prod QW).IsometryEquiv QV)"
+  },
+  {
+   "id": "IsoTWH",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.core_reduction",
+   "logic": "exists",
+   "goal_template": "Nonempty (((QT.prod QW).prod QH).IsometryEquiv QV)"
+  },
+  {
+   "id": "Lagr",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.uniruled_A4",
+   "logic": "exists",
+   "goal_template": "(∀ v ∈ L, QT v = 0) ∧ 2 * Module.finrank ℚ L = Module.finrank ℚ T"
+  },
+  {
+   "id": "AncL",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.uniruled_A4",
+   "logic": "exists",
+   "goal_template": "sigNeg QN = Module.finrank ℚ L ∧ QP.radical = ⊥ ∧ Nonempty ((QN.prod QP).IsometryEquiv QV)"
+  },
+  {
+   "id": "IsoQ",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.quadbundle_A4",
+   "logic": "exists",
+   "goal_template": "Nonempty ((((GaiMua.Research.StandardConjectures.ConiveauReduction.gram1 2).prod (GaiMua.Research.StandardConjectures.HeightWorld.gram2 0 2 (-(d ^ 2) / 2))).prod QW).IsometryEquiv QV)"
+  },
+  {
+   "id": "IsoC",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.cubicplane_A4",
+   "logic": "exists",
+   "goal_template": "Nonempty (((GaiMua.Research.StandardConjectures.HeightWorld.gram2 3 1 3).prod QW).IsometryEquiv QV)"
+  },
+  {
+   "id": "Transfer",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.discriminant_A4",
+   "logic": "exists",
+   "goal_template": "Function.Injective Φ ∧ lam < 0 ∧ ∀ x, QS (Φ x) = lam * QW x"
+  },
+  {
+   "id": "HIndexS",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.discriminant_A4",
+   "logic": "exists",
+   "goal_template": "(-QS).PosDef"
+  },
+  {
+   "id": "Anc1",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.quadbundle_A4",
+   "logic": "exists",
+   "goal_template": "sigNeg QN = 1 ∧ QP.radical = ⊥ ∧ Nonempty ((QN.prod QP).IsometryEquiv QV)"
+  },
+  {
+   "id": "Anc0",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.cubicplane_A4",
+   "logic": "exists",
+   "goal_template": "sigNeg QN = 0 ∧ QP.radical = ⊥ ∧ Nonempty ((QN.prod QP).IsometryEquiv QV)"
+  },
+  {
+   "id": "HT4FE",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.fibred_A4_E",
+   "logic": "forall",
+   "goal_template": "QP.PosDef"
+  },
+  {
+   "id": "HT4PE",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.pencil_A4_E",
+   "logic": "forall",
+   "goal_template": "QP₀.PosDef"
+  },
+  {
+   "id": "HT4U",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.uniruled_A4",
+   "logic": "forall",
+   "goal_template": "QP.PosDef"
+  },
+  {
+   "id": "HT4Q",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.quadbundle_A4",
+   "logic": "forall",
+   "goal_template": "QP.PosDef"
+  },
+  {
+   "id": "HT4C",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.cubicplane_A4",
+   "logic": "forall",
+   "goal_template": "QP.PosDef"
+  },
+  {
+   "id": "CoreIff",
+   "kind": "property",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.core_reduction",
+   "logic": "forall",
+   "goal_template": "QP.PosDef ↔ QH.PosDef"
+  },
+  {
+   "id": "uniruled4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold X̃ over F̄_p, p ≠ 2, with f : X̃ → P¹ whose general fibre Y is a smooth uniruled threefold with b₃(Y) > 0, whose singular fibres have one node each (factorial, the vanishing cycle being nonzero), with Pic(X̃)_ℚ → NS(Y_η)_ℚ surjective and ρ(X̃) = ρ(Y) + 1, the family lifting to W(k)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "tri-fibred4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a general smooth hypersurface of multidegree (a, 2, 2), (a, 2, 3) or (a, 3, 2) in P¹ × P² × P², a ≥ 1, p ≠ 2 (fibres: conic-bundle threefolds; engine gate χ(X) = 2χ(Y) + N and b₄ = 2b₂(Y) + N − 2b₃(Y), e.g. b₄ = 256 for (1, 2, 3); h^{4,0} = 0)",
+   "lifecycle": "active",
+   "is_a": [
+    "uniruled4-Fp"
+   ]
+  },
+  {
+   "id": "quadbundle4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a general smooth hypersurface X of bidegree (d, 2) in P² × P³, d ≥ 1, p ≠ 2: a quadric surface bundle over P² with smooth discriminant curve of degree 4d and double cover S̃ (p_g(S̃) = h^{3,1}(X) = 0, 3, 10, 21 for d = 1..4; engine gate b₄(X) = 3 + b₂(S̃) − 1, b₃ = 0)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "cubicplane4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth cubic fourfold over F̄_p, p ≠ 2, containing a plane, with smooth discriminant sextic",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "liftpencil4-Fp",
+   "kind": "world-type",
+   "definition": "",
+   "note": "a smooth projective fourfold X over F̄_p, p ≠ 2, with a Lefschetz pencil whose blow-up X̃ → P¹ satisfies the conditions of uniruled4-Fp except uniruledness of the fibre (any fibre, h^{3,0} arbitrary), lifting to W(k)",
+   "lifecycle": "active",
+   "is_a": [
+    "fourfold-Fp"
+   ]
+  },
+  {
+   "id": "numerical-nondegenerate",
+   "kind": "literature",
+   "conclusion": "VNondeg",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp",
+    "uniruled4-Fp",
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hVN",
+   "binder": "(hVN : QV.radical = ⊥)",
+   "status_of_inputs": "E-conditional",
+   "source": "Z²_num(X̃)_ℚ is nondegenerate for the intersection form (definition of numerical equivalence)"
+  },
+  {
+   "id": "rep-by-curves",
+   "kind": "literature",
+   "conclusion": "Rep",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp",
+    "uniruled4-Fp"
+   ],
+   "hyp": "hRep",
+   "binder": "(hRep : ∀ x, ∃ t, Γ t = x)",
+   "status_of_inputs": "E-conditional",
+   "source": "Γ : J = ⊕ Pic⁰(C_i)_K ⊗ ℚ → W: for x ∈ W the generic fibre Z_η is homologically trivial; Y uniruled ⇒ CH₀(Y) supported on a divisor ⇒ Griff²(Y_K̄)_ℚ = 0 (Bloch–Srinivas, Amer. J. Math. 105 (1983), Thm 1(ii), by the decomposition of the diagonal, valid over any algebraically closed field; ACMV, arXiv:2007.07470 §2); an algebraically trivial cycle is Σ Γ_i*(a_i) for curves C_i, a_i of degree 0 (Fulton, Def. 10.3, Ex. 10.3.2); Galois descent K̄ → K by norms (Fulton Ex. 1.7.6); finitely many curves cover a basis of W"
+  },
+  {
+   "id": "rep-algebraic-part",
+   "kind": "literature",
+   "conclusion": "Rep",
+   "world_types": [
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hRep",
+   "binder": "(hRep : ∀ x, ∃ t, Γ t = x)",
+   "status_of_inputs": "E-conditional",
+   "source": "W is by definition the space of classes whose generic fibre is algebraically trivial; an algebraically trivial cycle is Σ Γ_i*(a_i) for curves C_i and degree-0 divisors a_i (Fulton, Def. 10.3, Ex. 10.3.2), with Galois descent K̄ → K by norms (Fulton Ex. 1.7.6); finitely many curves cover a basis of W"
+  },
+  {
+   "id": "kahn-correspondence",
+   "kind": "literature",
+   "conclusion": "ProjH",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp",
+    "uniruled4-Fp",
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hPj",
+   "binder": "(hPj : ∀ t, QW (Γ t) = HΘ t)",
+   "status_of_inputs": "E-conditional",
+   "source": "the height pairing of homologically trivial cycles over K = k(P¹) is the intersection pairing on a smooth model pushed to CH¹(P¹) = ℤ, independent of the model and compatible with correspondences (B. Kahn, Refined height pairing, arXiv:2009.00533, (2.9), Prop 3.6 and 3.8; S. Zhang, Invent. Math. 179 (2010) §2.1); for x = Γ t ∈ W the admissible extension is the class x itself (fibre restrictions numerically trivial), so QW(Γ t) = ⟨Γ t, Γ t⟩ = ⟨t, Γ^t Γ t⟩_C =: HΘ t"
+  },
+  {
+   "id": "kahn-faltings-hriljac",
+   "kind": "literature",
+   "conclusion": "FunH",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp",
+    "uniruled4-Fp",
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hFn",
+   "binder": "(hFn : ∀ t, HΘ t = Hε (AJ (Γ t)))",
+   "status_of_inputs": "E-conditional",
+   "source": "on the curves C_i over K the pairing of degree-0 divisor classes is minus the Néron–Tate height (Faltings–Hriljac over function fields; Kahn, loc. cit., Thm 6.6 and §5.3: negative definite on the Lang–Néron group); with Γ^tΓ = −ψ^∨ ∘ ε ∘ ψ (ε the homomorphism of the cup product on the algebraic representative Ab²(Y_η); ACMV, A functorial approach to regular homomorphisms, Alg. Geom. 10 (2023)) and the functoriality of Néron–Tate heights (Lang, Fundamentals of Diophantine Geometry, Ch. 5, Prop 3.3), HΘ t = Hε(AJ(Γ t)), Hε the ℚ-valued Néron–Tate form of ε on Ab²(K)/trace ⊗ ℚ"
+  },
+  {
+   "id": "lang-neron-Q",
+   "kind": "literature",
+   "conclusion": "LNQ",
+   "world_types": [
+    "fibred4-Fp",
+    "pencil4-Fp",
+    "uniruled4-Fp",
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hLNQ",
+   "binder": "(hLNQ : η ∈ U → Hε.PosDef)",
+   "status_of_inputs": "E-conditional",
+   "source": "if ε_η is a polarization, its Néron–Tate form is positive definite on A(K)/trace ⊗ ℚ (Lang–Néron, Amer. J. Math. 81 (1959); ℚ-valued over function fields: Kahn Thm 6.6)"
+  },
+  {
+   "id": "polarization-locus-L",
+   "kind": "literature",
+   "conclusion": "PolLocus",
+   "world_types": [
+    "uniruled4-Fp",
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hPL",
+   "binder": "(hPL : IsClopen U ∧ s₀ ∈ U)",
+   "status_of_inputs": "E-conditional",
+   "source": "as w3-height/polarization-locus, the characteristic-0 point given by the lift of the family (type hypothesis): there the cup product polarizes the algebraic part of the intermediate Jacobian (Lieberman; Murre; Clemens–Griffiths)"
+  },
+  {
+   "id": "trivial-lattice-lagrangian",
+   "kind": "literature",
+   "conclusion": "Lagr",
+   "world_types": [
+    "uniruled4-Fp",
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hLag",
+   "binder": "(hLag : (∀ v ∈ L, QT v = 0) ∧ 2 * Module.finrank ℚ L = Module.finrank ℚ T)",
+   "status_of_inputs": "E-conditional",
+   "source": "T = V ⊕ H_hor: V = {F·D} ≅ NS(Y) (vertical classes of a smooth fibre, isotropic since F|_F is trivial), H_hor lifting N_1(Y_η); V × H_hor → ℚ perfect (Poincaré duality on Y, Lefschetz); hence dim V = dim T / 2"
+  },
+  {
+   "id": "orth-decomposition-U",
+   "kind": "literature",
+   "conclusion": "IsoTW",
+   "world_types": [
+    "uniruled4-Fp"
+   ],
+   "hyp": "hIsoTW",
+   "binder": "(hIsoTW : Nonempty ((QT.prod QW).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "T nondegenerate (Lagrangian with perfect pairing), so Z²_num = T ⊕ T^⊥; T^⊥ = W (classes with homologically trivial generic fibre; vertical classes lie in T: smooth fibres give V, nodal fibres are factorial)"
+  },
+  {
+   "id": "orth-decomposition-R",
+   "kind": "literature",
+   "conclusion": "IsoTWH",
+   "world_types": [
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hIsoR",
+   "binder": "(hIsoR : Nonempty (((QT.prod QW).prod QH).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "Z²_num = T ⊕ W ⊕ H, H := (T ⊕ W)^⊥, W := the classes with algebraically trivial generic fibre"
+  },
+  {
+   "id": "ancona-lagrangian",
+   "kind": "literature",
+   "conclusion": "AncL",
+   "world_types": [
+    "uniruled4-Fp",
+    "liftpencil4-Fp"
+   ],
+   "hyp": "hAncL",
+   "binder": "(hAncL : sigNeg QN = Module.finrank ℚ L ∧ QP.radical = ⊥ ∧ Nonempty ((QN.prod QP).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "Z²_num = L·Z¹ ⊕ Z²_prim (EndWorldFormal.numerical_lefschetz2); sigNeg(L·Z¹) = ρ₁ − 1 = ρ(Y) = dim V (Hodge index for D ↦ D²L², HodgeIndexSig.sigNeg_eq_pred; ρ₁ = ρ(Y) + 1 by the type); Ancona, Prop 3.15"
+  },
+  {
+   "id": "quad-trivial-lattice",
+   "kind": "literature",
+   "conclusion": "IsoQ",
+   "world_types": [
+    "quadbundle4-Fp"
+   ],
+   "hyp": "hIsoQ",
+   "binder": "(hIsoQ : Nonempty ((((GaiMua.Research.StandardConjectures.ConiveauReduction.gram1 2).prod (GaiMua.Research.StandardConjectures.HeightWorld.gram2 0 2 (-(d ^ 2) / 2))).prod QW).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "T = span{H₁², H₁H₂, H₂²} with Gram [[0,0,2],[0,2,d],[2,d,0]] (det −8; engine intersect._tq, exact), isometric to ⟨2⟩ ⊕ [[0,2],[2,−d²/2]] by u = H₁H₂, v = H₁², w = H₂² − (d/2)H₁H₂; Z²_num = T ⊕ T^⊥"
+  },
+  {
+   "id": "cubicplane-trivial-lattice",
+   "kind": "literature",
+   "conclusion": "IsoC",
+   "world_types": [
+    "cubicplane4-Fp"
+   ],
+   "hyp": "hIsoC",
+   "binder": "(hIsoC : Nonempty (((GaiMua.Research.StandardConjectures.HeightWorld.gram2 3 1 3).prod QW).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "T = span{h², P}, Gram [[3,1],[1,3]] (h⁴ = 3, h²·P = 1, P² = 3); Z²_num = T ⊕ T^⊥"
+  },
+  {
+   "id": "discriminant-transfer",
+   "kind": "literature",
+   "conclusion": "Transfer",
+   "world_types": [
+    "quadbundle4-Fp",
+    "cubicplane4-Fp"
+   ],
+   "hyp": "hTr",
+   "binder": "(hTr : Function.Injective Φ ∧ lam < 0 ∧ ∀ x, QS (Φ x) = lam * QW x)",
+   "status_of_inputs": "E-conditional",
+   "source": "the relative Fano scheme of lines of the quadric surface bundle is (étale locally) a P¹-bundle over the discriminant double cover S̃ (char ≠ 2); its correspondence Φ : T^⊥ → NS(S̃)_prim ⊗ ℚ multiplies the form by λ = −1 (Voisin, Invent. Math. 86 (1986) §1 for cubics with a plane; Hassett, Compositio 120 (2000) §1; Hassett–Pirutka–Tschinkel, Acta Math. 220 (2018) §3 for (2,2); Kuznetsov 2008 for quadric fibrations), an identity of ℓ-adic classes that specializes from a lift over W(k); injective on numerical classes (engine gate b₄(X) = 3 + b₂(S̃) − 1: Φ is an isomorphism on cohomology onto H²(S̃)⁻, and num = hom for divisors on surfaces)"
+  },
+  {
+   "id": "hodge-index-cover",
+   "kind": "literature",
+   "conclusion": "HIndexS",
+   "world_types": [
+    "quadbundle4-Fp",
+    "cubicplane4-Fp"
+   ],
+   "hyp": "hHI",
+   "binder": "(hHI : (-QS).PosDef)",
+   "status_of_inputs": "E-conditional",
+   "source": "Hodge index theorem on the smooth surface S̃ (Grothendieck 1958, any characteristic): negative definite on classes orthogonal to π^*O(1)"
+  },
+  {
+   "id": "ancona-rho2",
+   "kind": "literature",
+   "conclusion": "Anc1",
+   "world_types": [
+    "quadbundle4-Fp"
+   ],
+   "hyp": "hA1",
+   "binder": "(hA1 : sigNeg QN = 1 ∧ QP.radical = ⊥ ∧ Nonempty ((QN.prod QP).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "ρ₁(X) = 2 (Lefschetz), sigNeg(L·Z¹) = 1 (Hodge index for divisors), Ancona Prop 3.15"
+  },
+  {
+   "id": "ancona-rho1",
+   "kind": "literature",
+   "conclusion": "Anc0",
+   "world_types": [
+    "cubicplane4-Fp"
+   ],
+   "hyp": "hA0",
+   "binder": "(hA0 : sigNeg QN = 0 ∧ QP.radical = ⊥ ∧ Nonempty ((QN.prod QP).IsometryEquiv QV))",
+   "status_of_inputs": "E-conditional",
+   "source": "ρ₁(X) = 1 (Lefschetz), sigNeg(L·Z¹) = 0, Ancona Prop 3.15"
+  },
+  {
+   "id": "hpd-locus",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.hpd_of_locus",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fibred4-Fp",
+    "pencil4-Fp",
+    "uniruled4-Fp",
+    "liftpencil4-Fp"
+   ],
+   "conclusion": "HPD",
+   "premises": [
+    {
+     "prop": "PolLocus",
+     "world": "self"
+    },
+    {
+     "prop": "LNQ",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ConiveauReduction.hpd_of_locus Hε U η s₀ ({0}) ({1})",
+   "binders": [],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ConiveauReduction.lagrangian_nonvacuous",
+   "provenance": "ConiveauReduction.hpd_of_locus"
+  },
+  {
+   "id": "fibred-A4-E",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.fibred_A4_E",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "fibred4-Fp"
+   ],
+   "conclusion": "HT4FE",
+   "premises": [
+    {
+     "prop": "Inter",
+     "world": "self"
+    },
+    {
+     "prop": "OrthDec",
+     "world": "self"
+    },
+    {
+     "prop": "VNondeg",
+     "world": "self"
+    },
+    {
+     "prop": "Rep",
+     "world": "self"
+    },
+    {
+     "prop": "ProjH",
+     "world": "self"
+    },
+    {
+     "prop": "FunH",
+     "world": "self"
+    },
+    {
+     "prop": "HPD",
+     "world": "self"
+    },
+    {
+     "prop": "Ancona",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ConiveauReduction.fibred_A4_E QV QW QN QP Hε AJ Γ HΘ a d ({0}) ({1}) ({2}) ({3}) ({4}) ({5}) ({6}) ({7})",
+   "binders": [
+    "(V W N P M J S : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "[FiniteDimensional ℚ V]",
+    "[AddCommGroup W]",
+    "[Module ℚ W]",
+    "[FiniteDimensional ℚ W]",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup M]",
+    "[Module ℚ M]",
+    "[AddCommGroup J]",
+    "[Module ℚ J]",
+    "(QV : QuadraticForm ℚ V)",
+    "(QW : QuadraticForm ℚ W)",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(Hε : QuadraticForm ℚ M)",
+    "(AJ : W →ₗ[ℚ] M)",
+    "(Γ : J →ₗ[ℚ] W)",
+    "(HΘ : J → ℚ)",
+    "[TopologicalSpace S]",
+    "[PreconnectedSpace S]",
+    "(U : Set S)",
+    "(η s₀ : S)",
+    "(a d : ℚ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ConiveauReduction.lagrangian_nonvacuous",
+   "provenance": "ConiveauReduction.fibred_A4_E (height_transport, posDef_of_comp_nondeg, bidegree_T)"
+  },
+  {
+   "id": "pencil-A4-E",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.pencil_A4_E",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "pencil4-Fp"
+   ],
+   "conclusion": "HT4PE",
+   "premises": [
+    {
+     "prop": "InterP",
+     "world": "self"
+    },
+    {
+     "prop": "OrthDecP",
+     "world": "self"
+    },
+    {
+     "prop": "VNondeg",
+     "world": "self"
+    },
+    {
+     "prop": "Rep",
+     "world": "self"
+    },
+    {
+     "prop": "ProjH",
+     "world": "self"
+    },
+    {
+     "prop": "FunH",
+     "world": "self"
+    },
+    {
+     "prop": "HPD",
+     "world": "self"
+    },
+    {
+     "prop": "Ancona",
+     "world": "self"
+    },
+    {
+     "prop": "BlowDown",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ConiveauReduction.pencil_A4_E QV QW QN QP Hε AJ Γ HΘ d ({0}) ({1}) ({2}) ({3}) ({4}) ({5}) ({6}) ({7}) QN₀ QP₀ QE ({8})",
+   "binders": [
+    "(V W N P M J S : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "[FiniteDimensional ℚ V]",
+    "[AddCommGroup W]",
+    "[Module ℚ W]",
+    "[FiniteDimensional ℚ W]",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup M]",
+    "[Module ℚ M]",
+    "[AddCommGroup J]",
+    "[Module ℚ J]",
+    "(QV : QuadraticForm ℚ V)",
+    "(QW : QuadraticForm ℚ W)",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(Hε : QuadraticForm ℚ M)",
+    "(AJ : W →ₗ[ℚ] M)",
+    "(Γ : J →ₗ[ℚ] W)",
+    "(HΘ : J → ℚ)",
+    "[TopologicalSpace S]",
+    "[PreconnectedSpace S]",
+    "(U : Set S)",
+    "(η s₀ : S)",
+    "(a d : ℚ)",
+    "(N₀ P₀ E : Type)",
+    "[AddCommGroup N₀]",
+    "[Module ℚ N₀]",
+    "[FiniteDimensional ℚ N₀]",
+    "[AddCommGroup P₀]",
+    "[Module ℚ P₀]",
+    "[FiniteDimensional ℚ P₀]",
+    "[AddCommGroup E]",
+    "[Module ℚ E]",
+    "[FiniteDimensional ℚ E]",
+    "(QN₀ : QuadraticForm ℚ N₀)",
+    "(QP₀ : QuadraticForm ℚ P₀)",
+    "(QE : QuadraticForm ℚ E)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ConiveauReduction.lagrangian_nonvacuous",
+   "provenance": "ConiveauReduction.pencil_A4_E"
+  },
+  {
+   "id": "uniruled-A4",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.uniruled_A4",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "uniruled4-Fp"
+   ],
+   "conclusion": "HT4U",
+   "premises": [
+    {
+     "prop": "VNondeg",
+     "world": "self"
+    },
+    {
+     "prop": "IsoTW",
+     "world": "self"
+    },
+    {
+     "prop": "Lagr",
+     "world": "self"
+    },
+    {
+     "prop": "Rep",
+     "world": "self"
+    },
+    {
+     "prop": "ProjH",
+     "world": "self"
+    },
+    {
+     "prop": "FunH",
+     "world": "self"
+    },
+    {
+     "prop": "HPD",
+     "world": "self"
+    },
+    {
+     "prop": "AncL",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ConiveauReduction.uniruled_A4 QV QT QW QN QP Hε AJ Γ HΘ L ({0}) ({1}) ({2}) ({3}) ({4}) ({5}) ({6}) ({7})",
+   "binders": [
+    "(V T W N P M J S : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "[FiniteDimensional ℚ V]",
+    "[AddCommGroup W]",
+    "[Module ℚ W]",
+    "[FiniteDimensional ℚ W]",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup M]",
+    "[Module ℚ M]",
+    "[AddCommGroup J]",
+    "[Module ℚ J]",
+    "(QV : QuadraticForm ℚ V)",
+    "(QW : QuadraticForm ℚ W)",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(Hε : QuadraticForm ℚ M)",
+    "(AJ : W →ₗ[ℚ] M)",
+    "(Γ : J →ₗ[ℚ] W)",
+    "(HΘ : J → ℚ)",
+    "[TopologicalSpace S]",
+    "[PreconnectedSpace S]",
+    "(U : Set S)",
+    "(η s₀ : S)",
+    "[AddCommGroup T]",
+    "[Module ℚ T]",
+    "[FiniteDimensional ℚ T]",
+    "(QT : QuadraticForm ℚ T)",
+    "(L : Submodule ℚ T)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ConiveauReduction.lagrangian_nonvacuous",
+   "provenance": "ConiveauReduction.uniruled_A4 (sigNeg_lagrangian, height_transport)"
+  },
+  {
+   "id": "core-reduction",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.core_reduction",
+   "edge_kind": "glue",
+   "layer": "L5",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "liftpencil4-Fp"
+   ],
+   "conclusion": "CoreIff",
+   "premises": [
+    {
+     "prop": "VNondeg",
+     "world": "self"
+    },
+    {
+     "prop": "IsoTWH",
+     "world": "self"
+    },
+    {
+     "prop": "Lagr",
+     "world": "self"
+    },
+    {
+     "prop": "Rep",
+     "world": "self"
+    },
+    {
+     "prop": "ProjH",
+     "world": "self"
+    },
+    {
+     "prop": "FunH",
+     "world": "self"
+    },
+    {
+     "prop": "HPD",
+     "world": "self"
+    },
+    {
+     "prop": "AncL",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ConiveauReduction.core_reduction QV QT QW QH QN QP Hε AJ Γ HΘ L ({0}) ({1}) ({2}) ({3}) ({4}) ({5}) ({6}) ({7})",
+   "binders": [
+    "(V T W N P M J S : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "[FiniteDimensional ℚ V]",
+    "[AddCommGroup W]",
+    "[Module ℚ W]",
+    "[FiniteDimensional ℚ W]",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup M]",
+    "[Module ℚ M]",
+    "[AddCommGroup J]",
+    "[Module ℚ J]",
+    "(QV : QuadraticForm ℚ V)",
+    "(QW : QuadraticForm ℚ W)",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(Hε : QuadraticForm ℚ M)",
+    "(AJ : W →ₗ[ℚ] M)",
+    "(Γ : J →ₗ[ℚ] W)",
+    "(HΘ : J → ℚ)",
+    "[TopologicalSpace S]",
+    "[PreconnectedSpace S]",
+    "(U : Set S)",
+    "(η s₀ : S)",
+    "[AddCommGroup T]",
+    "[Module ℚ T]",
+    "[FiniteDimensional ℚ T]",
+    "(QT : QuadraticForm ℚ T)",
+    "(L : Submodule ℚ T)",
+    "(H : Type)",
+    "[AddCommGroup H]",
+    "[Module ℚ H]",
+    "[FiniteDimensional ℚ H]",
+    "(QH : QuadraticForm ℚ H)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ConiveauReduction.lagrangian_nonvacuous",
+   "provenance": "ConiveauReduction.core_reduction (T3⁻⁺)"
+  },
+  {
+   "id": "quadbundle-A4",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.quadbundle_A4",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "quadbundle4-Fp"
+   ],
+   "conclusion": "HT4Q",
+   "premises": [
+    {
+     "prop": "IsoQ",
+     "world": "self"
+    },
+    {
+     "prop": "Transfer",
+     "world": "self"
+    },
+    {
+     "prop": "HIndexS",
+     "world": "self"
+    },
+    {
+     "prop": "Anc1",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ConiveauReduction.quadbundle_A4 QV QW QN QP QS Φ lam d ({0}) ({1}) ({2}) ({3})",
+   "binders": [
+    "(V W N P S : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "[FiniteDimensional ℚ V]",
+    "[AddCommGroup W]",
+    "[Module ℚ W]",
+    "[FiniteDimensional ℚ W]",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup S]",
+    "[Module ℚ S]",
+    "(QV : QuadraticForm ℚ V)",
+    "(QW : QuadraticForm ℚ W)",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(QS : QuadraticForm ℚ S)",
+    "(Φ : W →ₗ[ℚ] S)",
+    "(lam d : ℚ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ConiveauReduction.lagrangian_nonvacuous",
+   "provenance": "ConiveauReduction.quadbundle_A4 (transfer_neg, quadbundle_T)"
+  },
+  {
+   "id": "cubicplane-A4",
+   "kind": "edge",
+   "lean": "GaiMua.Research.StandardConjectures.ConiveauReduction.cubicplane_A4",
+   "edge_kind": "glue",
+   "layer": "L4",
+   "carries": [
+    "forall",
+    "exists"
+   ],
+   "target_types": [
+    "cubicplane4-Fp"
+   ],
+   "conclusion": "HT4C",
+   "premises": [
+    {
+     "prop": "IsoC",
+     "world": "self"
+    },
+    {
+     "prop": "Transfer",
+     "world": "self"
+    },
+    {
+     "prop": "HIndexS",
+     "world": "self"
+    },
+    {
+     "prop": "Anc0",
+     "world": "self"
+    }
+   ],
+   "routable": true,
+   "template": "GaiMua.Research.StandardConjectures.ConiveauReduction.cubicplane_A4 QV QW QN QP QS Φ lam ({0}) ({1}) ({2}) ({3})",
+   "binders": [
+    "(V W N P S : Type)",
+    "[AddCommGroup V]",
+    "[Module ℚ V]",
+    "[FiniteDimensional ℚ V]",
+    "[AddCommGroup W]",
+    "[Module ℚ W]",
+    "[FiniteDimensional ℚ W]",
+    "[AddCommGroup N]",
+    "[Module ℚ N]",
+    "[FiniteDimensional ℚ N]",
+    "[AddCommGroup P]",
+    "[Module ℚ P]",
+    "[FiniteDimensional ℚ P]",
+    "[AddCommGroup S]",
+    "[Module ℚ S]",
+    "(QV : QuadraticForm ℚ V)",
+    "(QW : QuadraticForm ℚ W)",
+    "(QN : QuadraticForm ℚ N)",
+    "(QP : QuadraticForm ℚ P)",
+    "(QS : QuadraticForm ℚ S)",
+    "(Φ : W →ₗ[ℚ] S)",
+    "(lam d : ℚ)"
+   ],
+   "status_of_inputs": "E",
+   "nonvacuous": "GaiMua.Research.StandardConjectures.ConiveauReduction.lagrangian_nonvacuous",
+   "provenance": "ConiveauReduction.cubicplane_A4 (transfer_neg, cubicplane_T)"
+  }
+ ]
+}
