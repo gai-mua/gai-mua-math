@@ -4,6 +4,7 @@
 
 <p align="center">
 <a href="https://doi.org/10.5281/zenodo.24745089"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24745089.svg" alt="DOI"></a>
+<a href="https://hexagonmath.org/2612.00326"><img src="https://img.shields.io/badge/Hexagon-2612.00326-1f6feb" alt="Hexagon 2612.00326"></a>
 <a href="https://doi.org/10.5281/zenodo.24745109"><img src="https://img.shields.io/badge/specification-1.0.0-6b4fbb" alt="Specification"></a>
 <a href="https://doi.org/10.5281/zenodo.24745118"><img src="https://img.shields.io/badge/paper-1.0.0-0b7285" alt="Paper"></a>
 <a href="https://orcid.org/0009-0000-8718-222X"><img src="https://img.shields.io/badge/ORCID-0009--0000--8718--222X-A6CE39?style=flat" alt="ORCID 0009-0000-8718-222X"></a>
